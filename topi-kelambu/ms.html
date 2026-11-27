@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Topi Kelambu Anti-Nyamuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f2a1d;--g2:#163a28;--g3:#1f4d36;--leaf:#8fd16a;--sun:#ffcf33;--sand:#f4efe2;--ink:#14231a;--mut:#5d6b61;--red:#e2502f;--line:#2c5a42}
+*{box-sizing:border-box}
+body{margin:0;background:#081a11;color:#fff;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+.pg{max-width:480px;margin:0 auto;background:var(--g);padding-bottom:84px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1}
+img{display:block;max-width:100%}
+.ann{background:var(--leaf);color:var(--g);text-align:center;font-size:13px;font-weight:800;padding:7px 10px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--g);border-bottom:1px solid var(--line)}
+.logo{color:#fff;text-decoration:none;font-weight:900;font-size:18px}
+.hb{background:var(--sun);color:#2a2000;font-weight:900;font-size:14px;padding:9px 16px;border-radius:999px;text-decoration:none}
+.hero{position:relative}
+.hero img{width:100%}
+.hero .tx{padding:18px}
+.kick{display:inline-block;background:var(--leaf);color:var(--g);font-weight:900;font-size:12px;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.hero h1{font-size:34px;font-weight:900;margin-top:10px;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{color:#dfe9e2;margin-top:8px;font-size:15.5px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px}
+.pills span{border:1px solid var(--line);background:var(--g2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.cta{display:block;text-align:center;margin:18px;background:var(--sun);color:#241b00;font-weight:900;font-size:19px;text-transform:uppercase;padding:16px;border-radius:14px;text-decoration:none}
+.band{padding:32px 18px}
+.alt{background:var(--g2)}
+.sand{background:var(--sand);color:var(--ink)}
+.h2{font-size:28px;font-weight:900;text-transform:uppercase}
+.h2 em{font-style:normal;color:var(--sun)}
+.sand .h2 em{color:var(--red)}
+.p2{color:#cfdbd3;margin-top:10px;font-size:15.5px}
+.sand .p2,.buy .p2{color:var(--mut)}
+.prob{display:grid;grid-template-columns:44% 1fr;gap:14px;margin-top:18px;align-items:center}
+.prob img{border-radius:14px;width:100%}
+.bites{display:grid;gap:10px}
+.bite{background:var(--g3);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.bite b{display:block;font-size:15.5px}
+.tabwrap{margin-top:18px;border-radius:18px;overflow:hidden;background:var(--g3)}
+.tabwrap img{width:100%}
+.tablist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.tablist button{font:800 13.5px "Be Vietnam Pro",sans-serif;border:2px solid var(--line);background:var(--g);color:#fff;border-radius:10px;padding:10px 4px;cursor:pointer}
+.tablist button[aria-selected=true]{background:var(--sun);color:#241b00}
+.tabp p{padding:0 14px 14px;color:#dfe9e2;font-size:14.5px}
+.parts{display:grid;gap:14px;margin-top:18px}
+.part{display:grid;grid-template-columns:120px 1fr;gap:14px;background:#fff;border-radius:16px;overflow:hidden;align-items:center}
+.part img{width:120px;height:160px;object-fit:cover}
+.part .t{padding:12px 14px 12px 0}
+.part .n{font-size:12px;font-weight:900;color:var(--red)}
+.part h3{font-size:18px;font-weight:900;margin-top:3px}
+.part p{font-size:14px;color:var(--mut);margin-top:5px}
+.specw{background:#fff;border-radius:16px;padding:10px;margin-top:16px}
+.specw img{width:100%;border-radius:10px}
+.specw .cp{text-align:center;font-size:12.5px;color:#5d6b61;padding:8px 6px 4px}
+.sp2{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.sp2 td{padding:11px 4px;border-bottom:1px solid var(--line)}
+.sp2 td:first-child{color:#a9c3b3;font-weight:600;width:50%}
+.sp2 td:last-child{font-weight:700;text-align:right}
+.tol{margin-top:12px;font-size:12.5px;color:#9fbcaa}
+.chk{margin-top:14px;font-size:12.5px;color:#7a5600;background:#fff2c2;border-radius:8px;padding:8px 10px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.colcard{background:#fff;border:1px solid #e3ddcf;border-radius:14px;overflow:hidden}
+.colcard img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.colcard p{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 3px 10px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.colcard i{width:13px;height:13px;border-radius:50%;flex:none}
+.cashead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.cashead button{background:var(--g3);border:1px solid var(--line);color:#fff;border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer}
+.castrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.caseslide{flex:0 0 82%;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--g3);position:relative}
+.caseslide img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.caseslide .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 18px;background:linear-gradient(180deg,rgba(15,42,29,0),rgba(15,42,29,.96) 74%)}
+.caseslide .ov b{display:block;font-size:19px;font-weight:900}
+.caseslide .ov span{display:block;font-size:14px;color:#dfe9e2;margin-top:5px}
+.offer{display:grid;gap:10px;margin-top:18px}
+.tier{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:var(--g3);border:2px solid var(--line);border-radius:16px;padding:14px}
+.tier.best{border-color:var(--sun);background:#2a4a2c}
+.tier .q{width:64px;height:64px;border-radius:14px;background:var(--g);display:grid;place-items:center;font-weight:900;font-size:26px;color:var(--sun);line-height:1}
+.tier .q small{display:block;font-size:11px;color:#a9c3b3;font-weight:700}
+.tier b{display:block;font-size:17px}
+.tier .s{display:block;font-size:13px;color:#cfe6d6;margin-top:2px}
+.tier .sv{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-size:11.5px;font-weight:900;border-radius:6px;padding:2px 8px}
+.tier .pr{text-align:right;font-weight:900;font-size:24px;color:var(--sun);line-height:1}
+.tier .pr small{display:block;font-size:11.5px;color:#a9c3b3;font-weight:700;margin-top:4px}
+.tier .rib{position:absolute;top:-11px;left:14px;background:var(--sun);color:#241b00;font-size:11px;font-weight:900;border-radius:6px;padding:3px 9px;text-transform:uppercase}
+.rules{margin-top:14px;background:var(--g);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#cfdbd3}
+.rules b{color:#fff}
+.rules ul{margin:6px 0 0;padding-left:18px}
+.ugc{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-top:18px}
+.ugc .card{flex:0 0 62%;background:var(--g3);border-radius:16px;overflow:hidden}
+.ugc .vd{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:14px;background:repeating-linear-gradient(45deg,#1b412e 0 10px,#214c36 10px 20px);color:#cfdbd3;font-size:12.5px;font-weight:600}
+.ugc .who{padding:10px 12px 12px}
+.ugc .who b{display:block;font-size:15px}
+.ugc .who span{display:block;font-size:12.5px;color:#a9c3b3;margin-top:2px}
+.ugc .who p{font-size:13.5px;color:#dfe9e2;margin-top:6px}
+.buy{background:var(--sand);color:var(--ink);padding:32px 18px}
+.stp{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:900;margin-top:20px;color:var(--ink)}
+.stp i{font-style:normal;width:23px;height:23px;border-radius:50%;background:var(--g3);color:#fff;font-size:12.5px;display:grid;place-items:center;flex:none}
+.pk{display:grid;gap:10px;margin-top:12px}
+.pkrow{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;background:#fff;border:2px solid #e0d9c8;border-radius:14px;padding:13px 14px;position:relative}
+.pkrow input{accent-color:var(--g3);width:18px;height:18px;margin:0}
+.pkrow b{display:block;font-size:16.5px}
+.pkrow small{display:block;color:var(--mut);font-size:12.5px}
+.pkrow .free{color:#1f7a3c;font-weight:700}
+.pkrow .pr{font-weight:900;font-size:18px}
+.pkrow .was{display:block;font-size:12px;color:#8b8b8b;text-decoration:line-through;font-weight:600;text-align:right}
+.pkrow .tag{position:absolute;top:-10px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:2px 8px}
+.up{margin-top:10px;background:#fff6d6;border:1px dashed #d6a400;border-radius:12px;padding:10px 12px;font-size:14px;color:#3a2c00}
+.col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.colopt{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #e0d9c8;background:#fff;border-radius:12px;padding:10px 4px;font-weight:700;font-size:12px;text-align:center}
+.colopt i{width:26px;height:26px;border-radius:50%}
+.colopt input{accent-color:var(--g3);margin:0}
+.fm{display:grid;gap:12px;margin-top:14px}
+.fm label{font-size:14px;font-weight:800;display:block}
+.fm input,.fm select,.fm textarea{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9d1bd;background:#fff;border-radius:12px;color:var(--ink)}
+.fm textarea{min-height:76px}
+.sum{background:var(--g);color:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between}
+.sum .t{border-top:1px dashed #3d6b52;padding-top:8px;font-weight:900;font-size:22px;color:var(--sun)}
+.sbtn{width:100%;background:var(--sun);color:#241b00;font:900 19px "Be Vietnam Pro",sans-serif;text-transform:uppercase;padding:16px;border:0;border-radius:14px;cursor:pointer}
+.cod{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;font-size:12.5px;font-weight:700;text-align:center;color:var(--mut)}
+.trust div{background:#fff;border-radius:10px;padding:10px 6px}
+.safe{display:grid;gap:10px;margin-top:16px}
+.safe div{background:var(--g3);border-radius:12px;padding:12px 14px}
+.safe b{display:block;font-size:15.5px}
+.safe span{display:block;font-size:13.5px;color:#cfdbd3;margin-top:3px}
+.faq details{background:var(--g2);border-radius:12px;margin-top:10px}
+.faq summary{cursor:pointer;padding:15px 16px;font-weight:800}
+.faq p{padding:0 16px 16px;color:#cfdbd3;font-size:15px}
+.ft{background:#081a11;border-top:1px solid var(--line);padding:26px 18px 30px;text-align:center}
+.ft .fl{font-weight:900;font-size:18px;color:#fff}
+.ft .ftg{color:#9fbcaa;font-size:13.5px;margin-top:8px}
+.ftc{display:grid;gap:7px;margin:18px auto 0;font-size:14px;color:#dfe9e2;text-align:left;max-width:300px}
+.ftc span{display:flex;gap:10px}
+.ftc b{color:#8fae9c;font-weight:600;min-width:108px;flex:none}
+.ftnav{margin-top:18px;font-size:13.5px;line-height:2.1;color:#3d6b52}
+.ftnav a{color:var(--sun);text-decoration:none}
+.ftpay{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ftpay span{border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;color:#cfdbd3}
+.ftcp{margin-top:16px;font-size:12px;color:#5f7d6d;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="pg">
+<div class="ann">Pos PERCUMA dari 2 helai · Beli 3 cuma RM23 sehelai</div>
+<div class="hd"><a class="logo" href="#tempah">[NAMA KEDAI]</a><a class="hb" href="#tempah">Tempah</a></div>
+
+<div class="hero">
+<img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/hero.jpg" alt="Lelaki memakai topi kelambu anti-nyamuk di kebun sawit">
+<div class="tx">
+<span class="kick">Topi Kelambu Anti-Nyamuk</span>
+<h1>Kerja di kebun <em>tanpa muka dan leher merah</em></h1>
+<p>Topi kelepet lebar dengan kelambu yang labuh menutup muka dan leher, ada tali tarik di leher. Tak perlu? Gulung kelambu ke atas kelepet.</p>
+</div>
+</div>
+<div class="pills"><span>Kelambu muka + leher</span><span>Tali tarik di leher</span><span>Kain penutup tengkuk</span><span>Ringan ~100 g</span></div>
+<a class="cta" href="#tawaran">Lihat tawaran · dari RM23 sehelai</a>
+
+<div class="band">
+<h2 class="h2">Balik dari kebun, <em>muka dan leher merah semua</em></h2>
+<div class="prob">
+<img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/pain.jpg" alt="Tengkuk pekerja kebun sawit merah terbakar matahari">
+<div class="bites">
+<div class="bite"><b>Nyamuk dan agas serbu muka</b>Tengah potong rumput, kutip buah, kena berhenti tepuk nyamuk.</div>
+<div class="bite"><b>Tengkuk terbakar matahari</b>Topi biasa lindung muka, tapi tengkuk tetap terdedah.</div>
+<div class="bite"><b>Ubat nyamuk cepat hilang</b>Kena peluh terus luntur, kena sembur lagi.</div>
+</div>
+</div>
+</div>
+
+<div class="band alt" id="cara">
+<h2 class="h2">Satu topi, <em>tiga cara pakai</em></h2>
+<p class="p2">Tekan untuk lihat setiap cara.</p>
+<div class="tabwrap">
+<div class="tablist" role="tablist">
+<button type="button" role="tab" aria-selected="true" aria-controls="cara-a">Labuh kelambu</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="cara-b">Tarik tali leher</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="cara-c">Gulung kelambu</button>
+</div>
+<div>
+<div class="tabp" role="tabpanel" id="cara-a"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/t0.jpg" alt="Kelambu labuh menutup muka dan leher"><p>Kelambu labuh dari kelepet, tutup muka dan leher tapi pandangan ke depan tetap jelas.</p></div>
+<div class="tabp" role="tabpanel" id="cara-b" hidden><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/t1.jpg" alt="Dua tangan menarik tali kelambu di leher"><p>Tarik tali di leher supaya kelambu ketat, nyamuk tak boleh masuk dari bawah.</p></div>
+<div class="tabp" role="tabpanel" id="cara-c" hidden><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/t2.jpg" alt="Kelambu digulung ke atas kelepet, muka tidak tertutup"><p>Tak perlu kelambu? Gulung kemas ke kelepet, pakai macam topi kelepet biasa.</p></div>
+</div>
+</div>
+</div>
+
+<div class="band sand">
+<h2 class="h2">Setiap bahagian, <em>apa gunanya</em></h2>
+<div class="parts">
+<div class="part"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_7.5.jpg" alt="Kelambu halus keliling kelepet topi"><div class="t"><span class="n">01 · KELAMBU</span><h3>Kelambu halus keliling kelepet</h3><p>Tutup muka, tetap berangin dan boleh nampak tembus.</p></div></div>
+<div class="part"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_22.jpg" alt="Tali tarik di leher topi"><div class="t"><span class="n">02 · TALI TARIK</span><h3>Ketatkan di leher</h3><p>Tarik tali supaya kelambu pegang leher, nyamuk tak masuk dari bawah.</p></div></div>
+<div class="part"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_12.5.jpg" alt="Kain penutup tengkuk di belakang topi"><div class="t"><span class="n">03 · KAIN TENGKUK</span><h3>Lindung tengkuk dari matahari</h3><p>Kain di belakang topi tutup tengkuk, bahagian paling cepat terbakar masa tunduk kerja.</p></div></div>
+<div class="part"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_15.jpg" alt="Kelambu digulung kemas ke kelepet"><div class="t"><span class="n">04 · GULUNG</span><h3>Tak perlu, gulung je</h3><p>Kelambu dikemas ke kelepet, pakai macam topi kelepet biasa.</p></div></div>
+</div>
+</div>
+
+<div class="band alt" id="spesifikasi">
+<h2 class="h2">Spesifikasi <em>produk</em></h2>
+<p class="p2">Ukuran daripada pengilang, diukur tangan tanpa menarik kain.</p>
+<div class="specw"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/spec_ms.jpg" alt="Rajah ukuran topi kelambu">
+<p class="cp">Lukisan ukuran sahaja, skala tidak sama tepat dengan barang sebenar.</p></div>
+<table class="sp2">
+<tr><td>Nama produk</td><td>Topi kelambu anti-nyamuk</td></tr>
+<tr><td>Bahan</td><td>Campuran poliester – kapas</td></tr>
+<tr><td>Saiz</td><td>Satu saiz</td></tr>
+<tr><td>Lilitan kepala</td><td>56–58 cm</td></tr>
+<tr><td>Kelepet</td><td>10 cm</td></tr>
+<tr><td>Tinggi topi</td><td>9 cm</td></tr>
+<tr><td>Kelambu muka</td><td>panjang 36 cm</td></tr>
+<tr><td>Kain bahu &amp; tengkuk</td><td>panjang 28 cm</td></tr>
+<tr><td>Berat</td><td>≈ 100 g</td></tr>
+<tr><td>Warna</td><td>6 warna (lihat carta warna)</td></tr>
+</table>
+<p class="tol">Ukuran diambil dengan tangan, jadi ada beza ±1 cm. Warna sebenar boleh beza sedikit daripada gambar ikut skrin dan cahaya.</p>
+</div>
+
+<div class="band sand" id="warna">
+<h2 class="h2">Carta <em>warna</em></h2>
+<p class="p2">Enam warna, topi yang sama. Pilih warna dalam borang tempahan di bawah.</p>
+<div class="cols">
+<div class="colcard"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_den.jpg" alt="Topi kelambu warna hitam"><p><i style="background:#2a2c2f"></i>Hitam</p></div>
+<div class="colcard"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_reu.jpg" alt="Topi kelambu warna hijau tentera"><p><i style="background:#8b9079"></i>Hijau tentera</p></div>
+<div class="colcard"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_kaki.jpg" alt="Topi kelambu warna khaki"><p><i style="background:#ded0b2"></i>Khaki</p></div>
+<div class="colcard"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_navy.jpg" alt="Topi kelambu warna biru navy"><p><i style="background:#3b4871"></i>Biru navy</p></div>
+<div class="colcard"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_xamnhat.jpg" alt="Topi kelambu warna kelabu cerah"><p><i style="background:#c3c3c0"></i>Kelabu cerah</p></div>
+<div class="colcard"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/c_xamdam.jpg" alt="Topi kelambu warna kelabu gelap"><p><i style="background:#6f7275"></i>Kelabu gelap</p></div>
+</div>
+<p class="chk">Gambar carta warna daripada pembekal. Gambar lain di laman ini semuanya warna biru navy.</p>
+</div>
+
+<div class="band">
+<div class="cashead"><h2 class="h2">Sesuai <em>di mana?</em></h2><span><button type="button" aria-controls="cas-track" data-slide="prev" aria-label="Sebelum">‹</button> <button type="button" aria-controls="cas-track" data-slide="next" aria-label="Seterusnya">›</button></span></div>
+<div aria-roledescription="carousel">
+<div class="castrack" id="cas-track">
+<div class="caseslide" aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/palm.jpg" alt="Pekerja kebun sawit memakai topi kelambu"><div class="ov"><b>Kebun sawit, ladang</b><span>Potong rumput, kutip buah sepanjang hari tanpa berhenti tepuk nyamuk.</span></div></div>
+<div class="caseslide" aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/fish.jpg" alt="Lelaki memancing di tebing sungai memakai topi kelambu"><div class="ov"><b>Memancing</b><span>Memancing waktu senja, masa nyamuk paling banyak, muka dan leher tetap selamat.</span></div></div>
+<div class="caseslide" aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/main/topi-kelambu/hike.jpg" alt="Lelaki mendaki dalam hutan memakai topi kelambu"><div class="ov"><b>Hiking, berkhemah</b><span>Masuk hutan, pasang khemah, kelambu tutup muka dan tengkuk.</span></div></div>
+</div>
+</div>
+</div>
+
+<div class="band" id="tawaran">
+<h2 class="h2">Tawaran <em>beli banyak</em></h2>
+<p class="p2">Beli satu helai kos RM34 di Semenanjung, RM39 di Sabah, Sarawak, Labuan. Beli set — pos percuma dan lagi murah sehelai.</p>
+<div class="offer">
+<div class="tier"><span class="q">1<small>helai</small></span><span><b>Cuba 1 helai</b><span class="s">RM29 + pos RM5 Semenanjung / RM10 Sabah, Sarawak, Labuan</span></span><span class="pr">RM34<small>Semenanjung</small></span></div>
+<div class="tier"><span class="q">2<small>helai</small></span><span><b>Untuk 2 orang</b><span class="s">Pos percuma · RM29.50 sehelai</span><span class="sv">Jimat RM9 berbanding beli satu-satu</span></span><span class="pr">RM59<small>jumlah</small></span></div>
+<div class="tier best"><span class="rib">Paling jimat sehelai</span><span class="q">3<small>helai</small></span><span><b>Untuk keluarga / kumpulan</b><span class="s">Pos percuma · RM23 sehelai</span><span class="sv">Jimat RM33 berbanding beli satu-satu</span></span><span class="pr">RM69<small>jumlah</small></span></div>
+</div>
+<div class="rules"><b>Cara kira "berbanding beli satu-satu":</b> ikut harga Semenanjung, setiap kali beli 1 helai ialah RM29 + RM5 pos = RM34.
+<ul><li>2 helai beli berasingan = RM68 → set RM59, jimat RM9.</li><li>3 helai beli berasingan = RM102 → set RM69, jimat RM33.</li><li>Di Sabah, Sarawak, Labuan pos 1 helai RM10, jadi beli set lagi berbaloi.</li><li>Dari 2 helai: pos percuma seluruh Malaysia. Bayar bila barang sampai.</li></ul></div>
+</div>
+
+<div class="band alt">
+<h2 class="h2">Pelanggan pakai sendiri, <em>rakam sendiri</em></h2>
+<p class="p2">Video dirakam sendiri oleh pelanggan masa ke kebun dan memancing.</p>
+<div class="ugc">
+<div class="card"><div class="vd"><span>PERLU VIDEO 1<br>Video menegak 9:16 pelanggan<br>(kerja kebun, rakam dekat kelambu)</span></div><div class="who"><b>[Nama pelanggan]</b><span>[Negeri] · Kerja kebun</span><p>"[Ayat pendek daripada pelanggan, guna perkataan mereka sendiri]"</p></div></div>
+<div class="card"><div class="vd"><span>PERLU VIDEO 2<br>Video menegak 9:16 pelanggan<br>(memancing waktu senja)</span></div><div class="who"><b>[Nama pelanggan]</b><span>[Negeri] · Memancing</span><p>"[Ayat pendek daripada pelanggan]"</p></div></div>
+<div class="card"><div class="vd"><span>PERLU VIDEO 3<br>Video menegak 9:16 pelanggan<br>(buka bungkusan, cuba kelambu)</span></div><div class="who"><b>[Nama pelanggan]</b><span>[Negeri] · Ladang</span><p>"[Ayat pendek daripada pelanggan]"</p></div></div>
+</div>
+</div>
+
+<div class="buy" id="tempah">
+<h2 class="h2" style="color:var(--ink)">Tempah <em style="color:var(--red)">hari ini</em></h2>
+<p class="p2">Terima, periksa dulu, baru bayar.</p>
+<p class="stp"><i>1</i>Pilih set</p>
+<div class="pk">
+<label class="pkrow"><input type="radio" name="set" value="1 helai"><span><b>1 helai</b><small>+ pos RM5 Semenanjung / RM10 Sabah, Sarawak, Labuan</small></span><span class="pr">RM29</span></label>
+<label class="pkrow"><span class="tag">Pos percuma</span><input type="radio" name="set" value="2 helai" checked><span><b>2 helai</b><small class="free">Pos percuma · jimat RM9</small></span><span><span class="was">RM68</span><span class="pr">RM59</span></span></label>
+<label class="pkrow"><span class="tag">RM23 sehelai</span><input type="radio" name="set" value="3 helai"><span><b>3 helai</b><small class="free">Pos percuma · jimat RM33</small></span><span><span class="was">RM102</span><span class="pr">RM69</span></span></label>
+</div>
+<div class="up" id="up">Tambah <b>RM10</b> je, dapat <b>1 helai lagi</b> (3 helai RM69, cuma RM23 sehelai).</div>
+<p class="stp"><i>2</i>Pilih warna</p>
+<div class="col">
+<label class="colopt"><i style="background:#2a2c2f"></i><input type="radio" name="warna" value="Hitam">Hitam</label>
+<label class="colopt"><i style="background:#8b9079"></i><input type="radio" name="warna" value="Hijau tentera">Hijau tentera</label>
+<label class="colopt"><i style="background:#ded0b2"></i><input type="radio" name="warna" value="Khaki">Khaki</label>
+<label class="colopt"><i style="background:#3b4871"></i><input type="radio" name="warna" value="Biru navy" checked>Biru navy</label>
+<label class="colopt"><i style="background:#c3c3c0"></i><input type="radio" name="warna" value="Kelabu cerah">Kelabu cerah</label>
+<label class="colopt"><i style="background:#6f7275"></i><input type="radio" name="warna" value="Kelabu gelap">Kelabu gelap</label>
+</div>
+<p class="stp"><i>3</i>Maklumat penghantaran</p>
+<form class="fm">
+<label for="nama">Nama penuh</label><input id="nama" name="name" type="text" placeholder="Ahmad bin Ismail">
+<label for="telefon">No. telefon (WhatsApp)</label><input id="telefon" name="phone" type="tel" placeholder="012-345 6789">
+<label for="alamat">Alamat</label><textarea id="alamat" name="message" placeholder="No. rumah, jalan, taman"></textarea>
+<label for="negeri">Negeri</label>
+<select id="negeri" name="state"><option value="" disabled selected>Pilih negeri</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>WP Kuala Lumpur</option><option>WP Labuan</option><option>WP Putrajaya</option></select>
+<label for="bandar">Bandar</label><input id="bandar" name="city" type="text" placeholder="Contoh: Shah Alam">
+<label for="poskod">Poskod</label><input id="poskod" name="postcode" type="text" inputmode="numeric" maxlength="5" placeholder="43000">
+<label for="caj">Caj pos</label><input id="caj" name="caj_pos" type="text" placeholder="Dikira ikut negeri">
+<label for="jumlah">Jumlah bayaran</label><input id="jumlah" name="jumlah" type="text" placeholder="Dikira automatik">
+<button type="submit" class="sbtn">Sahkan tempahan ›</button>
+</form>
+<p class="cod">Bayar bila barang sampai (COD)</p>
+<div class="trust"><div>Periksa dulu,<br>baru bayar</div><div>Tukar / pulang<br>[isi]</div><div>Bantuan<br>[WhatsApp]</div></div>
+</div>
+
+<div class="band alt">
+<h2 class="h2">Beli <em>tanpa risau</em></h2>
+<div class="safe">
+<div><b>Bayar bila barang sampai</b><span>Periksa topi depan penghantar. Tak berkenan, tak payah ambil.</span></div>
+<div><b>Rosak atau salah hantar: kami tukar</b><span>WhatsApp kami dengan gambar, kami hantar yang baharu.</span></div>
+<div><b>Ada apa-apa, WhatsApp je</b><span>Kami balas melalui WhatsApp waktu bekerja, termasuk selepas anda terima barang.</span></div>
+</div>
+</div>
+
+<div class="band faq">
+<h2 class="h2">Soalan <em>lazim</em></h2>
+<details><summary>Muat ke kepala saya?</summary><p>Satu saiz, lilitan kepala 56–58 cm. Ada tali tarik jadi boleh ketatkan.</p></details>
+<details><summary>Pakai kelambu panas tak?</summary><p>Kelambu halus, berangin dan pandangan ke depan tetap jelas. Tak perlu, gulung ke kelepet.</p></details>
+<details><summary>Nyamuk masuk dari bawah leher?</summary><p>Ada tali tarik di leher. Tarik sampai kelambu ketat, jadi tertutup.</p></details>
+<details><summary>Boleh pakai tanpa kelambu?</summary><p>Boleh. Gulung kelambu ke kelepet, pakai macam topi matahari biasa.</p></details>
+<details><summary>Senang bawa ke?</summary><p>Topi ini sekitar 100 g, boleh lipat masuk beg atau bonet motosikal.</p></details>
+<details><summary>Ada berapa warna?</summary><p>Enam warna: hitam, hijau tentera, khaki, biru navy, kelabu cerah, kelabu gelap. Pilih terus dalam borang tempahan.</p></details>
+<details><summary>Caj pos berapa?</summary><p>Beli 1 helai: RM5 di Semenanjung, RM10 di Sabah, Sarawak atau Labuan. Beli 2 helai ke atas: pos percuma seluruh Malaysia.</p></details>
+<details><summary>Bayaran macam mana?</summary><p>Bayar bila barang sampai. Boleh periksa dulu sebelum bayar.</p></details>
+</div>
+
+<div class="ft">
+<span class="fl">[NAMA KEDAI]</span>
+<p class="ftg">Topi kelambu anti-nyamuk · Penghantaran seluruh Malaysia<br>Bayar bila barang sampai (COD)</p>
+<div class="ftc">
+<span><b>WhatsApp</b>[isi no. WhatsApp]</span>
+<span><b>Talian</b>[isi no. telefon]</span>
+<span><b>E-mel</b>[isi e-mel]</span>
+<span><b>Alamat</b>[isi alamat kedai]</span>
+<span><b>Waktu operasi</b>[isi waktu operasi]</span>
+</div>
+<div class="ftnav"><a href="#tempah">Dasar penghantaran</a> · <a href="#tempah">Dasar pemulangan</a><br><a href="#tempah">Dasar privasi</a> · <a href="#spesifikasi">Spesifikasi</a> · <a href="#tempah">Tempah</a></div>
+<div class="ftpay"><span>COD</span><span>Pindahan bank</span><span>[Tambah cara lain]</span></div>
+<p class="ftcp">© 2026 [NAMA KEDAI]. Hak cipta terpelihara.<br>No. pendaftaran perniagaan: [isi]<br>Gambar dan ukuran sebagai panduan sahaja, beza ±1 cm.</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('[role=tablist]').forEach(function(tl){
+  tl.querySelectorAll('[role=tab]').forEach(function(b){
+    b.addEventListener('click',function(){
+      tl.querySelectorAll('[role=tab]').forEach(function(x){
+        x.setAttribute('aria-selected',String(x===b));
+        var p=document.getElementById(x.getAttribute('aria-controls'));
+        if(p) p.hidden = (x!==b);
+      });
+    });
+  });
+});
+document.querySelectorAll('[data-slide]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('aria-controls'));
+    t.scrollBy({left:(b.dataset.slide==='next'?1:-1)*t.clientWidth*0.85,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
