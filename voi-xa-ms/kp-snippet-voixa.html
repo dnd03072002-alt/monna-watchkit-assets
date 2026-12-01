@@ -70,6 +70,8 @@
 #BUTTON5 .ladi-headline{font-family:"Be Vietnam Pro",Arial,sans-serif!important;font-size:20px!important;font-weight:800!important;color:#fff!important}
 #PARAGRAPH23 .ladi-paragraph{font-size:15px!important;color:#46504b!important}
 .kp-err{font-size:15px!important;color:#b42318!important}
+#FORM3>.ladi-form>.ladi-element{width:360px!important;margin-left:12.75px!important}
+#FORM3 .kp-extra,#FORM3 .kp-err{width:360px!important;margin-left:12.75px!important}
 </style>
 <script>
 (function(){
@@ -105,7 +107,7 @@
     var h=q('.kp-hint');if(h){h.textContent=hint;h.className='kp-hint'+(hint?' on':'');}
     var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
     var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.val+'</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
-    var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>free shipping</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
+    var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
     setVal('caj_pos',reg===null?'':(ship===0?'PERCUMA (free shipping)':rm(ship)+(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)')));
     setVal('jumlah',tot===null?'':rm(tot));
     setTimeout(fit,30);
