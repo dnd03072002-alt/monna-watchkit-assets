@@ -1,0 +1,136 @@
+<style>
+.kp-form{height:auto!important}
+.kp-form>.ladi-form{position:relative!important;height:auto!important;display:flex!important;flex-direction:column;gap:6px;padding-bottom:4px}
+.kp-form>.ladi-form>.ladi-element{position:relative!important;top:auto!important;left:auto!important;width:100%!important;margin-left:0!important}
+.kp-form .kp-hide{display:none!important}
+.kp-pk{height:auto!important}
+.kp-pk .ladi-form-item-container,.kp-pk .ladi-form-item{position:static!important;height:auto!important}
+.kp-pk .ladi-form-item-background{display:none!important}
+.kp-pk .ladi-form-item-container{border:0!important;box-shadow:none!important;background:none!important}
+.kp-pk .ladi-form-checkbox-box-item{display:grid!important;gap:8px}
+.kp-pk .ladi-form-checkbox-item{position:relative;display:grid!important;grid-template-columns:18px 1fr;gap:10px;align-items:center;margin:0!important;border:2px solid #dbe2ec;border-radius:14px;padding:11px 13px;background:#fff;cursor:pointer;transition:all .15s;height:auto!important;width:auto!important}
+.kp-pk .ladi-form-checkbox-item::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #9aa7bb;box-sizing:border-box;background:#fff}
+.kp-pk .ladi-form-checkbox-item.on{border-color:#1f3b63;background:#eef3fb}
+.kp-pk .ladi-form-checkbox-item.on::before{border:5px solid #1f3b63}
+.kp-pk .ladi-form-checkbox-item input{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important}
+.kp-pk .ladi-form-checkbox-item>span{display:flex!important;width:auto!important;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;white-space:normal!important;word-break:normal!important}
+.kp-pk .kp-t{flex:1;min-width:0;text-align:left}.kp-pk .kp-t b{display:block;font-weight:800;font-size:16px;color:#121826;line-height:1.2}
+.kp-pk .kp-t small{display:block;font-size:12px;color:#5b6678;line-height:1.3;margin-top:2px;white-space:normal}
+.kp-pk .kp-p{flex:none;font-style:normal;font-weight:800;font-size:18px;color:#121826}
+.kp-st .ladi-form-item-background{display:none!important}
+.kp-st .ladi-form-item{display:grid!important;grid-template-columns:1fr 1fr;border:2px solid #f0803c;border-radius:14px;overflow:hidden;background:#fff;box-sizing:border-box}
+.kp-st select{-webkit-appearance:none;appearance:none;border:0!important;border-radius:0!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 12px center!important;font-weight:800!important;font-size:14px!important;text-transform:uppercase;color:#121826!important;padding:0 28px 0 12px!important;width:100%!important;height:100%!important;outline:0}
+.kp-st select.kp-city{border-left:1px solid #f3d3bf!important}
+.kp-extra{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
+.kp-hint{display:none;font-size:12px;color:#c2410c}.kp-hint.on{display:block}
+.kp-region{display:none;align-items:center;gap:8px;font-size:13px;font-weight:700;border-radius:10px;padding:8px 10px}
+.kp-region.on{display:flex}.kp-region.west{background:#e3f6ec;color:#11593a}.kp-region.east{background:#e4eefb;color:#173e78}
+.kp-up{display:none;background:#fff4d1;border:1px dashed #d9a800;border-radius:10px;padding:9px 12px;font-size:13px;color:#121826}.kp-up.on{display:block}
+.kp-sum{background:#121826;color:#fff;border-radius:14px;padding:14px;display:grid;gap:6px;font-size:14px}
+.kp-sum div{display:flex;justify-content:space-between;gap:10px}
+.kp-sum .free{color:#7ff0ad;font-weight:700}.kp-sum .wait{color:#9aa4b6;font-size:12.5px}
+.kp-sum .tot{border-top:1px dashed #4b5466;padding-top:8px;margin-top:2px;font-weight:800;font-size:22px;color:#ff8a94}
+.kp-err{width:100%;color:#d63443;font-size:12.5px;font-weight:600;line-height:1.35;margin-top:-1px}
+.kp-err::before{content:"\26A0  "}
+.kp-bad .ladi-form-item-background{box-shadow:0 0 0 2px #d63443!important;border-color:#d63443!important}
+.kp-st.kp-bad .ladi-form-item{border-color:#d63443!important}
+.kp-btn{margin-top:8px}
+</style>
+<script>
+(function(){
+  var PK=[{val:'Pakej 3 pcs',sub:'+ pos RM5 Semenanjung / RM10 Sabah, Sarawak, Labuan',price:30,west:5,east:10},{val:'Pakej 6 pcs',sub:'Free shipping seluruh Malaysia',price:60,west:0,east:0},{val:'Pakej 9 pcs',sub:'Free shipping · paling jimat seunit',price:80,west:0,east:0}];
+  var DIST={"Johor":["Ayer Baloi","Ayer Hitam","Ayer Tawar 2","Bandar Penawar","Bandar Tenggara","Batu Anam","Batu Pahat","Bekok","Benut","Bukit Gambir","Bukit Pasir","Chaah","Endau","Gelang Patah","Gerisek","Gugusan Taib Andak","Jementah","Johor Bahru","Kahang","Kluang","Kota Tinggi","Kukup","Kulai","Labis","Layang-Layang","Masai","Mersing","Muar","Nusajaya","Pagoh","Paloh","Panchor","Parit Jawa","Parit Raja","Parit Sulong","Pasir Gudang","Pekan Nenas","Pengerang","Pontian","Rengam","Rengit","Segamat","Semerah","Senai","Senggarang","Seri Gading","Seri Medan","Simpang Rengam","Sungai Mati","Tangkak","Tioman","Ulu Choh","Ulu Tiram","Yong Peng"],"Kedah":["Alor Setar","Ayer Hitam","Baling","Bandar Baharu","Bandar Bahru","Bedong","Bukit Kayu Hitam","Changloon","Gurun","Jeniang","Jitra","Karangan","Kepala Batas","Kodiang","Kota Kuala Muda","Kota Sarang Semut","Kuala Kedah","Kuala Ketil","Kuala Nerang","Kuala Pegang","Kulim","Kupang","Langgar","Langkawi","Lunas","Merbok","Padang Serai","Pendang","Pokok Sena","Serdang","Sik","Simpang Empat","Sungai Petani","Yan"],"Kelantan":["Ayer Lanas","Bachok","Cherang Ruku","Dabong","Gua Musang","Jeli","Kem Desa Pahlawan","Ketereh","Kota Bharu","Kuala Balah","Kuala Krai","Machang","Melor","Pasir Mas","Pasir Puteh","Pulai Chondong","Rantau Panjang","Selising","Tanah Merah","Temangan","Tumpat","Wakaf Bharu"],"Melaka":["Alor Gajah","Asahan","Ayer Keroh","Bemban","Durian Tunggal","Jasin","Kem Trendak","Kuala Sungai Baru","Lubok China","Masjid Tanah","Melaka","Merlimau","Selandar","Sungai Rambai","Sungai Udang","Tanjong Kling"],"Negeri Sembilan":["Bahau","Bandar Baru Enstek","Bandar Baru Serting","Bandar Seri Jempol","Batu Kikir","Gemas","Gemencheh","Johol","Kota","Kuala Klawang","Kuala Pilah","Labu","Linggi","Mantin","Nilai","Port Dickson","Pusat Bandar Palong","Rantau","Rembau","Rompin","Seremban","Si Rusa","Simpang Durian","Simpang Pertang","Tampin","Tanjong Ipoh"],"Pahang":["Balok","Bandar Pusat Jengka","Bandar Tun Abdul Razak","Benta","Bentong","Brinchang","Bukit Fraser","Bukit Goh","Chenor","Chini","Damak","Dong","Gambang","Genting Highlands","Jaya Gading","Jerantut","Karak","Kemayan","Kuala Krau","Kuala Lipis","Kuala Rompin","Kuantan","Lanchang","Lurah Bilut","Maran","Mentakab","Muadzam Shah","Padang Tengku","Pekan","Raub","Ringlet","Sega","Sungai Koyan","Sungai Lembing","Sungai Ruan","Tanah Rata","Temerloh","Triang"],"Penang":["Ayer Itam","Balik Pulau","Batu Ferringhi","Batu Maung","Bayan Lepas","Bukit Mertajam","Butterworth","Gelugor","Jelutong","Kepala Batas","Kubang Semang","Nibong Tebal","Penaga","Penang Hill","Perai","Permatang Pauh","Pulau Pinang","Simpang Ampat","Sungai Jawi","Tanjong Bungah","Tasek Gelugor","Usm Pulau Pinang"],"Perak":["Ayer Tawar","Bagan Datoh","Bagan Serai","Bandar Seri Iskandar","Batu Gajah","Batu Kurau","Behrang Stesen","Bidor","Bota","Bruas","Changkat Jering","Changkat Keruing","Chemor","Chenderiang","Chenderong Balai","Chikus","Enggor","Gerik","Gopeng","Hutan Melintang","Intan","Ipoh","Jeram","Kampar","Kampung Gajah","Kampung Kepayang","Kamunting","Kuala Kangsar","Kuala Kurau","Kuala Sepetang","Lambor Kanan","Langkap","Lenggong","Lumut","Malim Nawar","Mambang Di Awan","Manong","Matang","Padang Rengas","Pangkor","Pantai Remis","Parit","Parit Buntar","Pengkalan Hulu","Pusing","Rantau Panjang","Sauk","Selama","Selekoh","Seri Manjong","Simpang","Simpang Ampat Semanggol","Sitiawan","Slim River","Sungai Siput","Sungai Sumun","Sungkai","Taiping","Tanjong Malim","Tanjong Piandang","Tanjong Rambutan","Tanjong Tualang","Tapah","Tapah Road","Teluk Intan","Temoh","Tldm Lumut","Trolak","Trong","Tronoh","Ulu Bernam","Ulu Kinta"],"Perlis":["Arau","Kaki Bukit","Kangar","Kuala Perlis","Padang Besar","Simpang Ampat"],"Sabah":["Beaufort","Beluran","Beverly","Bongawan","Inanam","Keningau","Kota Belud","Kota Kinabalu","Kota Kinabatangan","Kota Marudu","Kuala Penyu","Kudat","Kunak","Lahad Datu","Likas","Membakut","Menumbok","Nabawan","Pamol","Papar","Penampang","Putatan","Ranau","Sandakan","Semporna","Sipitang","Tambunan","Tamparuli","Tanjung Aru","Tawau","Tenom","Tuaran"],"Sarawak":["Asajaya","Balingian","Baram","Bau","Bekenu","Belaga","Belawai","Betong","Bintangor","Bintulu","Dalat","Daro","Debak","Engkilili","Julau","Kabong","Kanowit","Kapit","Kota Samarahan","Kuching","Lawas","Limbang","Lingga","Long Lama","Lubok Antu","Lundu","Lutong","Matu","Miri","Mukah","Nanga Medamit","Niah","Pusa","Roban","Saratok","Sarikei","Sebauh","Sebuyau","Serian","Sibu","Siburan","Simunjan","Song","Spaoh","Sri Aman","Sundar","Tatau"],"Selangor":["Ampang","Bandar Baru Bangi","Bandar Puncak Alam","Bangi","Banting","Batang Berjuntai","Batang Kali","Batu Caves","Beranang","Bukit Rotan","Cheras","Cyberjaya","Dengkil","Hulu Langat","Jenjarom","Jeram","Kajang","Kapar","Kerling","Klang","Klia","Kuala Kubu Baru","Kuala Selangor","Pelabuhan Klang","Petaling Jaya","Puchong","Pulau Carey","Pulau Indah","Pulau Ketam","Rasa","Rawang","Sabak Bernam","Sekinchan","Semenyih","Sepang","Serdang","Serendah","Seri Kembangan","Shah Alam","Subang Airport","Subang Jaya","Sungai Ayer Tawar","Sungai Besar","Sungai Buloh","Sungai Pelek","Tanjong Karang","Tanjong Sepat","Telok Panglima Garang"],"Terengganu":["Ajil","Al Muktatfi Billah Shah","Ayer Puteh","Bukit Besi","Bukit Payong","Ceneh","Chalok","Cukai","Dungun","Jerteh","Kampung Raja","Kemasek","Kerteh","Ketengah Jaya","Kijal","Kuala Berang","Kuala Besut","Kuala Terengganu","Marang","Paka","Permaisuri","Sungai Tong"],"Wp Kuala Lumpur":["Kuala Lumpur","Setapak"],"Wp Labuan":["Labuan"],"Wp Putrajaya":["Putrajaya"]};
+  var F=null,FM=null,ORIG=null,last='';
+  function q(s,r){return (r||document).querySelector(s);}
+  function qa(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+  function radios(){return qa('input[type=radio][name=pakej]');}
+  function cur(){var r=radios();for(var i=0;i<r.length;i++)if(r[i].checked)return i;return 1;}
+  function itemOf(el){return el&&el.closest('.ladi-form > .ladi-element');}
+  function pcState(pc){var n=parseInt((pc||'').slice(0,2),10);if(isNaN(n)||pc.length<5)return null;
+    var m=[[1,2,'Perlis'],[5,9,'Kedah'],[10,14,'Penang'],[15,18,'Kelantan'],[20,24,'Terengganu'],[25,28,'Pahang'],[39,39,'Pahang'],[49,49,'Pahang'],[30,36,'Perak'],[40,48,'Selangor'],[63,64,'Selangor'],[68,68,'Selangor'],[50,60,'Wp Kuala Lumpur'],[62,62,'Wp Putrajaya'],[70,73,'Negeri Sembilan'],[75,78,'Melaka'],[79,86,'Johor'],[87,87,'Wp Labuan'],[88,91,'Sabah'],[93,98,'Sarawak']];
+    for(var i=0;i<m.length;i++)if(n>=m[i][0]&&n<=m[i][1])return m[i][2];return null;}
+  function regOf(s){return s?(/Sabah|Sarawak|Labuan/i.test(s)?'east':'west'):null;}
+  function stateSel(){return q('select[name=state]');}
+  function city(){return q('.kp-city');}
+  function pcEl(){return q('input[name=postcode]');}
+  function setVal(name,v){var el=q('input[name='+name+']');if(el&&el.value!==v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}}
+  function rm(n){return 'RM'+n;}
+  function fillCity(){var c=city(),s=stateSel();if(!c||!s)return;var list=DIST[s.value]||[];c.innerHTML='<option value="">Bandar</option>'+list.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');c.disabled=!list.length;}
+  function calc(){
+    if(!FM)return;
+    var p=PK[cur()],s=stateSel(),pc=pcEl(),pv=pc?pc.value.replace(/\D/g,''):'',g=pv.length===5?pcState(pv):null;
+    var reg=regOf(s&&s.value)||(g?regOf(g):null),hint='';
+    if(pv.length===5&&!g)hint='Poskod tak dikenali. Sila semak semula.';
+    else if(g&&s&&s.value&&regOf(g)!==regOf(s.value))hint='Poskod '+pv+' biasanya di '+g+', tapi negeri dipilih '+s.value+'. Sila semak supaya caj pos betul.';
+    var ship=reg?p[reg]:null,tot=reg?p.price+ship:null,key=[cur(),reg,hint].join('|');
+    radios().forEach(function(r){var it=r.closest('.ladi-form-checkbox-item');if(it)it.classList.toggle('on',r.checked);});
+    if(key===last)return;last=key;
+    var h=q('.kp-hint');if(h){h.textContent=hint;h.className='kp-hint'+(hint?' on':'');}
+    var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
+    var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.val+'</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
+    var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>free shipping</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
+    setVal('caj_pos',reg===null?'':(ship===0?'PERCUMA (free shipping)':rm(ship)+(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)')));
+    setVal('jumlah',tot===null?'':rm(tot));
+    setTimeout(fit,30);
+  }
+  function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}
+  function fit(){
+    if(!F||!FM)return;
+    var sec=F.closest('.ladi-section');if(!sec)return;
+    if(!ORIG){if(!F.offsetHeight)return;ORIG={fh:F.offsetHeight,fb:F.getBoundingClientRect().bottom-sec.getBoundingClientRect().top,anc:[],below:[]};
+      var a=F.parentElement;while(a&&a!==sec){if(a.classList.contains('ladi-element'))ORIG.anc.push([a,a.offsetHeight]);a=a.parentElement;}
+      ORIG.sec=[sec,sec.offsetHeight];
+      var st=sec.getBoundingClientRect().top,ft=F.getBoundingClientRect().top-st;
+      qa('.ladi-section > .ladi-container > .ladi-element',sec).forEach(function(e){if(e.contains(F))return;var r=e.getBoundingClientRect(),top=r.top-st;
+        if(top>=ORIG.fb-4)ORIG.below.push([e,e.offsetTop]);
+        else if(top<=ft+4&&r.bottom-st>=ORIG.fb-20)ORIG.anc.push([e,e.offsetHeight]);});}
+    var nh=FM.scrollHeight,d=nh-ORIG.fh;
+    F.style.setProperty('height',nh+'px','important');
+    ORIG.anc.forEach(function(x){x[0].style.setProperty('height',(x[1]+d)+'px','important');var bx=x[0].querySelector(':scope > .ladi-box');if(bx)bx.style.setProperty('height','100%','important');});
+    ORIG.below.forEach(function(x){x[0].style.setProperty('top',(x[1]+d)+'px','important');});
+    ORIG.sec[0].style.setProperty('height',(ORIG.sec[1]+d)+'px','important');
+  }
+  function kpErr(el,m){if(!el)return;el.classList.add('kp-bad');var d=document.createElement('div');d.className='kp-err';d.textContent=m;d.style.order=el.style.order;el.parentNode.insertBefore(d,el.nextSibling);setTimeout(fit,30);}
+  function kpClr(el){qa(el?'.kp-err':'.kp-err').forEach(function(d){if(!el||d.previousSibling===el)d.parentNode.removeChild(d);});qa(el?'.kp-bad':'.kp-bad').forEach(function(x){if(!el||x===el)x.classList.remove('kp-bad');});setTimeout(fit,30);}
+  function build(){
+    var r0=radios()[0];if(!r0)return false;
+    FM=r0.closest('.ladi-form');F=FM&&FM.parentElement;if(!F||F.getAttribute('data-kp'))return !!F;F.setAttribute('data-kp','1');F.classList.add('kp-form');
+    var kids=qa(':scope > .ladi-element',FM),base=FM.getBoundingClientRect().top;
+    kids.sort(function(a,b){var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return (ra.top-rb.top)||(ra.left-rb.left);}).forEach(function(e,i){e.style.order=(i+1)*2;});
+    var pkI=itemOf(r0);pkI.classList.add('kp-pk');
+    var s=stateSel(),stI=itemOf(s);if(stI)stI.classList.add('kp-st');
+    ['caj_pos','jumlah'].forEach(function(n){var el=itemOf(q('input[name='+n+']'));if(el)el.classList.add('kp-hide');});
+    kids.forEach(function(e){var t=(e.textContent||'').trim();if(/^(Caj pos|Jumlah bayaran)$/.test(t))e.classList.add('kp-hide');if(t==='Negeri'){var d=e.querySelector('.ladi-paragraph')||e;d.textContent='Negeri & bandar';}});
+    var btn=kids.filter(function(e){return e.querySelector('.ladi-button');})[0];if(btn)btn.classList.add('kp-btn');
+    radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML='<div class="kp-t"><b>'+p.val+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
+      if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
+    if(s&&!city()){var c=document.createElement('select');c.className='kp-city ladi-form-control';s.parentNode.appendChild(c);var o0=s.querySelector('option[value=""]');if(o0)o0.textContent='Pilih negeri';fillCity();
+      s.addEventListener('change',function(){fillCity();last='';calc();});}
+    var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';
+    x.style.order=btn?(parseInt(btn.style.order,10)-1):999;FM.appendChild(x);
+    var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value){st.value=g;fillCity();st.dispatchEvent(new Event('change',{bubbles:true}));}last='';calc();});}
+    if(!radios().some(function(r){return r.checked;}))pick(1);
+    document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.kp-btn');if(!b)return;
+      var nm=q('input[name=name]'),ph=q('input[name=phone]'),ad=q('textarea[name=message]')||q('textarea[name=address]')||q('textarea'),st=stateSel(),c=city(),errs=[];
+      if(!nm||!nm.value.trim())errs.push([itemOf(nm),'Sila isi nama anda']);
+      if(!ph||ph.value.replace(/\D/g,'').length<9)errs.push([itemOf(ph),'Sila isi no. telefon yang betul (contoh: 012-345 6789)']);
+      if(!ad||!ad.value.trim())errs.push([itemOf(ad),'Sila isi alamat penghantaran']);
+      if(!st||!st.value)errs.push([itemOf(st),'Sila pilih negeri']);
+      else if(c&&!c.disabled&&!c.value)errs.push([itemOf(st),'Sila pilih bandar']);
+      kpClr();
+      if(errs.length){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();errs.forEach(function(x){kpErr(x[0],x[1]);});if(errs[0][0])errs[0][0].scrollIntoView({behavior:'smooth',block:'center'});return;}
+      if(c&&c.value&&ad.value.indexOf(', '+c.value)<0){ad.value=ad.value.replace(/\s+$/,'')+', '+c.value;ad.dispatchEvent(new Event('input',{bubbles:true}));}
+      last='';calc();},true);
+    document.addEventListener('input',function(e){var it=e.target&&e.target.closest&&e.target.closest('.kp-bad');if(it)kpClr(it);},true);
+    return true;
+  }
+  function init(){
+    if(!build()){setTimeout(init,300);return;}
+    document.addEventListener('change',function(){last='';calc();},true);
+    last='';calc();fit();
+    setInterval(function(){calc();if(!ORIG)fit();},400);window.addEventListener('resize',fit);setTimeout(fit,800);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
