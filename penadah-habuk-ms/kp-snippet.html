@@ -37,11 +37,7 @@
 .kp-btn{margin-top:8px}
 .kp-lb{margin-top:8px!important}
 .kp-cod .ladi-paragraph,.kp-cod p{color:#5b6678!important;text-align:center!important}
-.kp-hp{cursor:pointer;transition:transform .18s}
-.kp-hp .kp-hpbox>.ladi-box{transition:all .18s;background:#fff!important;border:2px solid #c5cbd6!important}
-.kp-hp.pk-on{transform:translateY(-3px) scale(1.02);z-index:5}
-.kp-hp.pk-on .kp-hpbox>.ladi-box{background:#fff5f6!important;border:2px solid #ff4f5e!important;box-shadow:0 10px 22px rgba(0,0,0,.18),0 0 0 4px rgba(255,79,94,.25)!important}
-.kp-hp.pk-on::after{content:"\2713";position:absolute;left:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:#ff4f5e;color:#fff;font:800 14px/24px Arial,sans-serif;text-align:center;z-index:9}
+
 </style>
 <script>
 (function(){
@@ -65,14 +61,12 @@
   function fillCity(){var c=city(),s=stateSel();if(!c||!s)return;var list=DIST[s.value]||[];c.innerHTML='<option value="">Bandar</option>'+list.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');c.disabled=!list.length;}
   function calc(){
     if(!FM)return;
-    if(HP.filter(Boolean).length<3)findHP();
     var p=PK[cur()],s=stateSel(),pc=pcEl(),pv=pc?pc.value.replace(/\D/g,''):'',g=pv.length===5?pcState(pv):null;
     var reg=regOf(s&&s.value)||(g?regOf(g):null),hint='';
     if(pv.length===5&&!g)hint='Poskod tak dikenali. Sila semak semula.';
     else if(g&&s&&s.value&&regOf(g)!==regOf(s.value))hint='Poskod '+pv+' biasanya di '+g+', tapi negeri dipilih '+s.value+'. Sila semak supaya caj pos betul.';
     var ship=reg?p[reg]:null,tot=reg?p.price+ship:null,key=[cur(),reg,hint].join('|');
     radios().forEach(function(r){var it=r.closest('.ladi-form-checkbox-item');if(it)it.classList.toggle('on',r.checked);});
-    HP.forEach(function(e,j){if(e)e.classList.toggle('pk-on',j===cur());});
     if(key===last)return;last=key;
     var h=q('.kp-hint');if(h){h.textContent=hint;h.className='kp-hint'+(hint?' on':'');}
     var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
@@ -82,8 +76,6 @@
     setVal('jumlah',tot===null?'':rm(tot));
     setTimeout(fit,30);
   }
-  var HP=[];
-  function findHP(){var seen={};qa('.ladi-element').forEach(function(e){if(F&&F.contains(e))return;var t=(e.innerText||'').trim(),m=t.match(/^(3|6|9) PCS\s*\n\s*RM\d+/);if(!m||!e.offsetWidth||e.offsetWidth>220||seen[m[1]])return;var i={'3':0,'6':1,'9':2}[m[1]];seen[m[1]]=1;if(HP[i])return;e.classList.add('kp-hp');var bx=[].slice.call(e.querySelectorAll('.ladi-element')).filter(function(x){return x.querySelector(':scope > .ladi-box');}).sort(function(a,b){return b.offsetWidth*b.offsetHeight-a.offsetWidth*a.offsetHeight;})[0];if(bx)bx.classList.add('kp-hpbox');e.addEventListener('click',function(){pick(i);});HP[i]=e;});}
   function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}
   function fit(){
     if(!F||!FM)return;
@@ -124,7 +116,6 @@
     var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';
     x.style.order=30;FM.appendChild(x);
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value){st.value=g;fillCity();st.dispatchEvent(new Event('change',{bubbles:true}));}last='';calc();});}
-    findHP();
     if(!radios().some(function(r){return r.checked;}))pick(1);
     document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.kp-btn');if(!b)return;
       var nm=q('input[name=name]'),ph=q('input[name=phone]'),ad=q('textarea[name=message]')||q('textarea[name=address]')||q('textarea'),st=stateSel(),c=city(),errs=[];
