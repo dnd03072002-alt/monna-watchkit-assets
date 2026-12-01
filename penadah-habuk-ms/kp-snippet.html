@@ -35,6 +35,7 @@
 .kp-bad .ladi-form-item-background{box-shadow:0 0 0 2px #d63443!important;border-color:#d63443!important}
 .kp-st.kp-bad .ladi-form-item{border-color:#d63443!important}
 .kp-btn{margin-top:8px}
+.kp-lb{margin-top:8px!important}
 </style>
 <script>
 (function(){
@@ -96,18 +97,18 @@
     var r0=radios()[0];if(!r0)return false;
     FM=r0.closest('.ladi-form');F=FM&&FM.parentElement;if(!F||F.getAttribute('data-kp'))return !!F;F.setAttribute('data-kp','1');F.classList.add('kp-form');
     var kids=qa(':scope > .ladi-element',FM),base=FM.getBoundingClientRect().top;
-    kids.sort(function(a,b){var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return (ra.top-rb.top)||(ra.left-rb.left);}).forEach(function(e,i){e.style.order=(i+1)*2;});
+    var SEQ=[['p',/^1\. Pilih pakej/],['f','pakej'],['p',/^Nama/],['f','name'],['p',/^No\. telefon/],['f','phone'],['p',/^Alamat/],['f','message'],['p',/^Negeri/],['f','state'],['p',/^Poskod/],['f','postcode']];kids.forEach(function(e){var inp=e.querySelector('input,select,textarea'),t=(e.textContent||'').trim(),o=60;SEQ.forEach(function(x,i){if(x[0]==='f'&&inp&&(inp.name===x[1]||(x[1]==='message'&&inp.tagName==='TEXTAREA')))o=i*2+2;else if(x[0]==='p'&&!inp&&x[1].test(t)){o=i*2+2;if(i>0)e.classList.add('kp-lb');}});if(!inp&&/Bayar bila barang sampai/.test(t))o=50;e.style.order=o;});
     var pkI=itemOf(r0);pkI.classList.add('kp-pk');
     var s=stateSel(),stI=itemOf(s);if(stI)stI.classList.add('kp-st');
     ['caj_pos','jumlah'].forEach(function(n){var el=itemOf(q('input[name='+n+']'));if(el)el.classList.add('kp-hide');});
     kids.forEach(function(e){var t=(e.textContent||'').trim();if(/^(Caj pos|Jumlah bayaran)$/.test(t))e.classList.add('kp-hide');if(t==='Negeri'){var d=e.querySelector('.ladi-paragraph')||e;d.textContent='Negeri & bandar';}});
-    var btn=kids.filter(function(e){return e.querySelector('.ladi-button');})[0];if(btn)btn.classList.add('kp-btn');
+    var btn=kids.filter(function(e){return e.querySelector('.ladi-button');})[0];if(btn){btn.classList.add('kp-btn');btn.style.order=40;}
     radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML='<div class="kp-t"><b>'+p.val+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
       if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
     if(s&&!city()){var c=document.createElement('select');c.className='kp-city ladi-form-control';s.parentNode.appendChild(c);var o0=s.querySelector('option[value=""]');if(o0)o0.textContent='Pilih negeri';fillCity();
       s.addEventListener('change',function(){fillCity();last='';calc();});}
     var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';
-    x.style.order=btn?(parseInt(btn.style.order,10)-1):999;FM.appendChild(x);
+    x.style.order=30;FM.appendChild(x);
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value){st.value=g;fillCity();st.dispatchEvent(new Event('change',{bubbles:true}));}last='';calc();});}
     if(!radios().some(function(r){return r.checked;}))pick(1);
     document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.kp-btn');if(!b)return;
