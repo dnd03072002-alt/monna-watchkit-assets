@@ -65,6 +65,7 @@
   function fillCity(){var c=city(),s=stateSel();if(!c||!s)return;var list=DIST[s.value]||[];c.innerHTML='<option value="">Bandar</option>'+list.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');c.disabled=!list.length;}
   function calc(){
     if(!FM)return;
+    if(HP.filter(Boolean).length<3)findHP();
     var p=PK[cur()],s=stateSel(),pc=pcEl(),pv=pc?pc.value.replace(/\D/g,''):'',g=pv.length===5?pcState(pv):null;
     var reg=regOf(s&&s.value)||(g?regOf(g):null),hint='';
     if(pv.length===5&&!g)hint='Poskod tak dikenali. Sila semak semula.';
@@ -82,7 +83,7 @@
     setTimeout(fit,30);
   }
   var HP=[];
-  function findHP(){var seen={};qa('.ladi-element').forEach(function(e){if(F&&F.contains(e))return;var t=(e.innerText||'').trim(),m=t.match(/^(3|6|9) PCS\s*\n\s*RM\d+/);if(!m||e.offsetWidth>220||seen[m[1]])return;var i={'3':0,'6':1,'9':2}[m[1]];seen[m[1]]=1;e.classList.add('kp-hp');var bx=[].slice.call(e.querySelectorAll('.ladi-element')).filter(function(x){return x.querySelector(':scope > .ladi-box');}).sort(function(a,b){return b.offsetWidth*b.offsetHeight-a.offsetWidth*a.offsetHeight;})[0];if(bx)bx.classList.add('kp-hpbox');e.addEventListener('click',function(){pick(i);});HP[i]=e;});}
+  function findHP(){var seen={};qa('.ladi-element').forEach(function(e){if(F&&F.contains(e))return;var t=(e.innerText||'').trim(),m=t.match(/^(3|6|9) PCS\s*\n\s*RM\d+/);if(!m||!e.offsetWidth||e.offsetWidth>220||seen[m[1]])return;var i={'3':0,'6':1,'9':2}[m[1]];seen[m[1]]=1;if(HP[i])return;e.classList.add('kp-hp');var bx=[].slice.call(e.querySelectorAll('.ladi-element')).filter(function(x){return x.querySelector(':scope > .ladi-box');}).sort(function(a,b){return b.offsetWidth*b.offsetHeight-a.offsetWidth*a.offsetHeight;})[0];if(bx)bx.classList.add('kp-hpbox');e.addEventListener('click',function(){pick(i);});HP[i]=e;});}
   function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}
   function fit(){
     if(!F||!FM)return;
