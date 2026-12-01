@@ -36,6 +36,7 @@
 .kp-st.kp-bad .ladi-form-item{border-color:#d63443!important}
 .kp-btn{margin-top:8px}
 .kp-lb{margin-top:8px!important}
+.kp-cod .ladi-paragraph,.kp-cod p{color:#5b6678!important;text-align:center!important}
 </style>
 <script>
 (function(){
@@ -101,7 +102,7 @@
     var r0=radios()[0];if(!r0)return false;
     FM=r0.closest('.ladi-form');F=FM&&FM.parentElement;if(!F||F.getAttribute('data-kp'))return !!F;F.setAttribute('data-kp','1');F.classList.add('kp-form');
     var kids=qa(':scope > .ladi-element',FM),base=FM.getBoundingClientRect().top;
-    var SEQ=[['p',/^1\. Pilih pakej/],['f','pakej'],['p',/^Nama/],['f','name'],['p',/^No\. telefon/],['f','phone'],['p',/^Alamat/],['f','message'],['p',/^Negeri/],['f','state'],['p',/^Poskod/],['f','postcode']];kids.forEach(function(e){var inp=e.querySelector('input,select,textarea'),t=(e.textContent||'').trim(),o=60;SEQ.forEach(function(x,i){if(x[0]==='f'&&inp&&(inp.name===x[1]||(x[1]==='message'&&inp.tagName==='TEXTAREA')))o=i*2+2;else if(x[0]==='p'&&!inp&&x[1].test(t)){o=i*2+2;if(i>0)e.classList.add('kp-lb');}});if(!inp&&/Bayar bila barang sampai/.test(t))o=50;e.style.order=o;});
+    var SEQ=[['p',/^1\. Pilih pakej/],['f','pakej'],['p',/^Nama/],['f','name'],['p',/^No\. telefon/],['f','phone'],['p',/^Alamat/],['f','message'],['p',/^Negeri/],['f','state'],['p',/^Poskod/],['f','postcode']];kids.forEach(function(e){var inp=e.querySelector('input,select,textarea'),t=(e.textContent||'').trim(),o=60;SEQ.forEach(function(x,i){if(x[0]==='f'&&inp&&(inp.name===x[1]||(x[1]==='message'&&inp.tagName==='TEXTAREA')))o=i*2+2;else if(x[0]==='p'&&!inp&&x[1].test(t)){o=i*2+2;if(i>0)e.classList.add('kp-lb');}});if(!inp&&/Bayar bila barang sampai/.test(t)){o=50;e.classList.add('kp-cod');}e.style.order=o;});
     var pkI=itemOf(r0);pkI.classList.add('kp-pk');
     var s=stateSel(),stI=itemOf(s);if(stI)stI.classList.add('kp-st');
     ['caj_pos','jumlah'].forEach(function(n){var el=itemOf(q('input[name='+n+']'));if(el)el.classList.add('kp-hide');});
