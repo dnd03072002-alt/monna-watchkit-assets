@@ -1,13 +1,13 @@
 <style>
-#FORM3>.ladi-form>.ladi-element:not(#PARAGRAPH23):not(#PARAGRAPH25):not(#PARAGRAPH26):not(#PARAGRAPH27):not(#PARAGRAPH29):not(#PARAGRAPH32):not(#PARAGRAPH33):not(#FORM_ITEM11):not(#FORM_ITEM12):not(#FORM_ITEM13):not(#FORM_ITEM14):not(#FORM_ITEM19):not(#FORM_ITEM15):not(#BUTTON5){display:none!important}
+#FORM3>.ladi-form>.ladi-element:not(#PARAGRAPH23):not(#PARAGRAPH25):not(#PARAGRAPH26):not(#PARAGRAPH27):not(#PARAGRAPH29):not(#PARAGRAPH32):not(#PARAGRAPH33):not(#FORM_ITEM11):not(#FORM_ITEM12):not(#FORM_ITEM13):not(#FORM_ITEM14):not(#FORM_ITEM19):not(#FORM_ITEM15):not(#PARAGRAPH37):not(#FORM_ITEM20):not(#BUTTON5){display:none!important}
 #FORM3{height:auto!important}
 #FORM3>.ladi-form{position:relative!important;height:auto!important;display:flex!important;flex-direction:column;gap:6px;padding-bottom:4px}
 #FORM3>.ladi-form>.ladi-element{position:relative!important;top:auto!important;left:auto!important;width:348px!important;margin-left:0!important}
 #PARAGRAPH25{order:1}#FORM_ITEM11{order:2}
 #PARAGRAPH26{order:5;margin-top:8px}#FORM_ITEM12{order:6}#PARAGRAPH27{order:7;margin-top:8px}#FORM_ITEM13{order:8}
 #PARAGRAPH29{order:9;margin-top:8px}#FORM_ITEM14{order:10}#PARAGRAPH32{order:11;margin-top:8px}#FORM_ITEM19{order:12}
-#PARAGRAPH33{order:13;margin-top:8px}#FORM_ITEM15{order:14}.kp-extra{order:15}#BUTTON5{order:20;margin-top:8px}#PARAGRAPH23{order:21}
-#PARAGRAPH35,#FORM_ITEM16,#PARAGRAPH37,#FORM_ITEM17,#FORM_ITEM18{display:none!important}
+#PARAGRAPH33{order:13;margin-top:8px}#FORM_ITEM15{order:14}#PARAGRAPH37{order:15;margin-top:8px}#FORM_ITEM20{order:16}.kp-extra{order:17}#BUTTON5{order:20;margin-top:8px}#PARAGRAPH23{order:21}
+#PARAGRAPH35,#FORM_ITEM16,#FORM_ITEM17,#FORM_ITEM18{display:none!important}
 #FORM_ITEM11{height:auto!important}
 #FORM_ITEM11 .ladi-form-item-container,#FORM_ITEM11 .ladi-form-item{position:static!important;height:auto!important}
 #FORM_ITEM11 .ladi-form-item-background{display:none!important}
@@ -43,7 +43,7 @@
 #FORM_ITEM19.kp-bad .ladi-form-item{border-color:#d63443!important}
 
 /* tema hijau, huruf besar (ikut versi pratonton) */
-#PARAGRAPH25 .ladi-paragraph,#PARAGRAPH26 .ladi-paragraph,#PARAGRAPH27 .ladi-paragraph,#PARAGRAPH29 .ladi-paragraph,#PARAGRAPH32 .ladi-paragraph,#PARAGRAPH33 .ladi-paragraph{font-size:17px!important;font-weight:800!important;color:#1d2321!important;line-height:1.4!important}
+#PARAGRAPH25 .ladi-paragraph,#PARAGRAPH26 .ladi-paragraph,#PARAGRAPH27 .ladi-paragraph,#PARAGRAPH29 .ladi-paragraph,#PARAGRAPH32 .ladi-paragraph,#PARAGRAPH33 .ladi-paragraph,#PARAGRAPH37 .ladi-paragraph{font-size:17px!important;font-weight:800!important;color:#1d2321!important;line-height:1.4!important}
 #FORM3 .ladi-form-item-background{background:#fff!important;border:2px solid #b9c2bb!important;border-radius:10px!important}
 #FORM3 .ladi-form-control{font-size:18px!important;color:#1d2321!important}
 #FORM3 .ladi-form-control::placeholder{color:#8a948e!important}
@@ -75,9 +75,9 @@
 
 /* padat */
 #FORM3>.ladi-form{gap:4px!important}
-#PARAGRAPH25 .ladi-paragraph,#PARAGRAPH26 .ladi-paragraph,#PARAGRAPH27 .ladi-paragraph,#PARAGRAPH29 .ladi-paragraph,#PARAGRAPH32 .ladi-paragraph,#PARAGRAPH33 .ladi-paragraph{font-size:15px!important}
+#PARAGRAPH25 .ladi-paragraph,#PARAGRAPH26 .ladi-paragraph,#PARAGRAPH27 .ladi-paragraph,#PARAGRAPH29 .ladi-paragraph,#PARAGRAPH32 .ladi-paragraph,#PARAGRAPH33 .ladi-paragraph,#PARAGRAPH37 .ladi-paragraph{font-size:15px!important}
 #PARAGRAPH26,#PARAGRAPH27,#PARAGRAPH29,#PARAGRAPH32,#PARAGRAPH33{margin-top:4px!important}
-#FORM_ITEM12,#FORM_ITEM13,#FORM_ITEM15,#FORM_ITEM19{height:44px!important}
+#FORM_ITEM12,#FORM_ITEM13,#FORM_ITEM15,#FORM_ITEM19,#FORM_ITEM20{height:44px!important;width:360px!important}
 #FORM_ITEM14{height:58px!important}
 #FORM3 .ladi-form-control{font-size:16px!important}
 #FORM_ITEM11 .ladi-form-checkbox-box-item{gap:8px!important}
@@ -130,8 +130,7 @@
     var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
     var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.val+'</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
     var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
-    setVal('caj_pos',reg===null?'':(ship===0?'PERCUMA (free shipping)':rm(ship)+(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)')));
-    setVal('jumlah',tot===null?'':rm(tot));
+    radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Kepala Paip Tong Air: RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
     setTimeout(fit,30);
   }
   function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}
@@ -151,7 +150,7 @@
     var fm=f.querySelector('.ladi-form');
     radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.val+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
       if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
-    [['PARAGRAPH25','1. Pilih pakej'],['PARAGRAPH26','2. Nama'],['PARAGRAPH27','3. No. telefon'],['PARAGRAPH29','4. Alamat penghantaran'],['PARAGRAPH32','5. Negeri & bandar'],['PARAGRAPH33','6. Poskod']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON5'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='SAHKAN PESANAN';var cd=$('PARAGRAPH23'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Bayar semasa terima barang (COD)';
+    [['PARAGRAPH25','1. Pilih pakej'],['PARAGRAPH26','2. Nama'],['PARAGRAPH27','3. No. telefon'],['PARAGRAPH29','4. Alamat penghantaran'],['PARAGRAPH32','5. Negeri & bandar'],['PARAGRAPH33','6. Poskod'],['PARAGRAPH37','7. Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON5'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='SAHKAN PESANAN';var cd=$('PARAGRAPH23'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Bayar semasa terima barang (COD)';
     var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';fm.appendChild(x);
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value)setState(g);last='';calc();});}
     if(!radios().some(function(r){return r.checked;}))pick(1);
