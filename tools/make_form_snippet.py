@@ -10,7 +10,9 @@ config.json:
  "offers": [["dòng to","dòng nhỏ"], ...],   # dòng ưu đãi thanh ghim
  "thumb": "https://w.ladicdn.com/...jpg",   # ảnh nhỏ thanh ghim
  "button": "HANTAR TEMPAHAN",
- "cod": "Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD)."
+ "cod": "Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).",
+ "variants": [{"field":"warna","label":"Warna","options":["Hitam","Putih"]},{"field":"kosong","label":"Saiz","options":["S","M","L"]}],  # tuỳ chọn: màu -> cột N, size -> cột L
+ "theme": {"primary":"#1f5e3b","primary_light":"#e8f2ea","accent":"#e8590c","accent_dark":"#b8460a","accent_2":"#ff7a1a","accent_3":"#ff8a3d"}  # tuỳ chọn: màu theo thiết kế trang
 }
 """
 import json, re, sys, os
@@ -46,6 +48,13 @@ def main(cfg):
     # dock nút: chọn gói mặc định
     s=s.replace("e.preventDefault();pick(2);toForm();","e.preventDefault();pick("+d+");toForm();")
     s=s.replace("/biji/.test(s)","/"+cfg.get('unit_word','biji')+"/.test(s)")
+    v=cfg.get('variants',[])
+    if v:
+        s=s.replace("var VARIANTS=[];","var VARIANTS="+json.dumps(v,ensure_ascii=False)+";",1)
+    th=cfg.get('theme',{})
+    base={'primary':'#1f5e3b','primary_light':'#e8f2ea','accent':'#e8590c','accent_dark':'#b8460a','accent_2':'#ff7a1a','accent_3':'#ff8a3d'}
+    for k,old in base.items():
+        if th.get(k): s=re.sub(re.escape(old),th[k],s,flags=re.I)
     return s
 if __name__=='__main__':
     sys.stdout.write(main(json.load(open(sys.argv[1]))))

@@ -130,9 +130,17 @@
 #FORM2>.ladi-form>#PARAGRAPH4{margin-top:14px!important;height:auto!important}
 #FORM2>.ladi-form{padding-bottom:10px!important}
 .kp-err{font-size:13.5px!important}
+
+.kp-var{grid-column:1 / -1;order:2;margin-top:6px}
+.kp-var-l{margin:0 0 4px;font:800 13.5px/1.3 "Be Vietnam Pro",Arial,sans-serif;color:#1d2321}
+.kp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kp-chip{border:1.5px solid #b9c2bb;background:#fff;border-radius:999px;padding:6px 13px;font:700 13.5px "Be Vietnam Pro",Arial,sans-serif;color:#1d2321;cursor:pointer}
+.kp-chip.on{border:2px solid #1f5e3b;background:#e8f2ea;color:#1f5e3b}
+.kp-vbad .kp-chip{border-color:#b42318}
 </style>
 <script>
 (function(){
+  var VARIANTS=[]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
   var PK=[{val:'Set 6',n:'6 biji',sub:'Siap 12 skru · + pos RM5 / RM10 (Sabah, Sarawak)',price:29,west:5,east:10},{val:'Set 12',n:'12 biji',sub:'Siap 24 skru · pos PERCUMA',price:59,west:0,east:0},{val:'Set 18',n:'18 biji',sub:'Siap 36 skru · pos PERCUMA · paling jimat',price:69,west:0,east:0,hot:'PALING JIMAT'}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
@@ -187,6 +195,8 @@
     radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.val+' · '+p.n+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
       if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
     [['PARAGRAPH5','Pilih pakej'],['PARAGRAPH6','Nama'],['PARAGRAPH7','No. telefon'],['PARAGRAPH10','Negeri & bandar'],['PARAGRAPH9','Alamat penghantaran'],['PARAGRAPH12','Poskod'],['PARAGRAPH16','Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON2'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='HANTAR TEMPAHAN';var cd=$('PARAGRAPH4'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).';
+    var pkEl=$('FORM_ITEM2');VARIANTS.forEach(function(v){var inp=q('#FORM2 input[name='+v.field+']');if(!inp||!pkEl)return;var b=document.createElement('div');b.className='kp-var';b.setAttribute('data-f',v.field);b.innerHTML='<p class="kp-var-l">'+v.label+'</p><div class="kp-chips">'+v.options.map(function(o){return '<button type="button" class="kp-chip">'+o+'</button>';}).join('')+'</div>';pkEl.parentNode.insertBefore(b,pkEl.nextSibling);
+      [].forEach.call(b.querySelectorAll('.kp-chip'),function(c){c.addEventListener('click',function(e){e.preventDefault();[].forEach.call(b.querySelectorAll('.kp-chip'),function(z){z.classList.toggle('on',z===c);});inp.value=c.textContent;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));b.classList.remove('kp-vbad');setTimeout(fit,30);});});});
     var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';fm.appendChild(x);
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value)setState(g);last='';calc();});}
     if(!radios().some(function(r){return r.checked;}))pick(2);
@@ -195,6 +205,7 @@
       if(!nm||!nm.value.trim())errs.push(['FORM_ITEM3','Sila isi nama anda']);
       if(!ph||ph.value.replace(/\D/g,'').length<9)errs.push(['FORM_ITEM4','Sila isi no. telefon yang betul (contoh: 012-345 6789)']);
       if(!ad||!ad.value.trim())errs.push(['FORM_ITEM5','Sila isi alamat penghantaran']);
+      VARIANTS.forEach(function(v){var inp=q('#FORM2 input[name='+v.field+']'),b=q('.kp-var[data-f='+v.field+']');if(inp&&!inp.value.trim()){errs.unshift(['FORM_ITEM2','Sila pilih '+v.label.toLowerCase()]);if(b)b.classList.add('kp-vbad');}});
       if(!st||!st.value)errs.push(['FORM_ITEM10','Sila pilih negeri']);
       else if(c&&c.options.length>1&&!c.value)errs.push(['FORM_ITEM10','Sila pilih bandar']);
       kpClr();
