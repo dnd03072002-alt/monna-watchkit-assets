@@ -44,7 +44,7 @@ var css=''+
 '.rf-form .rf-btn{height:50px!important;margin-top:6px!important}'+
 '.rf-form .rf-btn .ladi-button-background{background:'+OR+'!important;border-radius:12px!important;box-shadow:0 4px 0 #b8460a!important}'+
 '.rf-form .rf-btn .ladi-headline{font:800 18px "Be Vietnam Pro",Arial,sans-serif!important;color:#fff!important}'+
-'.rf-off{transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)!important;animation:none!important}'+'.rf-ot{position:absolute;overflow:hidden;z-index:3}.rf-ot p{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(60%);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}'+'.rf-ot p.on{opacity:1;transform:none}.rf-ot p.out{opacity:0;transform:translateY(-60%)}'+'.rf-ot b{display:block;font:800 15.5px/19px "Be Vietnam Pro",Arial,sans-serif;color:#1d2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+'.rf-ot small{display:block;font:400 12px/16px "Be Vietnam Pro",Arial,sans-serif;color:#46504b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+'.rf-dk .ladi-box{overflow:hidden}.rf-dk .ladi-box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:5;background:linear-gradient(90deg,'+G+','+OR+',#ffb703,'+G+');background-size:300% 100%;animation:rfShine 4s linear infinite}'+
+'.rf-off{transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)!important;animation:none!important}'+'.rf-ot{position:absolute;overflow:hidden;z-index:3}.rf-ot p{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(60%);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}'+'.rf-ot p.on{opacity:1;transform:none}.rf-ot p.out{opacity:0;transform:translateY(-60%)}'+'.rf-ot b{display:block;font:800 15.5px/19px "Be Vietnam Pro",Arial,sans-serif;color:#1d2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+'.rf-ot small{display:block;font:400 12px/16px "Be Vietnam Pro",Arial,sans-serif;color:#46504b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+'.rf-form .rf-cod{margin-top:12px!important;height:auto!important}.rf-dk .ladi-box{overflow:hidden}.rf-dk .ladi-box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:5;background:linear-gradient(90deg,'+G+','+OR+',#ffb703,'+G+');background-size:300% 100%;animation:rfShine 4s linear infinite}'+
 '.rf-dk{border-radius:18px!important;overflow:hidden!important;box-shadow:0 10px 30px rgba(16,40,24,.28)!important}'+
 '.rf-dk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:5;background:linear-gradient(90deg,'+G+','+OR+',#ffb703,'+G+');background-size:300% 100%;animation:rfShine 4s linear infinite}'+
 '@keyframes rfShine{to{background-position:300% 0}}'+
@@ -111,9 +111,11 @@ function fit(){
     var top=L.t,bot=L.t+L.h;
     L.sibs.forEach(function(s){
       if(s.t>=bot-2)sp(s.el,'top',(s.t+d)+'px');
-      else if(s.t<=top+60&&s.t+s.h>=bot-120&&s.h<L.h+200){sp(s.el,'height',(s.h+d)+'px');
+      else if(s.t<=top+60&&s.t+s.h>=bot-120&&s.h<L.h+200){
+        var dd=d;if(i===0&&EL.btn&&s.el.offsetWidth<(ORIG.section?ORIG.section.el.offsetWidth-8:9999)){dd=(F.offsetTop+EL.btn.offsetTop+EL.btn.offsetHeight+14)-s.t-s.h;}
+        sp(s.el,'height',(s.h+dd)+'px');
         if(!s.kids)s.kids=$$('.ladi-element',s.el).filter(function(k){return k.offsetHeight>=s.h-4;}).map(function(k){return {el:k,h:k.offsetHeight};});
-        s.kids.forEach(function(k){sp(k.el,'height',(k.h+d)+'px');});}
+        s.kids.forEach(function(k){sp(k.el,'height',(k.h+dd)+'px');});}
     });
   });
   if(ORIG.section)sp(ORIG.section.el,'height',(ORIG.section.h+d)+'px');
@@ -145,7 +147,7 @@ function buildForm(){
   ORIG=snapshot();alignToBox();
   F.setAttribute('data-rf','1');F.classList.add('rf-form');
   $$(':scope > .ladi-element',FM).forEach(function(el){
-    var k=classify(el);if(!k){el.style.order=18;el.classList.add('rf-full');return;}
+    var k=classify(el);if(!k){el.style.order=18;el.classList.add('rf-full');if(/hubungi anda/i.test(txt(el)))el.classList.add('rf-cod');return;}
     if(EL[k]&&k[0]==='L'){sp(el,'display','none');return;}
     EL[k]=el;var pl=PLAN[k];if(!pl)return;
     el.style.order=pl[0];el.classList.add('rf-'+pl[1]);
