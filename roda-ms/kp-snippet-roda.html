@@ -209,7 +209,7 @@ document.addEventListener('click',function(e){
   var t=e.target;if(!t.closest||t.closest('#FORM2'))return;
   var el=t.closest('.ladi-element');
   for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM29','RM59','RM69'].filter(function(x){return s.indexOf(x)>=0;});
-    if(hit.length===1&&/biji/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);return;}
+    if(hit.length===1&&/biji/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);var sc=document.getElementById('SECTION19');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'});return;}
     if(hit.length>1)return;el=el.parentElement&&el.parentElement.closest('.ladi-element');}
 });
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock();
