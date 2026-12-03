@@ -94,6 +94,40 @@
 #FORM2 .kp-extra{gap:6px!important;margin-top:4px!important}
 #BUTTON2{height:50px!important;margin-top:6px!important}
 #BUTTON2 .ladi-headline{font-size:18px!important}
+
+/* gon: 2 cot */
+#FORM2>.ladi-form{display:grid!important;grid-template-columns:176px 176px;column-gap:8px;row-gap:3px!important;padding-left:12.75px;align-content:start}
+#FORM2>.ladi-form>.ladi-element{width:auto!important;margin-left:0!important;min-width:0}
+#FORM2 .kp-extra,#FORM2 .kp-err{width:auto!important;margin-left:0!important;grid-column:1 / -1}
+#FORM2>.ladi-form>#PARAGRAPH5,#FORM2>.ladi-form>#FORM_ITEM2,#FORM2>.ladi-form>#PARAGRAPH10,#FORM2>.ladi-form>#FORM_ITEM10,#FORM2>.ladi-form>#PARAGRAPH9,#FORM2>.ladi-form>#FORM_ITEM5,#FORM2>.ladi-form>#BUTTON2,#FORM2>.ladi-form>#PARAGRAPH4{grid-column:1 / -1}
+#FORM2>.ladi-form>#PARAGRAPH6,#FORM2>.ladi-form>#FORM_ITEM3,#FORM2>.ladi-form>#PARAGRAPH12,#FORM2>.ladi-form>#FORM_ITEM6{grid-column:1}
+#FORM2>.ladi-form>#PARAGRAPH7,#FORM2>.ladi-form>#FORM_ITEM4,#FORM2>.ladi-form>#PARAGRAPH16,#FORM2>.ladi-form>#FORM_ITEM11{grid-column:2}
+#PARAGRAPH5{order:1}#FORM_ITEM2{order:2}#PARAGRAPH6{order:3}#PARAGRAPH7{order:4}#FORM_ITEM3{order:5}#FORM_ITEM4{order:6}
+#PARAGRAPH10{order:7}#FORM_ITEM10{order:8}#PARAGRAPH9{order:9}#FORM_ITEM5{order:10}
+#PARAGRAPH12{order:11}#PARAGRAPH16{order:12}#FORM_ITEM6{order:13}#FORM_ITEM11{order:14}.kp-extra{order:15}
+#FORM2 .kp-err{order:16!important}#BUTTON2{order:20}#PARAGRAPH4{order:21}
+#FORM2>.ladi-form>#PARAGRAPH6,#FORM2>.ladi-form>#PARAGRAPH7,#FORM2>.ladi-form>#PARAGRAPH9,#FORM2>.ladi-form>#PARAGRAPH10,#FORM2>.ladi-form>#PARAGRAPH12,#FORM2>.ladi-form>#PARAGRAPH16{margin-top:5px!important;height:auto!important}
+#PARAGRAPH5 .ladi-paragraph,#PARAGRAPH6 .ladi-paragraph,#PARAGRAPH7 .ladi-paragraph,#PARAGRAPH9 .ladi-paragraph,#PARAGRAPH10 .ladi-paragraph,#PARAGRAPH12 .ladi-paragraph,#PARAGRAPH16 .ladi-paragraph{font-size:13.5px!important;line-height:1.3!important}
+#FORM2>.ladi-form>#FORM_ITEM3,#FORM2>.ladi-form>#FORM_ITEM4,#FORM2>.ladi-form>#FORM_ITEM6,#FORM2>.ladi-form>#FORM_ITEM10,#FORM2>.ladi-form>#FORM_ITEM11,#FORM2>.ladi-form>#FORM_ITEM5{height:40px!important}
+#FORM2 .ladi-form-control{font-size:15px!important}
+#FORM_ITEM5 textarea{padding-top:9px!important;resize:none}
+#FORM_ITEM2 .ladi-form-checkbox-box-item{gap:6px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item{padding:7px 10px!important;grid-template-columns:18px 1fr!important;gap:9px!important;border-width:1.5px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on{border-width:2px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item::before{width:18px!important;height:18px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on::before{border-width:5px!important}
+#FORM_ITEM2 .kp-t b{font-size:15px!important}
+#FORM_ITEM2 .kp-t small{font-size:11.5px!important;line-height:1.25!important}
+#FORM_ITEM2 .kp-p{font-size:17px!important}
+#FORM_ITEM2 .kp-hot{font-size:10px!important;top:-9px!important;padding:0 7px!important}
+.kp-up{font-size:13px!important;padding:6px 9px!important;border-width:1.5px!important}
+.kp-sum{padding:8px 11px!important;gap:2px!important;font-size:14px!important;border-width:1.5px!important}
+.kp-sum .tot{font-size:19px!important;padding-top:5px!important}
+#FORM2 .kp-extra{gap:5px!important;margin-top:6px!important}
+#FORM2>.ladi-form>#BUTTON2{height:46px!important;margin-top:6px!important}
+#BUTTON2 .ladi-headline{font-size:17px!important}
+#PARAGRAPH4 .ladi-paragraph{font-size:13px!important;line-height:1.35!important}
+.kp-err{font-size:13.5px!important}
 </style>
 <script>
 (function(){
@@ -150,7 +184,7 @@
     var fm=f.querySelector('.ladi-form');
     radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.val+' · '+p.n+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
       if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
-    [['PARAGRAPH5','1. Pilih pakej'],['PARAGRAPH6','2. Nama'],['PARAGRAPH7','3. No. telefon'],['PARAGRAPH10','4. Negeri & bandar'],['PARAGRAPH9','5. Alamat penghantaran'],['PARAGRAPH12','6. Poskod'],['PARAGRAPH16','7. Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON2'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='HANTAR TEMPAHAN';var cd=$('PARAGRAPH4'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).';
+    [['PARAGRAPH5','Pilih pakej'],['PARAGRAPH6','Nama'],['PARAGRAPH7','No. telefon'],['PARAGRAPH10','Negeri & bandar'],['PARAGRAPH9','Alamat penghantaran'],['PARAGRAPH12','Poskod'],['PARAGRAPH16','Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON2'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='HANTAR TEMPAHAN';var cd=$('PARAGRAPH4'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).';
     var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';fm.appendChild(x);
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value)setState(g);last='';calc();});}
     if(!radios().some(function(r){return r.checked;}))pick(2);
