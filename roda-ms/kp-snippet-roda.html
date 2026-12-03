@@ -210,42 +210,52 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<style>
+#SECTION201{height:84px!important;background:transparent!important}
+#SECTION201 #GROUP202{visibility:hidden!important}
+.md-dock{position:absolute;left:8px;right:8px;bottom:8px;z-index:9}
+.md-dk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(16,40,24,.28),0 0 0 1px rgba(31,94,59,.12);position:relative;overflow:hidden;font-family:"Be Vietnam Pro",Arial,sans-serif}
+.md-dk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#1f5e3b,#e8590c,#ffb703,#1f5e3b);background-size:300% 100%;animation:mdShine 4s linear infinite}
+@keyframes mdShine{to{background-position:300% 0}}
+.md-th{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.md-mid{flex:1;min-width:0}
+.md-top{display:flex;align-items:center;gap:6px;margin-bottom:1px}
+.md-tag{background:linear-gradient(90deg,#e8590c,#ff8a3d);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 7px;border-radius:999px;line-height:1.4}
+.md-dots{display:flex;gap:3px}.md-dots i{width:5px;height:5px;border-radius:3px;background:#d9ddd6;transition:all .3s}.md-dots i.on{width:14px;background:#1f5e3b}
+.md-ot{position:relative;height:36px;overflow:hidden}
+.md-ot p{position:absolute;left:0;right:0;top:0;height:36px;margin:0;opacity:0;transform:translateY(60%);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.md-ot p.on{opacity:1;transform:none}.md-ot p.out{opacity:0;transform:translateY(-60%)}
+.md-ot b{display:block;font-size:15.5px;line-height:19px;font-weight:800;color:#1d2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-ot small{display:block;font-size:12px;line-height:16px;color:#46504b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-btn{flex:none;display:flex;align-items:center;gap:4px;text-decoration:none;color:#fff;font-weight:800;font-size:16px;letter-spacing:.3px;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,#ff7a1a,#e8590c);box-shadow:0 4px 0 #b8460a,0 6px 16px rgba(232,89,12,.35);animation:mdGlow 2s infinite;cursor:pointer}
+.md-btn span{font-size:20px;line-height:1}.md-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8460a}
+@keyframes mdGlow{50%{box-shadow:0 4px 0 #b8460a,0 6px 22px rgba(232,89,12,.6)}}
+</style>
 <script>
 (function(){
-var OFFERS=['Set 18 · RM69','RM3.83 sebiji je','+RM10 dapat 6 biji lagi','Pos PERCUMA'];
-var SUBS=['Pos PERCUMA seluruh Malaysia','Harga paling jimat dengan Set 18','Naik dari Set 12 ke Set 18','Untuk Set 12 &amp; Set 18'];
-var G='#1f5e3b',OR='#e8590c';
-var css='.rf-ot{position:absolute;overflow:hidden;z-index:3}.rf-ot p{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(60%);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}'+
-'.rf-ot p.on{opacity:1;transform:none}.rf-ot p.out{opacity:0;transform:translateY(-60%)}'+
-'.rf-ot b{display:block;font:800 15.5px/19px "Be Vietnam Pro",Arial,sans-serif;color:#1d2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-'.rf-ot small{display:block;font:400 12px/16px "Be Vietnam Pro",Arial,sans-serif;color:#46504b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-'.rf-dk .ladi-box{overflow:hidden}.rf-dk .ladi-box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:5;background:linear-gradient(90deg,'+G+','+OR+',#ffb703,'+G+');background-size:300% 100%;animation:rfShine 4s linear infinite}'+
-'@keyframes rfShine{to{background-position:300% 0}}.rf-cta{animation:rfGlow 2s infinite}@keyframes rfGlow{50%{filter:drop-shadow(0 4px 10px rgba(232,89,12,.55))}}';
-function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
+var OFFERS=[['Set 18 · RM69','Pos PERCUMA seluruh Malaysia'],['RM3.83 sebiji je','Harga paling jimat dengan Set 18'],['+RM10 dapat 6 biji lagi','Naik dari Set 12 ke Set 18'],['Pos PERCUMA','Untuk Set 12 &amp; Set 18']];
+var IMG='https://w.ladicdn.com/ladisales/15965/roda-hand-20261202201914923-KbznD.jpg';
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
 function pick(i){var it=document.querySelectorAll('#FORM2 .ladi-form-checkbox-item')[i];if(it)it.click();}
-function leaf(t){var c=$$('.ladi-paragraph,.ladi-headline');for(var i=0;i<c.length;i++)if(txt(c[i])===t)return c[i].closest('.ladi-element');return null;}
-var done=false,tries=0;
+function toForm(){var sc=document.getElementById('SECTION19');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'});}
+var tries=0;
 function dock(){
-  if(done)return;var pr=leaf('PROMO');if(!pr){if(tries++<40)setTimeout(dock,250);return;}done=true;
-  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-  var grp=pr.parentElement,btn=null;
-  $$('.ladi-element',grp).forEach(function(e){if(!btn&&/^TEMPAH/.test(txt(e))&&e.querySelector('.ladi-button,.ladi-headline'))btn=e;});
-  if(!btn)$$('.ladi-element',grp).forEach(function(e){if(!btn&&/^TEMPAH/.test(txt(e)))btn=e;});
-  var ot=document.createElement('div');ot.className='rf-ot';
-  var L=pr.offsetLeft-4,T=pr.offsetTop+pr.offsetHeight+3,W=(btn?btn.offsetLeft:grp.offsetWidth-120)-L-8;
-  ot.style.cssText='left:'+L+'px;top:'+T+'px;width:'+W+'px;height:36px';
-  ot.innerHTML=OFFERS.map(function(o,i){return '<p><b>'+o+'</b><small>'+SUBS[i]+'</small></p>';}).join('');
-  grp.appendChild(ot);var ps=$$('p',ot),k=0;ps[0].classList.add('on');
-  setInterval(function(){var o=ps[k];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out');},450);k=(k+1)%ps.length;ps[k].classList.add('on');},3000);
-  var box=null;$$('.ladi-element',grp).forEach(function(e){if(!box&&e.querySelector('.ladi-box')&&e.offsetWidth>grp.offsetWidth*0.8)box=e;});if(box)box.classList.add('rf-dk');
-  if(btn){btn.classList.add('rf-cta');btn.addEventListener('click',function(){setTimeout(function(){pick(2);},60);});}
+  var sec=document.getElementById('SECTION201');if(!sec){if(tries++<40)setTimeout(dock,250);return;}
+  if(sec.querySelector('.md-dock'))return;
+  var host=sec.querySelector('.ladi-container')||sec;
+  var d=document.createElement('div');d.className='md-dock';
+  d.innerHTML='<div class="md-dk"><img class="md-th" src="'+IMG+'" alt=""><div class="md-mid"><div class="md-top"><span class="md-tag">PROMO</span><span class="md-dots">'+OFFERS.map(function(o,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span></div><div class="md-ot">'+OFFERS.map(function(o,i){return '<p'+(i?'':' class="on"')+'><b>'+o[0]+'</b><small>'+o[1]+'</small></p>';}).join('')+'</div></div><a class="md-btn">TEMPAH<span>›</span></a></div>';
+  host.appendChild(d);
+  var ps=$$('.md-ot p',d),ds=$$('.md-dots i',d),k=0;
+  setInterval(function(){var o=ps[k];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out');},450);k=(k+1)%ps.length;ps[k].classList.add('on');ds.forEach(function(x,j){x.classList.toggle('on',j===k);});},3000);
+  d.querySelector('.md-btn').addEventListener('click',function(e){e.preventDefault();pick(2);toForm();});
 }
 document.addEventListener('click',function(e){
-  var t=e.target;if(!t.closest||t.closest('#FORM2'))return;
+  var t=e.target;if(!t.closest||t.closest('#FORM2')||t.closest('.md-dock'))return;
   var el=t.closest('.ladi-element');
   for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM29','RM59','RM69'].filter(function(x){return s.indexOf(x)>=0;});
-    if(hit.length===1&&/biji/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);var sc=document.getElementById('SECTION19');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    if(hit.length===1&&/biji/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);toForm();return;}
     if(hit.length>1)return;el=el.parentElement&&el.parentElement.closest('.ladi-element');}
 });
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock();
