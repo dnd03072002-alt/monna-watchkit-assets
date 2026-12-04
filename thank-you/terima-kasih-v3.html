@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta name="ladipage-rules" content="v2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terima Kasih | MONNA STORE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#199ef0;--deep:#0b5fd1;--red:#db1a00;--ink:#121212;--mut:#4b5563;--soft:#f3f6fa;--line:#e5e7eb;--green:#16a34a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9edf2;color:var(--ink);font:15px/1.5 Poppins,Arial,sans-serif}
+.page{max-width:420px;margin:0 auto;background:var(--soft);min-height:100vh;overflow:hidden}
+h1,h2,p{margin:0}
+.card{background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 8px 20px -12px rgba(11,95,209,.18)}
+.sec{padding:22px 14px 0}
+.sec h2{font-size:17px;font-weight:700;margin:0 0 10px 4px}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#38b6ff 0%,#199ef0 38%,#0b5fd1 100%);color:#fff;text-align:center;padding:16px 20px 104px}
+.brand{font-weight:800;letter-spacing:2px;font-size:13px;opacity:.95}
+.cf{position:absolute;border-radius:3px}
+.ok{position:relative;width:76px;height:76px;margin:20px auto 0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,255,255,.18),0 0 0 22px rgba(255,255,255,.08)}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.hero h1{font-size:32px;line-height:1.1;font-weight:800;margin-top:24px}
+.hero p{margin-top:8px;font-size:14px;opacity:.94}
+/* ticket */
+.tk{position:relative;margin:-84px 14px 0;background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(11,95,209,.18);z-index:2}
+.tk .nl,.tk .nr{position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:var(--soft)}
+.tk .nl{left:-11px}.tk .nr{right:-11px}
+.trk{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 8px 0;position:relative}
+.trk .ln{position:absolute;left:12.5%;right:12.5%;top:35px;height:3px;background:var(--line)}
+.trk .lf{position:absolute;left:12.5%;width:12%;top:35px;height:3px;background:var(--blue)}
+.trk div{position:relative;z-index:1;text-align:center}
+.trk b{width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:#9ca3af}
+.trk .on b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 5px rgba(25,158,240,.18)}
+.trk .nx b{border-color:var(--blue);color:var(--blue)}
+.trk span{display:block;font-size:11.5px;font-weight:600;line-height:1.25;margin-top:6px;color:var(--mut)}
+.trk .on span{color:var(--ink)}
+.cut{border-top:2px dashed var(--line);margin:18px 18px 0}
+.bot{padding:14px 16px 16px;display:grid;gap:10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.kv small{display:block;font-size:11.5px;color:var(--mut)}
+.kv b{display:block;font-size:13.5px;line-height:1.3}
+.call{display:flex;gap:12px;align-items:center;background:#eaf6fe;border-radius:14px;padding:11px 14px}
+.call .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.call b{display:block;font-size:14px}
+.call small{display:block;font-size:12.5px;color:#28507a;line-height:1.35}
+/* notes */
+.nt{padding:4px 16px}
+.nt div{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.nt div:last-child{border-bottom:0}
+.nt i{flex:none;width:24px;height:24px;border-radius:50%;background:#e7f8ee;color:var(--green);font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nt i.r{background:#fde2df;color:var(--red)}
+.nt b{display:block;font-size:14px}
+.nt small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}
+/* commitments */
+.cm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cmi{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cmi .ic{width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(135deg,#38b6ff,#0b5fd1);display:flex;align-items:center;justify-content:center}
+.cmi .ic.r{background:linear-gradient(135deg,#ff5a4f,#db1a00)}
+.cmi b{display:block;font-size:12.5px;line-height:1.2}
+.cmi small{display:block;font-size:11px;color:var(--mut);margin-top:2px;line-height:1.3}
+/* contact + footer */
+.ct{margin:22px 14px 0;border-radius:18px;padding:16px;background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;display:grid;gap:12px}
+.ct p{font-size:13px;opacity:.88}
+.ct .row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ct a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font-weight:700;font-size:13.5px;text-decoration:none;color:#fff}
+.ct .ml{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.ct .hm{background:linear-gradient(135deg,#38b6ff,#0b5fd1);padding:0 16px}
+.ft{background:#111;color:#d1d5db;padding:24px 16px 28px;font-size:13px;margin-top:22px}
+.ft .fl{color:#fff;font-weight:800;font-size:19px;margin:0 0 8px}
+.ft p{margin:0 0 4px}.ft a{color:#fff}
+.ft .cs{color:#fff;font-weight:700;margin-top:14px}
+.ft .cp{border-top:1px solid #2a2a2a;margin-top:14px;padding-top:12px;color:#8b8b8b;font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+.lead{font-size:12.5px;color:var(--mut);margin:-6px 0 10px 4px}
+.st3{display:grid;gap:8px}
+.st3>div{display:flex;gap:12px;background:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.st3 .n{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#38b6ff,#0b5fd1);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.st3 b{display:block;font-size:14.5px;line-height:1.3}
+.st3 small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.st3 em{display:block;font-style:normal;font-size:12px;color:var(--deep);font-weight:600;margin-top:5px}
+.chg{display:flex;gap:12px;align-items:flex-start;background:#fff4d1;border:1px solid #ffe08a;border-radius:16px;padding:14px}
+.chg .ic{flex:none;width:36px;height:36px;border-radius:10px;background:#ffb900;display:flex;align-items:center;justify-content:center;font-weight:800}
+.chg>div>b{display:block;font-size:14.5px}.chg small b{color:#3d2f00}
+.chg small{display:block;font-size:12.5px;color:#5c4700;line-height:1.45;margin-top:2px}
+.cm2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cm2>div{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:11px 10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cm2 .ic{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38b6ff,#0b5fd1);display:flex;align-items:center;justify-content:center}
+.cm2 .ic.r{background:linear-gradient(135deg,#ff5a4f,#db1a00)}
+.cm2 b{display:block;font-size:13px;line-height:1.2}
+.cm2 small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}
+.shop{padding:14px 16px;display:grid;gap:10px}
+.shop div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);line-height:1.4}
+.shop svg{flex:none;margin-top:1px}
+.shop b{color:var(--ink)}
+.fq{padding:2px 16px}
+.fq details{border-bottom:1px solid var(--line)}.fq details:last-child{border-bottom:0}
+.fq summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.fq summary::-webkit-details-marker{display:none}
+.fq p{font-size:13px;color:var(--mut);padding:0 0 13px}
+</style>
+</head>
+<body><div class="page">
+
+<section class="hero">
+<span class="cf" style="left:8%;top:22%;width:10px;height:10px;background:#ffb900;transform:rotate(20deg)"></span>
+<span class="cf" style="left:14%;top:30%;width:6px;height:14px;background:#fff;transform:rotate(-30deg)"></span>
+<span class="cf" style="left:84%;top:18%;width:8px;height:16px;background:#ff5a4f;transform:rotate(35deg)"></span>
+<span class="cf" style="left:78%;top:44%;width:10px;height:10px;background:#fff;border-radius:50%"></span>
+<span class="cf" style="left:90%;top:70%;width:9px;height:9px;background:#ff5a4f;border-radius:50%"></span>
+<span class="cf" style="left:66%;top:10%;width:12px;height:6px;background:#ffb900;transform:rotate(-15deg)"></span>
+<p class="brand">MONNA STORE</p>
+<div class="ok" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>Terima kasih!</h1>
+<p>Pesanan anda telah diterima. Tinggal satu langkah kecil lagi!</p>
+</section>
+
+<section class="tk"><i class="nl"></i><i class="nr"></i>
+<div class="trk"><span class="ln"></span><span class="lf"></span>
+<div class="on"><b>✓</b><span>Diterima</span></div>
+<div class="nx"><b>2</b><span>Disahkan</span></div>
+<div><b>3</b><span>Dihantar</span></div>
+<div><b>4</b><span>Terima &amp; bayar</span></div>
+</div>
+<div class="cut"></div>
+<div class="bot">
+<div class="kv">
+<div><small>Pembayaran</small><b>Tunai (COD)</b></div>
+<div><small>Tempoh penghantaran</small><b>2–5 hari bekerja</b></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2>3 langkah mudah terima pesanan</h2>
+<p class="lead">Kurang 1 minit, pesanan sampai ke tangan anda lebih cepat.</p>
+<div class="st3">
+<div><span class="n">1</span><span><b>Jawab panggilan pengesahan kami</b><small>Mungkin dari nombor tidak dikenali. Kami akan semak nama, alamat, pakej dan pilihan anda.</small><em>Pesanan hanya dihantar selepas disahkan.</em></span></div>
+<div><span class="n">2</span><span><b>Sediakan wang tunai</b><small>Bayaran COD: bayar jumlah penuh pesanan kepada kurier semasa terima. Tiada bayaran pendahuluan.</small></span></div>
+<div><span class="n">3</span><span><b>Ada di rumah atau minta orang terimakan</b><small>Pesanan sampai dalam 2–5 hari bekerja (Sabah &amp; Sarawak mungkin lebih lama). Pastikan telefon boleh dihubungi kurier.</small></span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="chg"><div class="ic">!</div><div><b>Ubah fikiran atau mahu tukar pesanan?</b><small>Maklumkan kami <b>sebelum barang dihantar</b> (semasa panggilan pengesahan atau melalui e-mel). Maklum awal membantu kami ubah atau batalkan pesanan segera, mengelakkan kos penghantaran dua hala.</small></div></div>
+</section>
+
+<section class="sec">
+<h2>Terima barang dengan yakin</h2>
+<p class="lead">Komitmen MONNA STORE kepada anda.</p>
+<div class="cm2">
+<div><div class="ic "><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg></div><span><b>COD</b><small>Terima barang baru bayar</small></span></div>
+<div><div class="ic "><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><span><b>Pemulangan mudah</b><small>Tukar dalam 7 hari jika rosak</small></span></div>
+<div><div class="ic "><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg></div><span><b>Waranti</b><small>3–6 bulan, produk terpilih</small></span></div>
+<div><div class="ic "><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-6h3l1 6M9 8h5"/></svg></div><span><b>Penghantaran pantas</b><small>2–5 hari bekerja</small></span></div>
+<div><div class="ic "><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div><span><b>Gambar sebenar</b><small>Produk sama seperti gambar</small></span></div>
+<div><div class="ic r"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/></svg></div><span><b>Diskaun 50%</b><small>Pesanan seterusnya, jika ada promosi</small></span></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Soalan lazim</h2>
+<div class="card fq">
+<details><summary>Terlepas panggilan pengesahan?</summary><p>Kami akan hubungi semula. Anda juga boleh e-mel nama dan nombor telefon yang digunakan semasa membuat pesanan.</p></details>
+<details><summary>Barang rosak semasa diterima?</summary><p>Terima barang seperti biasa, kemudian hubungi kami dalam 7 hari untuk penukaran. Rakam video semasa buka kotak dan simpan kotaknya.</p></details>
+<details><summary>Perlu bayar dahulu?</summary><p>Tidak. Anda hanya bayar tunai kepada kurier semasa terima barang.</p></details>
+</div>
+</section>
+
+<section class="ct">
+<p>Perlukan bantuan? E-mel kami bersama nama dan nombor telefon pesanan anda.</p>
+<div class="row">
+<a class="ml" href="mailto:takagarden.store@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Hantar e-mel</a>
+<a class="hm" href="https://www.lureher.website/drut">Ke kedai ›</a>
+</div>
+</section>
+
+<footer class="ft">
+<p class="fl">MONNA STORE</p>
+<p>Website: <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>
+<p>Address: Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>
+<p>Mail: takagarden.store@gmail.com</p>
+<p class="cs">CUSTOMER SERVICE</p>
+<p>Returns &amp; Shipping Policy · Privacy Policy · Terms of Use · Contact Us</p>
+<p class="cp">©2023 Allrights reserved takagarden</p>
+</footer>
+</div></body>
+</html>
