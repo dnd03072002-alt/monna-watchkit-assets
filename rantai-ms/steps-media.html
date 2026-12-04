@@ -24,10 +24,10 @@
     });
     if(miss&&n++<60)setTimeout(go,200);
   }
-  /* kéo dài khung ảnh 3 bước: 300px -> 400px, đẩy phần dưới xuống */
+  /* kéo dài khung ảnh 3 bước: 300px -> 515px (3:4), đẩy phần dưới xuống */
   function tall(){
     var sec=document.getElementById('SECTION6');if(!sec||sec.getAttribute('data-tall'))return !!sec;
-    var D=100,cards=['GROUP416','GROUP417','GROUP418'],imgs=['IMAGE72','IMAGE78','IMAGE84'];
+    var D=215,cards=['GROUP416','GROUP417','GROUP418'],imgs=['IMAGE72','IMAGE78','IMAGE84'];
     var g0=document.getElementById(cards[0]);if(!g0)return false;
     function px(e,p){return parseFloat(getComputedStyle(e)[p])||0;}
     function set(e,p,v){e.style.setProperty(p,v+'px','important');}
