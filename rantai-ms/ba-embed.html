@@ -1,0 +1,47 @@
+<!-- MONNA · Penegang Rantai Auto · thanh kéo trước/sau (dán vào ô "Trước thẻ </body>", SAU mã form) -->
+<style>
+.mba{position:absolute;inset:0;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#222;z-index:5}
+.mba img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;pointer-events:none}
+.mba .af{clip-path:inset(0 0 0 var(--x,85%))}
+.mba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.mba .bar{position:absolute;top:0;bottom:0;left:var(--x,85%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;z-index:2}
+.mba .bar::after{content:"\21C6";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:16px;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.mba .t{position:absolute;top:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:700 12px Poppins,Arial,sans-serif;z-index:2}
+</style>
+<script>
+(function(){
+  function url(e){
+    if(e.tagName==='IMG')return e.currentSrc||e.src||'';
+    var m=(getComputedStyle(e).backgroundImage||'').match(/url\(["']?([^"')]+)/);return m?m[1]:'';
+  }
+  function run(){
+    if(document.querySelector('.mba'))return;
+    var all=[].slice.call(document.querySelectorAll('img,.ladi-image-background,[style*="background-image"]'));
+    var b=all.filter(function(e){return /rantai-sebelum/.test(url(e));})[0];
+    var a=all.filter(function(e){return /rantai-selepas/.test(url(e));})[0];
+    if(!b||!a)return;
+    var B=url(b),A=url(a);
+    // phần tử cha nhỏ nhất chứa cả 2 ảnh = khung đặt thanh kéo
+    var host=b;while(host&&!host.contains(a))host=host.parentElement;if(!host)return;
+    if(getComputedStyle(host).position==='static')host.style.position='relative';
+    var box=document.createElement('div');box.className='mba';box.style.setProperty('--x','85%');
+    box.innerHTML='<img src="'+B+'" alt="Sebelum: rantai melendut"><img class="af" src="'+A+'" alt="Selepas: penegang tekan rantai"><div class="bar"></div>'+
+      '<span class="t" style="left:8px">SEBELUM</span><span class="t" style="right:8px">SELEPAS</span>'+
+      '<input type="range" min="0" max="100" value="85" aria-label="Seret untuk banding sebelum dan selepas">';
+    host.appendChild(box);
+    var inp=box.querySelector('input'),touched=false;
+    function setX(v){inp.value=v;box.style.setProperty('--x',v+'%');}
+    inp.addEventListener('input',function(){touched=true;setX(inp.value);});
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return;io.disconnect();
+      if(still){setX(12);return;}
+      var t0=performance.now(),D=1400;
+      function st(n){if(touched)return;var q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);setX(Math.round(85+(12-85)*e));if(q<1)requestAnimationFrame(st);}
+      setTimeout(function(){requestAnimationFrame(st);},400);
+    },{threshold:.5});
+    io.observe(box);
+  }
+  if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300);});
+})();
+</script>
