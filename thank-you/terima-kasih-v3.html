@@ -98,8 +98,8 @@ h1,h2,p{margin:0}
 .shop div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);line-height:1.4}
 .shop svg{flex:none;margin-top:1px}
 .shop b{color:var(--ink)}
-.fq{padding:2px 16px}
-.fq details{border-bottom:1px solid var(--line)}.fq details:last-child{border-bottom:0}
+.fq{display:grid;gap:8px}
+.fq details{background:#fff;border-radius:14px;padding:0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 8px 20px -12px rgba(11,95,209,.18)}
 .fq summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:12px}
 .fq summary::-webkit-details-marker{display:none}
 .fq p{font-size:13px;color:var(--mut);padding:0 0 13px}
@@ -167,7 +167,7 @@ h1,h2,p{margin:0}
 <section class="sec">
 <h2>Soalan lazim</h2>
 <p class="lead">Tekan soalan untuk lihat jawapan.</p>
-<div class="card fq">
+<div class="fq">
 <details><summary>Terlepas panggilan pengesahan?</summary><p>Kami akan hubungi semula. Anda juga boleh e-mel nama dan nombor telefon yang digunakan semasa membuat pesanan.</p></details>
 <details><summary>Barang rosak semasa diterima?</summary><p>Terima barang seperti biasa, kemudian hubungi kami dalam 7 hari untuk penukaran. Rakam video semasa buka kotak dan simpan kotaknya.</p></details>
 <details><summary>Perlu bayar dahulu?</summary><p>Tidak. Anda hanya bayar tunai kepada kurier semasa terima barang.</p></details>
