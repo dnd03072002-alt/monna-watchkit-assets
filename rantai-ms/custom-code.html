@@ -310,51 +310,118 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.addEventListener('load',run);
 })();
 </script>
-<!-- MONNA · Penegang Rantai Auto · thanh kéo trước/sau (dán vào ô "Trước thẻ </body>", SAU mã form) -->
+<!-- MONNA · Penegang Rantai Auto · khối HTML thay phần LadiPage không dựng được (chữ chạy, giá, 3 biểu tượng, bảng so sánh, trước/sau) + CSS gói/thanh ghim -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-.mba{position:absolute;inset:0;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#222;z-index:5}
-.mba img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;pointer-events:none}
-.mba .af{clip-path:inset(0 0 0 var(--x,85%))}
-.mba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
-.mba .bar{position:absolute;top:0;bottom:0;left:var(--x,85%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;z-index:2}
-.mba .bar::after{content:"\21C6";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:16px;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.mba .t{position:absolute;top:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:700 12px Poppins,Arial,sans-serif;z-index:2}
+/* Khung gói rộng bằng ô nhập */
+#FORM_ITEM2 .ladi-form-checkbox{padding-left:0!important;padding-right:0!important}
+#FORM_ITEM2 .ladi-form-checkbox-box-item,#FORM_ITEM2 .ladi-form-checkbox-item{width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+/* Thanh ưu đãi ghim đáy màn hình */
+#SECTION373{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;z-index:9000!important;margin:0 auto!important;max-width:420px}
+/* Khối HTML chung */
+.hx{position:absolute;z-index:6;font-family:Poppins,Arial,sans-serif;color:#121212;box-sizing:border-box}
+.hx *{box-sizing:border-box}
+.hx-mq{overflow:hidden;display:flex;align-items:center}
+.hx-mq .tr{display:flex;width:max-content;animation:hxmq 26s linear infinite}
+.hx-mq span{flex:none;white-space:nowrap;padding:0 18px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.hx-mq span::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffb900;flex:none}
+@keyframes hxmq{to{transform:translateX(-50%)}}
+.hx-top{background:#111;color:#fff;font-size:13px}
+.hx-red{background:#db1a00;color:#fff;font-size:14px;letter-spacing:.4px}
+.hx-red span{font-weight:700}
+.hx-red span::before{width:12px;height:12px;border-radius:3px}
+.hx-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;text-align:center}
+.hx-price .p{display:flex;align-items:baseline;gap:6px;font-weight:600;font-size:15px}
+.hx-price b{color:#db1a00;font-size:28px;font-weight:800;line-height:1}
+.hx-price em{font-style:normal;background:#fff4d1;color:#7a5300;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;line-height:1.2}
+.hx-k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;color:#fff}
+.hx-k3 .ic{width:48px;height:48px;border-radius:50%;border:2.5px solid #199ef0;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.hx-k3 .ic svg{width:24px;height:24px}
+.hx-k3 p{margin:0;font-size:13.5px;font-weight:700;line-height:1.25;min-height:34px;display:flex;align-items:center;justify-content:center}
+.hx-k3 small{display:block;font-size:11.5px;color:#cbd5e1;margin-top:2px;line-height:1.3}
+.hx-cmp{border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;background:#fff}
+.hx-cmp .r{display:grid;grid-template-columns:1.05fr 1fr 1fr;border-bottom:1px solid #e5e7eb}
+.hx-cmp .r:last-child{border-bottom:0}
+.hx-cmp .r>div{padding:10px 8px;font-size:13px;line-height:1.3;display:flex;align-items:center;gap:6px}
+.hx-cmp .h>div{background:#121212;color:#fff;font-weight:700;font-size:12.5px}
+.hx-cmp .h>div.us{background:#199ef0}
+.hx-cmp .us{background:#eaf6fe;font-weight:700}
+.hx-cmp i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.hx-cmp i.n{background:#fde2df;color:#db1a00}
+.hx-cmp i.y{background:#199ef0;color:#fff}
+.hx-ba{border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#222}
+.hx-ba img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;pointer-events:none}
+.hx-ba .af{clip-path:inset(0 0 0 var(--x,85%))}
+.hx-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.hx-ba .bar{position:absolute;top:0;bottom:0;left:var(--x,85%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;z-index:2}
+.hx-ba .bar::after{content:"\21C6";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:16px;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hx-ba .t{position:absolute;top:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;z-index:2}
+@media (prefers-reduced-motion:reduce){.hx-mq .tr{animation:none}}
 </style>
 <script>
 (function(){
-  function url(e){
-    if(e.tagName==='IMG')return e.currentSrc||e.src||'';
-    var m=(getComputedStyle(e).backgroundImage||'').match(/url\(["']?([^"')]+)/);return m?m[1]:'';
+  function $(id){return document.getElementById(id);}
+  function cont(el){var s=el&&el.closest('.ladi-section');return s&&s.querySelector('.ladi-container');}
+  // Đặt khối HTML đúng chỗ (hợp các phần tử) rồi ẩn phần tử gốc
+  function place(els,cls,html,pad){
+    els=els.filter(Boolean);if(!els.length)return null;var c=cont(els[0]);if(!c)return null;
+    var key=els.map(function(e){return e.id;}).join('-');if(c.querySelector('[data-hx="'+key+'"]'))return null;
+    var cr=c.getBoundingClientRect(),k=cr.width/(c.offsetWidth||cr.width)||1,L=1e9,T=1e9,R=-1e9,B=-1e9;
+    els.forEach(function(e){var r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom);});
+    pad=pad||{};
+    var x=(L-cr.left)/k+(pad.l||0),y=(T-cr.top)/k+(pad.t||0),w=(R-L)/k-(pad.l||0)-(pad.r||0),h=(B-T)/k-(pad.t||0)-(pad.b||0);
+    var d=document.createElement('div');d.className='hx '+cls;d.setAttribute('data-hx',key);
+    d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.style.height=h+'px';d.innerHTML=html;
+    els.forEach(function(e){e.style.visibility='hidden';});c.appendChild(d);return d;
   }
+  function mq(items){var s=items.map(function(t){return '<span>'+t+'</span>';}).join('');return '<div class="tr">'+s+s+'</div>';}
+  var SVG={
+    auto:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+    moto:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-6h3l1 6M9 8h5"/></svg>'
+  };
   function run(){
-    if(document.querySelector('.mba'))return;
-    // LadiPage lazyload: lấy id ảnh + link từ CSS của trang (#IMAGEnn > .ladi-image > .ladi-image-background{background-image:url(...)})
+    // 1) Dải chữ chạy trên cùng
+    var c1=$('CAROUSEL1');if(c1){var s1=cont(c1);place([c1,$('BOX389')].filter(Boolean),'hx-mq hx-top',mq(['Pos PERCUMA untuk 2 unit ke atas','RM30 seunit bila ambil 3','Bayar semasa terima (COD)','Penghantaran 2–5 hari bekerja']));}
+    // 2) Dải chữ chạy đỏ
+    var c2=$('CAROUSEL2');if(c2){place([c2,$('BOX396')].filter(Boolean),'hx-mq hx-red',mq(['AMBIL 2 – POS PERCUMA','AMBIL 3 – RM30 SEUNIT','BAYAR BILA SAMPAI','3 WARNA: HITAM · MERAH · BIRU']));}
+    // 3) Dòng giá
+    place([$('PARAGRAPH13')],'hx-price','<span class="p"><b>Dari RM30</b>seunit</span><em>Pos PERCUMA 2 unit ke atas</em>');
+    // 4) 3 biểu tượng
+    place([$('GROUP405')],'hx-k3',
+      '<div><div class="ic">'+SVG.auto+'</div><p>Tegang automatik</p><small>Spring buat kerja</small></div>'+
+      '<div><div class="ic">'+SVG.home+'</div><p>Pasang di rumah</p><small>4 skru je</small></div>'+
+      '<div><div class="ic">'+SVG.moto+'</div><p>Muat banyak motor</p><small>Klip pada swing arm</small></div>');
+    // 5) Bảng so sánh
+    var N='<i class="n">✕</i>',Y='<i class="y">✓</i>';
+    var cmp=place([$('GROUP457')],'hx-cmp',
+      '<div class="r h"><div></div><div>Laras biasa</div><div class="us">Penegang auto</div></div>'+
+      '<div class="r"><div>Rantai kendur semula</div><div>'+N+'Beberapa minggu</div><div class="us">'+Y+'Spring tampung</div></div>'+
+      '<div class="r"><div>Pergi bengkel</div><div>'+N+'Selalu</div><div class="us">'+Y+'Pasang sekali</div></div>'+
+      '<div class="r"><div>Perlu pandai baiki</div><div>'+N+'Ya</div><div class="us">'+Y+'Tidak</div></div>'+
+      '<div class="r"><div>Bunyi berdetak</div><div>'+N+'Selalu</div><div class="us">'+Y+'Kurang</div></div>');
+    if(cmp){cmp.style.height='auto';}
+    // 6) Trước / sau: tìm 2 ảnh qua CSS (LadiPage nạp ảnh trễ)
     var css=[].map.call(document.querySelectorAll('style'),function(x){return x.textContent;}).join('\n');
-    function find(key){var re=new RegExp('#(IMAGE\\d+)[^{]*\\{[^}]*url\\(["\']?([^"\')]*'+key+'[^"\')]*)','g');var m=re.exec(css);return m?{el:document.getElementById(m[1]),url:m[2]}:null;}
+    function find(key){var re=new RegExp('#(IMAGE\\d+)[^{]*\\{[^}]*url\\(["\']?([^"\')]*'+key+'[^"\')]*)');var m=re.exec(css);return m?{el:$(m[1]),url:m[2]}:null;}
     var fb=find('rantai-sebelum'),fa=find('rantai-selepas');
-    if(!fb||!fa||!fb.el||!fa.el)return;
-    var b=fb.el,a=fa.el,B=fb.url,A=fa.url;
-    // phần tử cha nhỏ nhất chứa cả 2 ảnh = khung đặt thanh kéo
-    var host=b;while(host&&!host.contains(a))host=host.parentElement;if(!host)return;
-    if(getComputedStyle(host).position==='static')host.style.position='relative';
-    var box=document.createElement('div');box.className='mba';box.style.setProperty('--x','85%');
-    box.innerHTML='<img src="'+B+'" alt="Sebelum: rantai melendut"><img class="af" src="'+A+'" alt="Selepas: penegang tekan rantai"><div class="bar"></div>'+
-      '<span class="t" style="left:8px">SEBELUM</span><span class="t" style="right:8px">SELEPAS</span>'+
-      '<input type="range" min="0" max="100" value="85" aria-label="Seret untuk banding sebelum dan selepas">';
-    host.appendChild(box);
-    var inp=box.querySelector('input'),touched=false;
-    function setX(v){inp.value=v;box.style.setProperty('--x',v+'%');}
-    inp.addEventListener('input',function(){touched=true;setX(inp.value);});
-    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var io=new IntersectionObserver(function(es){
-      if(!es[0].isIntersecting)return;io.disconnect();
-      if(still){setX(12);return;}
-      var t0=performance.now(),D=1400;
-      function st(n){if(touched)return;var q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);setX(Math.round(85+(12-85)*e));if(q<1)requestAnimationFrame(st);}
-      setTimeout(function(){requestAnimationFrame(st);},400);
-    },{threshold:.5});
-    io.observe(box);
+    if(fb&&fa&&fb.el&&fa.el){
+      var ba=place([fb.el,fa.el],'hx-ba','<img src="'+fb.url+'" alt="Sebelum: rantai melendut"><img class="af" src="'+fa.url+'" alt="Selepas: penegang tekan rantai"><div class="bar"></div><span class="t" style="left:8px">SEBELUM</span><span class="t" style="right:8px">SELEPAS</span><input type="range" min="0" max="100" value="85" aria-label="Seret untuk banding sebelum dan selepas">');
+      if(ba){
+        // ẩn nhãn SEBELUM/SELEPAS gốc nằm trong vùng
+        [].forEach.call(cont(fb.el).querySelectorAll('.ladi-element'),function(e){if(/^(SEBELUM|SELEPAS)$/.test((e.innerText||'').trim()))e.style.visibility='hidden';});
+        ba.style.setProperty('--x','85%');var inp=ba.querySelector('input'),touched=false;
+        var setX=function(v){inp.value=v;ba.style.setProperty('--x',v+'%');};
+        inp.addEventListener('input',function(){touched=true;setX(inp.value);});
+        var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();if(still){setX(14);return;}
+          var t0=performance.now(),D=1400;function st(n){if(touched)return;var q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);setX(Math.round(85+(14-85)*e));if(q<1)requestAnimationFrame(st);}
+          setTimeout(function(){requestAnimationFrame(st);},400);},{threshold:.5});
+        io.observe(ba);
+      }
+    }
   }
-  if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300);});
+  if(document.readyState!=='loading')setTimeout(run,50);else document.addEventListener('DOMContentLoaded',function(){setTimeout(run,50);});
+  window.addEventListener('load',run);
 })();
 </script>
