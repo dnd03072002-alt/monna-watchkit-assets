@@ -1,0 +1,47 @@
+<!-- MONNA · Penegang Rantai · đầu phần đặt hàng giống bản xem trước (tiêu đề giữa + ảnh sản phẩm + tên + mô tả) -->
+<style>
+#SECTION14{display:none!important}
+#SECTION19{background:#fff!important}
+#SECTION19 #BOX1,#SECTION19 #GROUP2{display:none!important}
+#SECTION19>.ladi-container{transform:translateY(-150px)}
+#SECTION19{margin-bottom:-150px!important}
+#SECTION19 #BOX2>.ladi-box{border-color:#121212!important;border-width:1.5px!important}
+.mohd{max-width:420px;margin:0 auto;background:#fff;padding:34px 16px 6px;font-family:Poppins,Arial,sans-serif;color:#121212}
+.mohd h2{margin:0 0 20px;text-align:center;font-size:26px;line-height:1.2;font-weight:800}
+.mohd .im{border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:1/1}
+.mohd .im img{width:100%;height:100%;object-fit:cover;display:block}
+.mohd .th{display:flex;gap:8px;margin-top:10px}
+.mohd .th button{flex:none;width:64px;height:64px;padding:0;border-radius:10px;overflow:hidden;border:2px solid #e5e7eb;background:#fff;cursor:pointer}
+.mohd .th button.on{border-color:#199ef0}
+.mohd .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mohd h3{margin:18px 0 6px;font-size:18px;line-height:1.3;font-weight:800}
+.mohd p{margin:0;font-size:14px;line-height:1.5;color:#4b5563}
+</style>
+<script>
+(function(){
+  var U='https://w.ladicdn.com/ladisales/15965/';
+  var IM=[['rantai-3warna-20261204083224564-5eYbl.jpg',''],['rantai-hitam-20261204083236611-URvL5.jpg','Hitam'],['rantai-merah-20261204083237878-Q-vjT.jpg','Merah'],['rantai-biru-20261204083239106-HYz6c.jpg','Biru'],['rantai-inst-red-20261204083209107-HwTTj.jpg','']];
+  var n=0;
+  function go(){
+    var sec=document.getElementById('SECTION19');
+    if(!sec){if(n++<60)setTimeout(go,200);return;}
+    if(document.querySelector('.mohd'))return;
+    var d=document.createElement('div');d.className='mohd';
+    var th=IM.slice(1).map(function(x,i){return '<button type="button" data-i="'+(i+1)+'" aria-label="Gambar '+(i+2)+'"><img src="'+U+x[0]+'" alt="" loading="lazy"></button>';}).join('');
+    d.innerHTML='<h2>Tempah sekarang</h2><div class="im"><img id="mohdMain" src="'+U+IM[0][0]+'" alt="Penegang Rantai Auto 3 warna"></div><div class="th">'+th+'</div>'+
+      '<h3>Penegang Rantai Auto – Klip Swing Arm 4 Skru</h3><p>Pilih pakej, pilih warna, isi nama, nombor telefon dan alamat. Kami akan telefon untuk pengesahan.</p>';
+    sec.parentNode.insertBefore(d,sec);
+    function fitScroll(){sec.style.scrollMarginTop=d.offsetHeight+'px';}
+    fitScroll();window.addEventListener('resize',fitScroll);
+    var main=d.querySelector('#mohdMain'),btns=d.querySelectorAll('.th button');
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      var x=IM[+b.getAttribute('data-i')];main.src=U+x[0];
+      btns.forEach(function(o){o.classList.toggle('on',o===b);});
+      if(x[1]){document.querySelectorAll('.kp-chip').forEach(function(c){if(c.textContent.trim().indexOf(x[1])===0&&!c.classList.contains('on'))c.click();});}
+    });});
+    document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.kp-chip');if(!c)return;
+      IM.forEach(function(x,i){if(x[1]&&c.textContent.trim().indexOf(x[1])===0){main.src=U+x[0];btns.forEach(function(o){o.classList.toggle('on',+o.getAttribute('data-i')===i);});}});});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
