@@ -1,0 +1,31 @@
+<!-- MONNA · Penegang Rantai Auto · phần nhúng HTML (video hero, video masalah, komitmen, sebelum/selepas) -->
+<style>
+.mvid{position:absolute;left:0;width:100%;object-fit:cover;display:block;background:#111;z-index:1}
+.mkom{max-width:420px;margin:0 auto;background:#fff;padding:4px 16px 26px;font-family:Poppins,Arial,sans-serif}
+.mkom .in{border:1.5px solid #199ef0;border-radius:14px;padding:14px 16px;background:#f5fbff}
+.mkom h4{margin:0 0 8px;font-size:15.5px;font-weight:800;color:#121212;display:flex;align-items:center;gap:8px}
+.mkom h4 span{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#199ef0;color:#fff;font-size:13px;align-items:center;justify-content:center}
+.mkom ul{margin:0;padding:0;list-style:none}
+.mkom li{position:relative;padding-left:22px;font-size:14px;line-height:1.5;color:#1f2937;margin-bottom:6px}
+.mkom li:last-child{margin-bottom:0}
+.mkom li::before{content:"\2713";position:absolute;left:0;top:0;color:#199ef0;font-weight:800}
+</style>
+<script>
+(function(){
+  var CDN='https://cdn.jsdelivr.net/gh/dnd03072002-alt/monna-watchkit-assets@897af2c310dee321cce27fde1accc85ab16ced25/rantai-ms/';
+  function vid(src,poster){var v=document.createElement('video');v.className='mvid';v.src=src;v.poster=poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';return v;}
+  function play(v){var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}
+  function run(){
+    // 3) Komitmen 3 ý ngay dưới section form
+    var fs=document.getElementById('SECTION19');
+    if(fs&&!document.querySelector('.mkom')){var k=document.createElement('div');k.className='mkom';
+      k.innerHTML='<div class="in"><h4><span>✓</span>Sebelum anda hantar</h4><ul>'+
+      '<li>Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.</li>'+
+      '<li>Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).</li>'+
+      '<li><b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.</li></ul></div>';
+      fs.parentNode.insertBefore(k,fs.nextSibling);}
+  }
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+  window.addEventListener('load',run);
+})();
+</script>
