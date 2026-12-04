@@ -481,9 +481,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 (function(){
   var CDN='https://cdn.jsdelivr.net/gh/dnd03072002-alt/monna-watchkit-assets@7ff796aa2f4d30ce749486990fa391221aa18fd1/rantai-ms/';
-  var M=[['IMAGE72','video',CDN+'step1.mp4','50% 55%','Klip merah dipasang pada swing arm'],
-         ['IMAGE78','video',CDN+'step2.mp4','50% 78%','Spring tarik lengan penegang'],
-         ['IMAGE84','img',CDN+'step3.jpg','50% 45%','Roda dan spring penegang rantai']];
+  var M=[['IMAGE72','video',CDN+'step1.mp4','50% 50%','Klip merah dipasang pada swing arm'],
+         ['IMAGE78','video',CDN+'step2.mp4','50% 70%','Spring tarik lengan penegang'],
+         ['IMAGE84','img',CDN+'step3.jpg','50% 42%','Roda dan spring penegang rantai']];
   var n=0;
   function go(){
     var miss=0;
@@ -500,6 +500,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     });
     if(miss&&n++<60)setTimeout(go,200);
   }
+  /* kéo dài khung ảnh 3 bước: 300px -> 480px (4:5), đẩy phần dưới xuống */
+  function tall(){
+    var sec=document.getElementById('SECTION6');if(!sec||sec.getAttribute('data-tall'))return !!sec;
+    var D=180,cards=['GROUP416','GROUP417','GROUP418'],imgs=['IMAGE72','IMAGE78','IMAGE84'];
+    var g0=document.getElementById(cards[0]);if(!g0)return false;
+    function px(e,p){return parseFloat(getComputedStyle(e)[p])||0;}
+    function set(e,p,v){e.style.setProperty(p,v+'px','important');}
+    var lastTop=px(document.getElementById(cards[2]),'top');
+    var cont=sec.querySelector(':scope>.ladi-container');
+    [].slice.call(cont.children).forEach(function(e){
+      if(!e.classList.contains('ladi-element')||cards.indexOf(e.id)>=0)return;
+      if(px(e,'top')>lastTop)set(e,'top',px(e,'top')+3*D);
+    });
+    cards.forEach(function(id,k){
+      var g=document.getElementById(id),im=document.getElementById(imgs[k]);
+      set(g,'top',px(g,'top')+k*D);set(g,'height',px(g,'height')+D);
+      [].slice.call(g.children).forEach(function(c){
+        if(!c.classList.contains('ladi-element'))return;
+        if(c===im||c.id.indexOf('BOX')===0&&px(c,'top')<5){set(c,'height',px(c,'height')+D);}
+        else if(px(c,'top')>=px(im,'top')+px(im,'height')-2){set(c,'top',px(c,'top')+D);}
+      });
+      var bg=im.querySelector('.ladi-image-background');if(bg){bg.style.setProperty('height','100%','important');bg.style.setProperty('background-size','cover','important');}
+    });
+    set(sec,'height',px(sec,'height')+3*D);
+    sec.setAttribute('data-tall','1');return true;
+  }
+  var tn=0;(function t(){if(!tall()&&tn++<60)setTimeout(t,200);})();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
