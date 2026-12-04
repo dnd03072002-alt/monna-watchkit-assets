@@ -7,117 +7,140 @@
 <title>Terima Kasih | MONNA STORE</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
-/* VOICE: lega & mesra – tempahan sudah masuk, apa berlaku seterusnya
-   IDEA: resit COD ringkas dari MONNA STORE
-   PICTURE: tanda semak besar di atas produk 3 warna
-   COLOUR and TYPE: putih, biru #199EF0, merah #DB1A00, kuning #ffb900; Poppins
-   LAYOUT: satu lajur 420px, kad bulat, chân trang tetap */
-:root{color-scheme:light;--blue:#199ef0;--red:#db1a00;--yel:#ffb900;--ink:#121212;--mut:#4b5563;--soft:#f5f5f7;--line:#e5e7eb}
+/* VOICE: mừng rỡ, ấm áp – đơn đã vào, khách yên tâm chờ
+   IDEA: tấm vé/phiếu giao hàng xé ra từ một buổi ăn mừng nhỏ
+   PICTURE: dấu tích trắng trên nền xanh có confetti, phiếu đơn nổi đè lên
+   COLOUR and TYPE: xanh #199EF0 → #0b5fd1, đỏ #DB1A00, vàng #ffb900; Poppins
+   LAYOUT: một cột 420px, phiếu chồng lên hero, thẻ bo tròn, chân trang cố định */
+:root{color-scheme:light;--blue:#199ef0;--deep:#0b5fd1;--red:#db1a00;--yel:#ffb900;--ink:#121212;--mut:#4b5563;--soft:#f3f6fa;--line:#e5e7eb}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#eceef1;color:var(--ink);font:15px/1.55 Poppins,Arial,sans-serif}
-.page{max-width:420px;margin:0 auto;background:#fff;min-height:100vh}
-h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+body{margin:0;background:#e9edf2;color:var(--ink);font:15px/1.55 Poppins,Arial,sans-serif}
+.page{max-width:420px;margin:0 auto;background:var(--soft);min-height:100vh;overflow:hidden}
+h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><div class="page">
 
 <style>
-.hd{display:flex;justify-content:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:19px;letter-spacing:.5px}
-.hero{background:linear-gradient(180deg,#eaf6fe 0%,#fff 100%);padding:28px 20px 22px;text-align:center}
-.ok{width:84px;height:84px;margin:0 auto;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(25,158,240,.15);}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-.ok svg{width:44px;height:44px}
-.hero h1{font-size:30px;font-weight:800;margin-top:18px}
-.hero p{color:var(--mut);margin:8px auto 0;max-width:30em}
-.bdg{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
-.bdg span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-.bdg svg{width:16px;height:16px;flex:none}
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#38b6ff 0%,#199ef0 38%,#0b5fd1 100%);color:#fff;text-align:center;padding:18px 20px 120px;overflow:hidden}
+.brand{font-weight:800;letter-spacing:2px;font-size:14px;opacity:.95}
+.cf{position:absolute;border-radius:3px;opacity:.9}
+.ok{position:relative;width:96px;height:96px;margin:34px auto 0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,255,255,.18),0 0 0 26px rgba(255,255,255,.08),0 18px 30px rgba(0,0,0,.18)}
+.ok::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.ok svg{width:50px;height:50px}
+.kick{display:inline-block;margin-top:26px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:1px}
+.hero h1{font-size:36px;line-height:1.1;font-weight:800;margin-top:12px;text-wrap:balance}
+.hero p{margin-top:10px;font-size:15px;opacity:.92;text-wrap:balance}
 </style>
-<header class="hd">MONNA STORE</header>
 <section class="hero">
-<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-<h1>Terima kasih!<br>Tempahan anda telah diterima</h1>
-<p>Kami akan hubungi anda tidak lama lagi untuk sahkan tempahan anda.</p>
-<div class="bdg"><span><svg viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg>Bayar bila sampai</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>2–5 hari bekerja</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Seluruh Malaysia</span></div>
+<span class="cf" style="left:8%;top:22%;width:10px;height:10px;background:#ffb900;transform:rotate(20deg)"></span>
+<span class="cf" style="left:18%;top:46%;width:6px;height:14px;background:#fff;transform:rotate(-30deg)"></span>
+<span class="cf" style="left:84%;top:18%;width:8px;height:16px;background:#ff5a4f;transform:rotate(35deg)"></span>
+<span class="cf" style="left:76%;top:40%;width:10px;height:10px;background:#fff;border-radius:50%"></span>
+<span class="cf" style="left:90%;top:58%;width:7px;height:7px;background:#ffb900;border-radius:50%"></span>
+<span class="cf" style="left:5%;top:64%;width:9px;height:9px;background:#ff5a4f;border-radius:50%"></span>
+<span class="cf" style="left:30%;top:12%;width:6px;height:12px;background:#9ee0ff;transform:rotate(60deg)"></span>
+<span class="cf" style="left:66%;top:10%;width:12px;height:6px;background:#ffb900;transform:rotate(-15deg)"></span>
+<p class="brand">MONNA STORE</p>
+<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<span class="kick">TEMPAHAN BERJAYA</span>
+<h1>Terima kasih!</h1>
+<p>Tempahan anda sudah kami terima. Kami akan hubungi anda tidak lama lagi untuk pengesahan.</p>
 </section>
 
 <style>
-.sec{padding:24px 16px}
-.sec h2{font-size:21px;font-weight:700;text-align:center}
-.sub{text-align:center;color:var(--mut);font-size:14px;margin:6px 0 0}
-.steps{list-style:none;margin:18px 0 0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
-.steps li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:0 0 18px}
-.steps li:last-child{padding-bottom:0}
-.steps .n{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:800;display:grid;place-items:center;z-index:1}
-.steps li:first-child .n{background:var(--blue);color:#fff}
-.steps b{display:block;font-size:15.5px}
-.steps p{margin:2px 0 0;font-size:13.5px;color:var(--mut)}
+.tk{position:relative;margin:-92px 14px 0;background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(11,95,209,.18);z-index:2}
+.tk::before,.tk::after{content:"";position:absolute;top:148px;width:22px;height:22px;border-radius:50%;background:var(--soft)}
+.tk::before{left:-11px}.tk::after{right:-11px}
+.tk .top{padding:18px 18px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tk .lb{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.tk .st{font-size:17px;font-weight:800;margin-top:2px}
+.tk .pill{flex:none;background:#e7f8ee;color:#15803d;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+.tk .pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.tk .cut{border-top:2px dashed var(--line);margin:22px 18px 0}
+.trk{display:grid;grid-template-columns:repeat(4,1fr);padding:0 10px;position:relative}
+.trk::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:3px;background:var(--line);border-radius:3px}
+.trk::after{content:"";position:absolute;left:12.5%;width:12%;top:17px;height:3px;background:var(--blue);border-radius:3px}
+.trk div{position:relative;z-index:1;text-align:center}
+.trk b{width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:#9ca3af}
+.trk .on b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 5px rgba(25,158,240,.18)}
+.trk .nx b{border-color:var(--blue);color:var(--blue)}
+.trk span{display:block;font-size:11.5px;font-weight:600;line-height:1.25;margin-top:6px;color:var(--mut)}
+.trk .on span{color:var(--ink)}
+.tk .bot{padding:16px 18px 18px}
+.cod{display:flex;gap:12px;align-items:center;background:#fff4d1;border-radius:14px;padding:12px 14px}
+.cod .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#ffb900;display:flex;align-items:center;justify-content:center}
+.cod b{display:block;font-size:14.5px}
+.cod small{display:block;font-size:12.5px;color:#6b5200;line-height:1.35}
+</style>
+<section class="tk">
+<div class="top"><div><p class="lb">Status tempahan</p><p class="st">Tempahan diterima</p></div><span class="pill"><i></i>Aktif</span></div>
+<div class="trk">
+<div class="on"><b>✓</b><span>Diterima</span></div>
+<div class="nx"><b>2</b><span>Pengesahan</span></div>
+<div><b>3</b><span>Dihantar</span></div>
+<div><b>4</b><span>Sampai &amp; bayar</span></div>
+</div>
+<div class="cut"></div>
+<div class="bot">
+<div class="cod"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg></div><div><b>Bayar bila barang sampai (COD)</b><small>Sediakan wang tunai untuk kurier. Tiada bayaran sekarang.</small></div></div>
+</div>
+</section>
+
+<style>
+.sec{padding:26px 16px 0}
+.sec h2{font-size:20px;font-weight:700;text-align:center}
+.sub{text-align:center;color:var(--mut);font-size:13.5px;margin-top:4px}
+.nt{margin-top:14px;display:grid;gap:8px}
+.nt div{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nt .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#eaf6fe;display:flex;align-items:center;justify-content:center}
+.nt b{display:block;font-size:14px}
+.nt small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}
 </style>
 <section class="sec">
-<h2>Apa berlaku seterusnya?</h2>
-<p class="sub">3 langkah mudah sehingga barang sampai.</p>
-<ol class="steps">
-<li><span class="n">1</span><div><b>Kami telefon untuk sahkan</b><p>Pastikan telefon anda aktif. Kami akan sahkan butiran tempahan dan alamat anda.</p></div></li>
-<li><span class="n">2</span><div><b>Pesanan dihantar</b><p>Dalam 2–5 hari bekerja, bergantung pada kawasan anda.</p></div></li>
-<li><span class="n">3</span><div><b>Bayar bila sampai (COD)</b><p>Sediakan wang tunai untuk diberi kepada kurier semasa terima.</p></div></li>
-</ol>
+<h2>Supaya cepat sampai</h2>
+<p class="sub">3 perkara kecil yang membantu.</p>
+<div class="nt">
+<div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><span><b>Angkat panggilan kami</b><small>Kami telefon atau mesej untuk sahkan butiran tempahan.</small></span></div>
+<div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><b>Nak ubah tempahan?</b><small>Beritahu masa kami telefon: pakej, pilihan atau alamat.</small></span></div>
+<div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Penghantaran 2–5 hari bekerja</b><small>Sabah &amp; Sarawak mungkin mengambil masa yang lebih lama.</small></span></div>
+</div>
 </section>
 
 <style>
-.tips{margin:0 16px;background:#fff4d1;border:1.5px dashed #d9a800;border-radius:14px;padding:14px 16px}
-.tips>b{display:block;font-size:15px;margin-bottom:6px}
-.tips ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:4px}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.cmi{background:#fff;border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cmi .ic{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#38b6ff,#0b5fd1);display:flex;align-items:center;justify-content:center}
+.cmi .ic.r{background:linear-gradient(135deg,#ff5a4f,#db1a00)}
+.cmi b{display:block;font-size:13.5px;line-height:1.25}
+.cmi small{display:block;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.35}
 </style>
-<div class="tips">
-<b>Supaya tempahan cepat sampai</b>
-<ul>
-<li>Angkat panggilan atau balas mesej daripada nombor kami.</li>
-<li>Nak tukar pakej, pilihan atau alamat? Beritahu semasa kami telefon.</li>
-<li><b>Nota:</b> Penghantaran ke <b>Sabah &amp; Sarawak</b> mungkin mengambil masa yang lebih lama.</li>
-</ul>
-</div>
-
-<style>
-.cm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.cmi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
-.cmi .ic{width:38px;height:38px;border-radius:10px;background:#eaf6fe;display:grid;place-items:center;margin-bottom:6px}
-.cmi .ic.r{background:#fde2df}
-.cmi b{display:block;font-size:14px;line-height:1.25}
-.cmi small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.35}
-</style>
-<section class="sec" style="background:var(--soft);margin-top:24px">
+<section class="sec">
 <h2>Komitmen Kami</h2>
 <p class="sub">Beli dengan tenang bersama MONNA STORE.</p>
 <div class="cm">
-<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3" fill="#199ef0"/></svg></div><b>COD</b><small>Bayar hanya bila pesanan sampai.</small></div>
-<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b>Tukar mudah</b><small>Tukar dalam 7 hari jika produk rosak.</small></div>
-<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg></div><b>Waranti</b><small>Waranti 3–6 bulan untuk produk terpilih.</small></div>
-<div class="cmi"><div class="ic r"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 1l2.6 2.4 3.5-.3.9 3.4 3 1.9-1.4 3.2 1.4 3.2-3 1.9-.9 3.4-3.5-.3L12 23l-2.6-2.4-3.5.3-.9-3.4-3-1.9L3.4 12 2 8.8l3-1.9.9-3.4 3.5.3z" fill="#db1a00"/><text x="12" y="14" font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">50%</text></svg></div><b>Diskaun 50% pesanan seterusnya</b><small>Tawaran istimewa bila ada promosi.</small></div>
+<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg></div><b>COD</b><small>Bayar hanya bila pesanan sampai.</small></div>
+<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b>Tukar mudah</b><small>Tukar dalam 7 hari jika produk rosak.</small></div>
+<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg></div><b>Waranti</b><small>3–6 bulan untuk produk terpilih.</small></div>
+<div class="cmi"><div class="ic r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/></svg></div><b>Diskaun 50%</b><small>Untuk pesanan seterusnya bila ada promosi.</small></div>
 </div>
 </section>
 
 <style>
-.cta{padding:22px 16px 6px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 14px -4px rgba(0,0,0,.2)}
-.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none;margin-top:10px}
-.help{text-align:center;font-size:13.5px;color:var(--mut);margin:14px 16px 0}
-.help a{color:var(--blue);font-weight:600}
-.note{text-align:center;font-size:12px;color:#9ca3af;margin:8px 16px 0}
-</style>
-<div class="cta">
-<a class="btn" href="https://www.lureher.website/drut">Kembali ke MONNA STORE</a>
-</div>
-<p class="help">Ada soalan? E-mel kami di <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>
-
-<style>
-.ft{background:#111;color:#d1d5db;padding:26px 16px 30px;font-size:13.5px;margin-top:26px}
+.cta{padding:24px 16px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:linear-gradient(135deg,#38b6ff,#0b5fd1);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 12px 20px -8px rgba(11,95,209,.6)}
+.help{text-align:center;font-size:13px;color:var(--mut);margin:14px 16px 0}
+.help a{color:var(--deep);font-weight:600}
+.ft{background:#111;color:#d1d5db;padding:26px 16px 30px;font-size:13.5px;margin-top:28px}
 .ft .fl{color:#fff;font-weight:800;font-size:20px;margin:0 0 8px}
 .ft p{margin:0 0 4px}.ft a{color:#fff}
 .ft .cs{color:#fff;font-weight:700;margin-top:16px}
 .ft .cp{border-top:1px solid #2a2a2a;margin-top:16px;padding-top:12px;color:#8b8b8b;font-size:12px}
 </style>
+<div class="cta"><a class="btn" href="https://www.lureher.website/drut">Kembali ke MONNA STORE ›</a></div>
+<p class="help">Ada soalan? E-mel kami di <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>
 <footer class="ft">
 <p class="fl">MONNA STORE</p>
 <p>Website: <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>

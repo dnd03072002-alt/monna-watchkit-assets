@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Cảm Ơn | MONNA STORE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: mừng rỡ, ấm áp – đơn đã vào, khách yên tâm chờ
+   IDEA: tấm vé/phiếu giao hàng xé ra từ một buổi ăn mừng nhỏ
+   PICTURE: dấu tích trắng trên nền xanh có confetti, phiếu đơn nổi đè lên
+   COLOUR and TYPE: xanh #199EF0 → #0b5fd1, đỏ #DB1A00, vàng #ffb900; Poppins
+   LAYOUT: một cột 420px, phiếu chồng lên hero, thẻ bo tròn, chân trang cố định */
+:root{color-scheme:light;--blue:#199ef0;--deep:#0b5fd1;--red:#db1a00;--yel:#ffb900;--ink:#121212;--mut:#4b5563;--soft:#f3f6fa;--line:#e5e7eb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9edf2;color:var(--ink);font:15px/1.55 Poppins,Arial,sans-serif}
+.page{max-width:420px;margin:0 auto;background:var(--soft);min-height:100vh;overflow:hidden}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div class="page">
+
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#38b6ff 0%,#199ef0 38%,#0b5fd1 100%);color:#fff;text-align:center;padding:18px 20px 120px;overflow:hidden}
+.brand{font-weight:800;letter-spacing:2px;font-size:14px;opacity:.95}
+.cf{position:absolute;border-radius:3px;opacity:.9}
+.ok{position:relative;width:96px;height:96px;margin:34px auto 0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,255,255,.18),0 0 0 26px rgba(255,255,255,.08),0 18px 30px rgba(0,0,0,.18)}
+.ok::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.ok svg{width:50px;height:50px}
+.kick{display:inline-block;margin-top:26px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:1px}
+.hero h1{font-size:36px;line-height:1.1;font-weight:800;margin-top:12px;text-wrap:balance}
+.hero p{margin-top:10px;font-size:15px;opacity:.92;text-wrap:balance}
+</style>
+<section class="hero">
+<span class="cf" style="left:8%;top:22%;width:10px;height:10px;background:#ffb900;transform:rotate(20deg)"></span>
+<span class="cf" style="left:18%;top:46%;width:6px;height:14px;background:#fff;transform:rotate(-30deg)"></span>
+<span class="cf" style="left:84%;top:18%;width:8px;height:16px;background:#ff5a4f;transform:rotate(35deg)"></span>
+<span class="cf" style="left:76%;top:40%;width:10px;height:10px;background:#fff;border-radius:50%"></span>
+<span class="cf" style="left:90%;top:58%;width:7px;height:7px;background:#ffb900;border-radius:50%"></span>
+<span class="cf" style="left:5%;top:64%;width:9px;height:9px;background:#ff5a4f;border-radius:50%"></span>
+<span class="cf" style="left:30%;top:12%;width:6px;height:12px;background:#9ee0ff;transform:rotate(60deg)"></span>
+<span class="cf" style="left:66%;top:10%;width:12px;height:6px;background:#ffb900;transform:rotate(-15deg)"></span>
+<p class="brand">MONNA STORE</p>
+<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<span class="kick">ĐẶT HÀNG THÀNH CÔNG</span>
+<h1>Cảm ơn bạn!</h1>
+<p>Chúng tôi đã nhận được đơn hàng và sẽ sớm liên hệ để xác nhận.</p>
+</section>
+
+<style>
+.tk{position:relative;margin:-92px 14px 0;background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(11,95,209,.18);z-index:2}
+.tk::before,.tk::after{content:"";position:absolute;top:148px;width:22px;height:22px;border-radius:50%;background:var(--soft)}
+.tk::before{left:-11px}.tk::after{right:-11px}
+.tk .top{padding:18px 18px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tk .lb{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.tk .st{font-size:17px;font-weight:800;margin-top:2px}
+.tk .pill{flex:none;background:#e7f8ee;color:#15803d;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+.tk .pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.tk .cut{border-top:2px dashed var(--line);margin:22px 18px 0}
+.trk{display:grid;grid-template-columns:repeat(4,1fr);padding:0 10px;position:relative}
+.trk::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:3px;background:var(--line);border-radius:3px}
+.trk::after{content:"";position:absolute;left:12.5%;width:12%;top:17px;height:3px;background:var(--blue);border-radius:3px}
+.trk div{position:relative;z-index:1;text-align:center}
+.trk b{width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:#9ca3af}
+.trk .on b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 5px rgba(25,158,240,.18)}
+.trk .nx b{border-color:var(--blue);color:var(--blue)}
+.trk span{display:block;font-size:11.5px;font-weight:600;line-height:1.25;margin-top:6px;color:var(--mut)}
+.trk .on span{color:var(--ink)}
+.tk .bot{padding:16px 18px 18px}
+.cod{display:flex;gap:12px;align-items:center;background:#fff4d1;border-radius:14px;padding:12px 14px}
+.cod .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#ffb900;display:flex;align-items:center;justify-content:center}
+.cod b{display:block;font-size:14.5px}
+.cod small{display:block;font-size:12.5px;color:#6b5200;line-height:1.35}
+</style>
+<section class="tk">
+<div class="top"><div><p class="lb">Trạng thái đơn</p><p class="st">Đã nhận đơn</p></div><span class="pill"><i></i>Đang xử lý</span></div>
+<div class="trk">
+<div class="on"><b>✓</b><span>Đã nhận</span></div>
+<div class="nx"><b>2</b><span>Xác nhận</span></div>
+<div><b>3</b><span>Đang giao</span></div>
+<div><b>4</b><span>Nhận &amp; trả tiền</span></div>
+</div>
+<div class="cut"></div>
+<div class="bot">
+<div class="cod"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg></div><div><b>Nhận hàng mới trả tiền (COD)</b><small>Chuẩn bị tiền mặt trả cho shipper. Không cần thanh toán bây giờ.</small></div></div>
+</div>
+</section>
+
+<style>
+.sec{padding:26px 16px 0}
+.sec h2{font-size:20px;font-weight:700;text-align:center}
+.sub{text-align:center;color:var(--mut);font-size:13.5px;margin-top:4px}
+.nt{margin-top:14px;display:grid;gap:8px}
+.nt div{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nt .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#eaf6fe;display:flex;align-items:center;justify-content:center}
+.nt b{display:block;font-size:14px}
+.nt small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}
+</style>
+<section class="sec">
+<h2>Để nhận hàng nhanh hơn</h2>
+<p class="sub">3 việc nhỏ giúp đơn đi nhanh.</p>
+<div class="nt">
+<div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><span><b>Nghe máy khi chúng tôi gọi</b><small>Chúng tôi gọi hoặc nhắn tin để xác nhận thông tin đơn.</small></span></div>
+<div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><b>Muốn thay đổi đơn?</b><small>Báo khi chúng tôi gọi: gói, phân loại hoặc địa chỉ.</small></span></div>
+<div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#199ef0" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Giao trong 2–5 ngày làm việc</b><small>Sabah &amp; Sarawak có thể mất nhiều thời gian hơn.</small></span></div>
+</div>
+</section>
+
+<style>
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.cmi{background:#fff;border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cmi .ic{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#38b6ff,#0b5fd1);display:flex;align-items:center;justify-content:center}
+.cmi .ic.r{background:linear-gradient(135deg,#ff5a4f,#db1a00)}
+.cmi b{display:block;font-size:13.5px;line-height:1.25}
+.cmi small{display:block;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.35}
+</style>
+<section class="sec">
+<h2>Cam Kết Của Chúng Tôi</h2>
+<p class="sub">Mua sắm an tâm cùng MONNA STORE.</p>
+<div class="cm">
+<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/></svg></div><b>COD</b><small>Chỉ trả tiền khi nhận được hàng.</small></div>
+<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b>Đổi trả dễ dàng</b><small>Đổi trong 7 ngày nếu sản phẩm lỗi.</small></div>
+<div class="cmi"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg></div><b>Bảo hành</b><small>3–6 tháng cho một số sản phẩm.</small></div>
+<div class="cmi"><div class="ic r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/></svg></div><b>Giảm 50%</b><small>Cho đơn sau khi có chương trình.</small></div>
+</div>
+</section>
+
+<style>
+.cta{padding:24px 16px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:linear-gradient(135deg,#38b6ff,#0b5fd1);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 12px 20px -8px rgba(11,95,209,.6)}
+.help{text-align:center;font-size:13px;color:var(--mut);margin:14px 16px 0}
+.help a{color:var(--deep);font-weight:600}
+.ft{background:#111;color:#d1d5db;padding:26px 16px 30px;font-size:13.5px;margin-top:28px}
+.ft .fl{color:#fff;font-weight:800;font-size:20px;margin:0 0 8px}
+.ft p{margin:0 0 4px}.ft a{color:#fff}
+.ft .cs{color:#fff;font-weight:700;margin-top:16px}
+.ft .cp{border-top:1px solid #2a2a2a;margin-top:16px;padding-top:12px;color:#8b8b8b;font-size:12px}
+</style>
+<div class="cta"><a class="btn" href="https://www.lureher.website/drut">Về MONNA STORE ›</a></div>
+<p class="help">Có thắc mắc? Gửi email cho chúng tôi tại <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>
+<footer class="ft">
+<p class="fl">MONNA STORE</p>
+<p>Website: <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>
+<p>Address: Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>
+<p>Mail: takagarden.store@gmail.com</p>
+<p class="cs">CUSTOMER SERVICE</p>
+<p>Returns &amp; Shipping Policy · Privacy Policy · Terms of Use · Contact Us</p>
+<p class="cp">©2023 Allrights reserved takagarden</p>
+</footer>
+</div></body>
+</html>
