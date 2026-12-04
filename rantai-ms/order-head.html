@@ -40,7 +40,7 @@
       btns.forEach(function(o){o.classList.toggle('on',o===b);});
       if(x[1]){document.querySelectorAll('.kp-chip').forEach(function(c){if(c.textContent.trim().indexOf(x[1])===0&&!c.classList.contains('on'))c.click();});}
     });});
-    document.addEventListener('click',function(e){if(d.contains(e.target))return;var t0=Date.now();(function chk(){var y=sec.getBoundingClientRect().top;if(Math.abs(y)<6){d.scrollIntoView({behavior:'smooth',block:'start'});return;}if(Date.now()-t0<1800)setTimeout(chk,150);})();},true);
+    document.addEventListener('click',function(e){if(d.contains(e.target)||sec.contains(e.target)||Math.abs(sec.getBoundingClientRect().top)<6)return;var t0=Date.now();(function chk(){var y=sec.getBoundingClientRect().top;if(Math.abs(y)<6){d.scrollIntoView({behavior:'smooth',block:'start'});return;}if(Date.now()-t0<1800)setTimeout(chk,150);})();},true);
     document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.kp-chip');if(!c)return;
       IM.forEach(function(x,i){if(x[1]&&c.textContent.trim().indexOf(x[1])===0){main.src=U+x[0];btns.forEach(function(o){o.classList.toggle('on',+o.getAttribute('data-i')===i);});}});});
   }
