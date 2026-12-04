@@ -16,11 +16,12 @@
   }
   function run(){
     if(document.querySelector('.mba'))return;
-    var all=[].slice.call(document.querySelectorAll('img,.ladi-image-background,[style*="background-image"]'));
-    var b=all.filter(function(e){return /rantai-sebelum/.test(url(e));})[0];
-    var a=all.filter(function(e){return /rantai-selepas/.test(url(e));})[0];
-    if(!b||!a)return;
-    var B=url(b),A=url(a);
+    // LadiPage lazyload: lấy id ảnh + link từ CSS của trang (#IMAGEnn > .ladi-image > .ladi-image-background{background-image:url(...)})
+    var css=[].map.call(document.querySelectorAll('style'),function(x){return x.textContent;}).join('\n');
+    function find(key){var re=new RegExp('#(IMAGE\\d+)[^{]*\\{[^}]*url\\(["\']?([^"\')]*'+key+'[^"\')]*)','g');var m=re.exec(css);return m?{el:document.getElementById(m[1]),url:m[2]}:null;}
+    var fb=find('rantai-sebelum'),fa=find('rantai-selepas');
+    if(!fb||!fa||!fb.el||!fa.el)return;
+    var b=fb.el,a=fa.el,B=fb.url,A=fa.url;
     // phần tử cha nhỏ nhất chứa cả 2 ảnh = khung đặt thanh kéo
     var host=b;while(host&&!host.contains(a))host=host.parentElement;if(!host)return;
     if(getComputedStyle(host).position==='static')host.style.position='relative';
