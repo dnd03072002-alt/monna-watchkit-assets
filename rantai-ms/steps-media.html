@@ -1,0 +1,29 @@
+<!-- MONNA · Penegang Rantai · media 3 langkah (video 1, video 2, gambar 3) trong SECTION6 -->
+<style>
+.mstep{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;background:#111}
+</style>
+<script>
+(function(){
+  var CDN='https://cdn.jsdelivr.net/gh/dnd03072002-alt/monna-watchkit-assets@7ff796aa2f4d30ce749486990fa391221aa18fd1/rantai-ms/';
+  var M=[['IMAGE72','video',CDN+'step1.mp4','50% 55%','Klip merah dipasang pada swing arm'],
+         ['IMAGE78','video',CDN+'step2.mp4','50% 78%','Spring tarik lengan penegang'],
+         ['IMAGE84','img',CDN+'step3.jpg','50% 45%','Roda dan spring penegang rantai']];
+  var n=0;
+  function go(){
+    var miss=0;
+    M.forEach(function(m){
+      var host=document.getElementById(m[0]);if(!host){miss++;return;}
+      var box=host.querySelector('.ladi-image')||host;
+      if(box.querySelector('.mstep'))return;
+      if(getComputedStyle(box).position==='static')box.style.position='relative';
+      var el=document.createElement(m[1]);el.className='mstep';el.style.objectPosition=m[3];
+      if(m[1]==='video'){el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.setAttribute('playsinline','');el.setAttribute('muted','');el.preload='metadata';el.setAttribute('aria-label',m[4]);el.src=m[2];}
+      else{el.alt=m[4];el.loading='lazy';el.src=m[2];}
+      box.appendChild(el);
+      if(m[1]==='video'){var p=el.play&&el.play();if(p&&p.catch)p.catch(function(){});}
+    });
+    if(miss&&n++<60)setTimeout(go,200);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
