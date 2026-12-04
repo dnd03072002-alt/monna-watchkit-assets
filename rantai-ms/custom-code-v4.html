@@ -516,7 +516,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     cards.forEach(function(id,k){
       var g=document.getElementById(id),im=document.getElementById(imgs[k]);
       set(g,'top',px(g,'top')+k*D);set(g,'height',px(g,'height')+D);
-      [].slice.call(g.children).forEach(function(c){
+      var inner=g.querySelector(':scope>.ladi-group')||g;[].slice.call(inner.children).forEach(function(c){
         if(!c.classList.contains('ladi-element'))return;
         if(c===im||c.id.indexOf('BOX')===0&&px(c,'top')<5){set(c,'height',px(c,'height')+D);}
         else if(px(c,'top')>=px(im,'top')+px(im,'height')-2){set(c,'top',px(c,'top')+D);}
