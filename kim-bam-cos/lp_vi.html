@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Kìm bấm đầu cốt 1200 (bản VI xem trước) | MONNA STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1b2d;        /* navy gelap */
+  --ink-2:#1c2b44;
+  --steel:#e9edf3;
+  --paper:#f6f7f9;
+  --yellow:#ffc21a;     /* kuning keselamatan */
+  --orange:#ff6a13;
+  --red:#e2312b;
+  --green:#14a44d;
+  --muted:#5b6678;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#d9dde4;-webkit-font-smoothing:antialiased}
+.page{max-width:440px;margin:0 auto;background:var(--paper);overflow:hidden;padding-bottom:100px}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+section{padding:32px 18px}
+.tag{display:inline-block;font:700 11px/1 Inter;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--yellow);color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;cursor:pointer;font:800 17px/1 Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#ffd34d,var(--yellow));padding:18px;border-radius:14px;box-shadow:0 6px 0 #c48f00,0 12px 24px rgba(255,194,26,.35);text-decoration:none;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c48f00}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--ink);color:#fff}
+.brand{font:900 18px/1 Archivo;letter-spacing:.06em}
+.brand span{color:var(--yellow)}
+.top a{font:700 12px Inter;color:var(--ink);background:var(--yellow);padding:9px 14px;border-radius:999px;text-decoration:none}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 50% 0%,#24395c 0%,var(--ink) 60%);color:#fff;padding:26px 18px 34px;position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+.hero h1{font-size:31px;line-height:1.08;font-weight:900;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{color:#c8d2e2;font-size:15px;line-height:1.5}
+.hero-img{margin:20px 0 18px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips span{font:600 12.5px Inter;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.price-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.price-row .lbl{font-size:13px;color:#c8d2e2}
+.price-row .amt{font:900 40px/1 Archivo;color:var(--yellow)}
+.price-row .amt small{font-size:16px;color:#fff;font-weight:700}
+.cod{font-size:12.5px;color:#c8d2e2;text-align:center;margin-top:14px}
+
+/* problem */
+.pain{background:#fff}
+.pain h2,.sec-h{font-size:24px;line-height:1.15;font-weight:900;margin:10px 0 16px}
+.pain-list{display:grid;gap:10px}
+.pain-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:#fff4f3;border:1px solid #ffd9d6}
+.pain-item b{display:block;font-size:14.5px;margin-bottom:2px}
+.pain-item p{font-size:13.5px;color:var(--muted);line-height:1.45}
+.x{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 14px/26px Inter;text-align:center}
+.arrow{text-align:center;margin:22px 0 4px;font:800 15px Archivo;color:var(--green)}
+
+/* features */
+.feat{background:var(--steel)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:var(--radius);padding:16px 14px;box-shadow:0 2px 0 rgba(15,27,45,.06)}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--ink);display:grid;place-items:center;margin-bottom:10px}
+.card .ic svg{width:22px;height:22px;stroke:var(--yellow);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:15px;margin-bottom:4px}
+.card p{font-size:13px;color:var(--muted);line-height:1.45}
+
+/* box contents */
+.box{background:var(--ink);color:#fff}
+.box .sec-h{color:#fff}
+.box-img{border-radius:18px;overflow:hidden;background:#fff;margin-bottom:18px}
+.inbox{display:grid;gap:10px}
+.inbox div{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:var(--ink-2);font-size:14.5px}
+.inbox b{font:900 20px Archivo;color:var(--yellow);min-width:64px}
+
+/* use */
+.use{background:#fff}
+.uses{display:flex;flex-wrap:wrap;gap:8px}
+.uses span{font:600 13.5px Inter;padding:10px 13px;border-radius:999px;background:var(--steel)}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:10px;background:var(--yellow);font:900 17px/34px Archivo;text-align:center}
+.step b{display:block;font-size:15px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.45}
+
+/* compare */
+.cmp{background:var(--steel)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--steel)}
+th{font:800 13px Archivo;background:var(--ink);color:#fff}
+th.us{background:var(--yellow);color:var(--ink)}
+td.us{font-weight:700;color:var(--green)}
+td.no{color:var(--red)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff}
+.trust div{border:2px solid var(--steel);border-radius:14px;padding:14px 12px;text-align:center}
+.trust b{display:block;font:900 15px Archivo}
+.trust span{font-size:12.5px;color:var(--muted)}
+
+/* form */
+.order{background:linear-gradient(180deg,var(--ink) 0 140px,var(--paper) 140px)}
+.order-head{color:#fff;text-align:center;margin-bottom:18px}
+.order-head h2{font-size:28px;font-weight:900;margin:10px 0 4px}
+.order-head p{font-size:13.5px;color:#c8d2e2}
+.form{background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 14px 40px rgba(15,27,45,.18)}
+.f-lbl{font:700 13px Inter;margin:14px 0 7px;display:block}
+.f-lbl:first-child{margin-top:0}
+.inp{width:100%;font:500 15px Inter;padding:14px;border-radius:12px;border:1.5px solid #d5dbe4;background:#fbfcfd;color:var(--ink);outline:none}
+.inp:focus{border-color:var(--orange);background:#fff}
+.inp.err{border-color:var(--red);background:#fff6f5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk{display:grid;gap:10px}
+.pk label{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:2px solid #d5dbe4;cursor:pointer;transition:.15s}
+.pk input{position:absolute;opacity:0}
+.pk .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b7c0cd;display:grid;place-items:center}
+.pk .name{font:800 15px Archivo}
+.pk .sub{font-size:12px;color:var(--muted)}
+.pk .pr{margin-left:auto;text-align:right;font:900 19px Archivo}
+.pk .badge{position:absolute;top:-10px;right:12px;font:800 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;background:var(--orange);color:#fff;padding:5px 8px;border-radius:999px}
+.pk label.on{border-color:var(--orange);background:#fff7f0}
+.pk label.on .dot{border-color:var(--orange)}
+.pk label.on .dot:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.upsell{display:none;margin-top:10px;padding:11px 12px;border-radius:10px;background:#fff5d6;font-size:13px;line-height:1.4;border:1px dashed #e0a800}
+.sum{margin-top:16px;border-radius:14px;background:var(--steel);padding:14px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.sum .tot{border-top:1.5px dashed #b7c0cd;margin-top:6px;padding-top:10px;font:900 19px Archivo}
+.sum .tot span:last-child{color:var(--orange)}
+.f-err{display:none;margin:14px 0 -4px;padding:10px 12px;border-radius:10px;background:#ffe9e7;color:var(--red);font:600 13px Inter;text-align:center}
+.submit{margin-top:16px}
+.ok{display:none;text-align:center;padding:28px 10px}
+.ok .big{font:900 22px Archivo;margin:10px 0 6px}
+
+/* commitment */
+.commit{margin-top:16px;border-radius:16px;border:2px solid var(--ink);overflow:hidden;background:#fff}
+.commit h3{background:var(--ink);color:var(--yellow);font:800 14px Archivo;letter-spacing:.08em;text-transform:uppercase;padding:11px 14px}
+.commit ol{list-style:none;padding:6px 14px 10px}
+.commit li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:9px 0;border-bottom:1px dashed #d5dbe4}
+.commit li:last-child{border:0}
+.commit li i{flex:none;font-style:normal;width:22px;height:22px;border-radius:7px;background:var(--yellow);font:900 12px/22px Archivo;text-align:center;margin-top:1px}
+
+/* footer */
+footer{background:var(--ink);color:#c8d2e2;padding:30px 18px 110px;font-size:13.5px;line-height:1.6;position:relative}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 12px,var(--ink) 12px 24px)}
+footer .fb{font:900 22px Archivo;color:#fff;letter-spacing:.06em;margin-bottom:12px}
+footer .fb span{color:var(--yellow)}
+footer a{color:#fff}
+footer .k{color:var(--yellow);font-weight:700}
+footer h4{font:800 12.5px Archivo;letter-spacing:.12em;color:#fff;margin:20px 0 8px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer ul a{text-decoration:none;color:#c8d2e2}
+footer .copy{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#8a96aa}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,27,45,.97);backdrop-filter:blur(8px);border-top:3px solid var(--yellow)}
+.dock .promo{flex:1;min-width:0;height:40px;overflow:hidden;position:relative}
+.dock .promo div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transition:transform .45s,opacity .45s}
+.dock .promo b{font:800 14.5px Archivo;color:var(--yellow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .promo span{font-size:12px;color:#c8d2e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .btn{width:auto;flex:none;padding:13px 18px;font-size:15px;box-shadow:0 4px 0 #c48f00}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.what,.tool,.how,.who{background:#fff}.tool,.faq{background:var(--steel)}
+.txt{font-size:15px;line-height:1.6;color:#2c3a50}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ba-c{border-radius:14px;padding:12px 10px 14px;text-align:center;border:2px solid}
+.ba-c.bad{border-color:#ffd9d6;background:#fff6f5}.ba-c.good{border-color:#bfe8cf;background:#f1fbf5}
+.ba-c svg{width:100%;height:70px;margin-bottom:6px}
+.ba-c b{display:block;font:800 14px Archivo}.ba-c.bad b{color:var(--red)}.ba-c.good b{color:var(--green)}
+.ba-c span{font-size:12.5px;color:var(--muted)}
+.spec{display:grid;gap:10px}
+.spec div{display:flex;gap:12px;background:#fff;border-radius:14px;padding:14px}
+.spec i{font-style:normal;font-size:22px;flex:none;width:42px;height:42px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.spec p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.spec b{display:block;font:800 15px Archivo;color:var(--ink);margin-bottom:2px}
+.sub-h{font:800 17px Archivo;margin:24px 0 10px;color:#fff}
+.size{font-size:13.5px}.size td{color:var(--ink)}.size td:first-child{font-weight:800;white-space:nowrap}
+.note{font-size:12.5px;color:#c8d2e2;margin-top:10px;line-height:1.5}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.apps div{border:2px solid var(--steel);border-radius:14px;padding:13px 12px}
+.apps i{font-style:normal;font-size:22px}
+.apps b{display:block;font:800 14.5px Archivo;margin:6px 0 2px}
+.apps span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.warn{margin-top:18px;font-size:13px;line-height:1.5;background:#fff5d6;border:1px solid #f0cf6b;border-radius:12px;padding:12px}
+.cmp table{font-size:12.5px}.cmp th,.cmp td{padding:10px 7px}
+.faq details{background:#fff;border-radius:12px;margin-bottom:8px;padding:0 14px}
+.faq summary{font:700 14.5px Inter;padding:14px 0;cursor:pointer}
+.faq details p{font-size:13.5px;color:var(--muted);line-height:1.55;padding-bottom:14px}
+.gal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#c8d2e2;font-size:13px}
+.gbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--yellow);color:var(--ink);font:900 22px Archivo;cursor:pointer}
+.car{border-radius:18px;overflow:hidden;margin-bottom:16px}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden}
+.sl img{width:100%;aspect-ratio:1;object-fit:cover}
+.form label.f-lbl{margin-top:12px}
+.dock .promo{display:flex;flex-direction:column;justify-content:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div class="brand">MONNA<span>.</span>STORE</div>
+    <a href="#tempah">ĐẶT NGAY</a>
+  </div>
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <span class="tag">Bộ dụng cụ đi dây điện</span>
+    <h1>Kìm bấm đầu cốt + <em>1200 đầu cốt pin rỗng</em>: mối nối gọn, chắc, an toàn hơn</h1>
+    <p class="lead">Cả bộ nằm gọn trong một hộp, dùng cho điện nhà, tủ điện, ô tô, xe máy, điện mặt trời và đồ tự làm. Không còn phải xoắn dây rồi quấn băng keo.</p>
+    <div class="hero-img">
+      <img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-shop-1-20261209041057426-7jruJ.png" alt="Bộ kìm bấm đầu cốt và 1200 đầu cốt">
+    </div>
+    <div class="chips">
+      <span>🔧 Kìm bấm bánh cóc</span><span>🔩 1200 đầu cốt nhiều cỡ</span><span>📦 Hộp chia ngăn</span><span>🚚 Giao toàn Malaysia</span>
+    </div>
+    <div class="price-row">
+      <div><div class="lbl">Giá 1 bộ</div><div class="lbl">Nhận hàng rồi mới trả tiền</div></div>
+      <div class="amt">RM60<small> /bộ</small></div>
+    </div>
+    <a href="#tempah" class="btn pulse">Đặt hàng ngay →</a>
+    <p class="cod">✅ Thanh toán khi nhận hàng (COD) · Đổi miễn phí trong 30 ngày nếu hàng lỗi</p>
+  </section>
+
+  <!-- 2. VẤN ĐỀ -->
+  <section class="pain">
+    <span class="tag">Bạn có hay gặp?</span>
+    <h2>Nối dây kiểu cũ, sớm muộn cũng sinh chuyện</h2>
+    <div class="pain-list">
+      <div class="pain-item"><div class="x">✕</div><div><b>Đầu dây bị xòe sợi</b><p>Dây mềm nhiều lõi khi vặn vít vào cầu đấu thì sợi đồng bung ra ngoài, khó cắm và dễ đứt sợi.</p></div></div>
+      <div class="pain-item"><div class="x">✕</div><div><b>Mối nối lỏng dần theo thời gian</b><p>Vít chỉ kẹp được một phần sợi đồng. Lâu ngày mối nối lỏng, tiếp xúc kém, có thể nóng lên.</p></div></div>
+      <div class="pain-item"><div class="x">✕</div><div><b>Sợi đồng thừa chạm sang cực khác</b><p>Chỉ một sợi lạc ra ngoài cũng có thể chạm sang cầu đấu bên cạnh, gây rủi ro chập.</p></div></div>
+      <div class="pain-item"><div class="x">✕</div><div><b>Tủ điện rối, sửa chữa mất thời gian</b><p>Băng keo, dây xoắn lộn xộn. Mỗi lần tháo ra lắp lại là phải tuốt dây làm lại từ đầu.</p></div></div>
+    </div>
+    <p class="arrow">⬇ Cách làm chuẩn: bấm đầu cốt cho mọi đầu dây mềm ⬇</p>
+  </section>
+
+  <!-- 3. ĐẦU CỐT LÀ GÌ -->
+  <section class="what">
+    <span class="tag">Hiểu nhanh</span>
+    <h2 class="sec-h">Đầu cốt pin rỗng là gì?</h2>
+    <p class="txt">Là một ống kim loại nhỏ có vỏ nhựa cách điện. Bạn luồn đầu dây đã tuốt vào ống, rồi dùng kìm bóp chặt lại. Toàn bộ sợi đồng được gom thành một chân cứng, cắm thẳng vào cầu đấu, aptomat hay ổ cắm.</p>
+    <div class="ba">
+      <div class="ba-c bad">
+        <svg viewBox="0 0 160 90"><rect x="4" y="34" width="70" height="22" rx="6" fill="#e2312b" opacity=".85"/><g stroke="#c77b2c" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M74 40 Q100 22 128 16"/><path d="M74 43 Q104 34 138 30"/><path d="M74 45 L142 45"/><path d="M74 47 Q104 58 138 62"/><path d="M74 50 Q100 70 126 76"/><path d="M74 44 Q96 40 120 36"/></g></svg>
+        <b>Không có đầu cốt</b><span>Sợi đồng xòe, kẹp không hết</span>
+      </div>
+      <div class="ba-c good">
+        <svg viewBox="0 0 160 90"><rect x="4" y="34" width="62" height="22" rx="6" fill="#1c2b44"/><path d="M62 30 h34 l6 6 v18 l-6 6 h-34z" fill="#ffc21a"/><rect x="102" y="38" width="48" height="14" rx="2" fill="#b9c2cf"/><g stroke="#8d97a6" stroke-width="1"><path d="M110 38v14M118 38v14M126 38v14M134 38v14M142 38v14"/></g></svg>
+        <b>Có đầu cốt</b><span>Gom gọn thành một chân, cắm vào là chắc</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LỢI ÍCH -->
+  <section class="feat">
+    <span class="tag">8 lợi ích</span>
+    <h2 class="sec-h">Vì sao thợ điện luôn bấm đầu cốt</h2>
+    <div class="feat-grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 8h16M4 16h16"/></svg></div><h3>Gom sợi đồng</h3><p>Tất cả sợi nằm trong ống, không sợi nào lạc ra ngoài.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Giảm rủi ro chập</h3><p>Không còn sợi thừa chạm sang cực bên cạnh.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Tiếp xúc ổn định</h3><p>Vít kẹp đều lên cả bó sợi, dòng điện truyền đều hơn.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c5-3 8-7 8-12a8 8 0 10-16 0c0 5 3 9 8 12z"/></svg></div><h3>Bảo vệ sợi mảnh</h3><p>Sợi đồng không bị vít nghiến đứt khi siết chặt.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3>Cắm vào dễ</h3><p>Chân cứng đưa thẳng vào cầu đấu, cả lỗ nhỏ cũng vào được.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Tháo lắp lại nhanh</h3><p>Bảo trì xong cắm lại ngay, không cần tuốt dây lần nữa.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Gọn, chuyên nghiệp</h3><p>Tủ điện ngăn nắp, nhìn là biết làm chuẩn.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Làm nhanh hơn</h3><p>Mỗi đầu dây chỉ mất vài giây: luồn vào, bóp, xong.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. CHI TIẾT KÌM -->
+  <section class="tool">
+    <span class="tag">Chiếc kìm</span>
+    <h2 class="sec-h">Kìm bấm cơ chế bánh cóc: bóp đủ lực mới nhả</h2>
+    <div class="spec">
+      <div><i>⚙️</i><p><b>Cơ chế bánh cóc (ratchet)</b>Kìm chỉ nhả ra khi đã bóp đủ hành trình. Mối bấm nào cũng đều tay, không lo bấm non.</p></div>
+      <div><i>🔲</i><p><b>Ngàm bấm định hình</b>Ép ống đầu cốt thành khối chắc ôm chặt bó sợi đồng, cắm vừa khít cầu đấu.</p></div>
+      <div><i>✋</i><p><b>Tay cầm bọc nhựa</b>Cầm êm, chống trượt, đỡ mỏi khi phải bấm hàng trăm đầu dây.</p></div>
+      <div><i>🔓</i><p><b>Mở khóa khi bấm nhầm</b>Có lẫy nhả để mở ngàm giữa chừng nếu đặt sai vị trí.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. TRONG HỘP -->
+  <section class="box">
+    <span class="tag">Trong hộp có gì</span>
+    <h2 class="sec-h">Bạn nhận được trọn bộ</h2>
+    <div class="gal-head"><button type="button" class="gbtn" aria-controls="gal-track" data-slide="prev">‹</button><span>Vuốt để xem thêm ảnh</span><button type="button" class="gbtn" aria-controls="gal-track" data-slide="next">›</button></div>
+    <div class="car" aria-roledescription="carousel">
+     <div id="gal-track" class="track">
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-c-20261209041101385-GrkSl.jpg" alt="Kìm bấm kèm hộp 1200 đầu cốt"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-d-20261209041102518-DTjsH.jpg" alt="Hộp đầu cốt chia ngăn"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-e-20261209041103504-LdigF.jpg" alt="Chi tiết bộ sản phẩm"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-f-20261209041104563-A5JyW.jpg" alt="Bộ sản phẩm thực tế"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-a-20261209041059593-f6acx.jpg" alt="Kìm HSC8 6-4A và hộp 1200 đầu cốt"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-g-20261209041106153-IVuF9.jpg" alt="Kìm bấm đầu cốt HSC8 6-4A"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-h-20261209041107261-y8-oM.jpg" alt="Ngàm bấm của kìm"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-i-20261209041108960-XuixA.jpg" alt="Kìm bấm cận cảnh"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-j-20261209041109871-TmWHD.jpg" alt="Kìm bấm đầu cốt pin rỗng"></div>
+      <div class="sl" aria-roledescription="slide"><img src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-b-20261209041100484-m2YEs.jpg" alt="Bộ 1200 đầu cốt và kìm bấm"></div>
+     </div>
+    </div>
+    <div class="inbox">
+      <div><b>1×</b>Kìm bấm đầu cốt bánh cóc</div>
+      <div><b>1200×</b>Đầu cốt pin rỗng có vỏ cách điện, nhiều cỡ</div>
+      <div><b>1×</b>Hộp nhựa chia ngăn, mỗi cỡ một ngăn riêng</div>
+    </div>
+    <h3 class="sub-h">Chọn cỡ đầu cốt theo dây đang dùng</h3>
+    <table class="size">
+      <tr><th>Tiết diện dây</th><th>Thường dùng cho</th></tr>
+      <tr><td>0,5 – 0,75 mm²</td><td>Dây tín hiệu, cảm biến, đèn LED, loa</td></tr>
+      <tr><td>1,0 – 1,5 mm²</td><td>Mạch chiếu sáng, dây điều khiển tủ điện</td></tr>
+      <tr><td>2,5 mm²</td><td>Ổ cắm trong nhà</td></tr>
+      <tr><td>4 – 6 mm²</td><td>Bình nóng lạnh, máy lạnh, dây nguồn lớn</td></tr>
+    </table>
+    <p class="note">Mẹo: chọn đầu cốt đúng bằng tiết diện dây. Mỗi cỡ có màu vỏ riêng để dễ phân biệt.</p>
+  </section>
+
+  <!-- 7. ỨNG DỤNG -->
+  <section class="use">
+    <span class="tag">Dùng ở đâu</span>
+    <h2 class="sec-h">Một bộ cho nhà, xe và xưởng</h2>
+    <div class="apps">
+      <div><i>🏠</i><b>Điện gia đình</b><span>Ổ cắm, công tắc, đèn, quạt trần</span></div>
+      <div><i>⚡</i><b>Tủ điện / aptomat</b><span>Đấu dây vào cầu đấu, aptomat, rơ le</span></div>
+      <div><i>🚗</i><b>Ô tô, xe máy</b><span>Lắp đèn, camera hành trình, còi, loa</span></div>
+      <div><i>☀️</i><b>Điện mặt trời</b><span>Bộ điều khiển sạc, inverter, ắc quy</span></div>
+      <div><i>🔊</i><b>Âm thanh, LED</b><span>Amply, loa, dải LED, bộ nguồn</span></div>
+      <div><i>🛠️</i><b>Sửa chữa, đồ tự làm</b><span>Máy móc, đồ điện tử, mô hình</span></div>
+    </div>
+  </section>
+
+  <!-- 8. HƯỚNG DẪN -->
+  <section class="how">
+    <span class="tag">4 bước</span>
+    <h2 class="sec-h">Dùng thế nào? Ai cũng làm được</h2>
+    <div class="steps">
+      <div class="step"><div><b>Chọn cỡ đầu cốt</b><p>Lấy đầu cốt cùng cỡ với tiết diện dây (xem bảng ở trên).</p></div></div>
+      <div class="step"><div><b>Tuốt vỏ dây</b><p>Tuốt dài bằng phần ống kim loại của đầu cốt, khoảng 8–10 mm.</p></div></div>
+      <div class="step"><div><b>Luồn dây vào</b><p>Xoắn nhẹ các sợi đồng rồi đẩy hết vào ống, không để sợi nào lòi ra ngoài.</p></div></div>
+      <div class="step"><div><b>Bóp kìm đến khi nhả</b><p>Đặt vào ngàm, bóp đến khi bánh cóc tự nhả. Kéo nhẹ thử, không tuột là xong.</p></div></div>
+    </div>
+    <p class="warn">⚠️ Luôn ngắt điện trước khi đấu nối. Với điện trong nhà, nếu không chắc chắn hãy nhờ thợ điện có chuyên môn.</p>
+  </section>
+
+  <!-- 9. SO SÁNH -->
+  <section class="cmp">
+    <span class="tag">So sánh</span>
+    <h2 class="sec-h">3 cách nối dây, cách nào tốt nhất?</h2>
+    <table>
+      <tr><th></th><th>Xoắn + băng keo</th><th>Hàn thiếc</th><th class="us">Bấm đầu cốt</th></tr>
+      <tr><td>Gọn gàng</td><td class="no">✕</td><td>Tạm</td><td class="us">✓</td></tr>
+      <tr><td>Cắm vào cầu đấu vít</td><td class="no">Xòe sợi</td><td>Thiếc có thể lún, lỏng dần</td><td class="us">✓ Chắc</td></tr>
+      <tr><td>Cần điện / mỏ hàn</td><td>Không</td><td class="no">Có</td><td class="us">Không</td></tr>
+      <tr><td>Thời gian mỗi đầu</td><td>Nhanh nhưng ẩu</td><td class="no">Lâu</td><td class="us">Vài giây</td></tr>
+      <tr><td>Tháo ra lắp lại</td><td class="no">Làm lại</td><td class="no">Làm lại</td><td class="us">Cắm lại ngay</td></tr>
+    </table>
+  </section>
+
+  <!-- 10. AI NÊN MUA -->
+  <section class="who">
+    <span class="tag">Phù hợp với</span>
+    <h2 class="sec-h">Bộ này dành cho ai?</h2>
+    <div class="uses">
+      <span>👷 Thợ điện dân dụng</span><span>🏭 Kỹ thuật bảo trì nhà xưởng</span><span>🔧 Thợ điện ô tô, xe máy</span><span>☀️ Thợ lắp điện mặt trời</span><span>🏡 Người tự sửa điện trong nhà</span><span>🎁 Quà tặng người hay làm kỹ thuật</span>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section class="faq">
+    <span class="tag">Câu hỏi thường gặp</span>
+    <h2 class="sec-h">Khách hay hỏi</h2>
+    <details><summary>Người không chuyên có dùng được không?</summary><p>Được. Chỉ cần chọn đúng cỡ, tuốt dây, luồn vào và bóp kìm đến khi nhả. Cơ chế bánh cóc giúp mối bấm đều tay ngay cả lần đầu dùng.</p></details>
+    <details><summary>1200 đầu cốt dùng được bao lâu?</summary><p>Với việc sửa chữa trong nhà và xe thì dùng rất lâu. Thợ làm công trình có thể mua thêm đầu cốt lẻ theo cỡ hay dùng.</p></details>
+    <details><summary>Dùng cho dây cứng (dây đơn lõi) được không?</summary><p>Đầu cốt pin rỗng dành cho dây mềm nhiều sợi. Dây cứng một lõi có thể cắm thẳng vào cầu đấu.</p></details>
+    <details><summary>Kìm có bấm được loại đầu cốt khác không?</summary><p>Kìm này dành cho đầu cốt pin rỗng. Đầu cốt tròn hay chữ Y cần loại kìm khác.</p></details>
+    <details><summary>Thanh toán thế nào?</summary><p>Trả tiền mặt khi nhận hàng (COD). Bạn được xem hàng rồi mới trả tiền.</p></details>
+    <details><summary>Bao lâu thì nhận được hàng?</summary><p>2–5 ngày làm việc tùy khu vực. Sabah và Sarawak có thể lâu hơn.</p></details>
+    <details><summary>Hàng lỗi thì sao?</summary><p>Đổi miễn phí trong 30 ngày đầu nếu hàng lỗi hoặc giao nhầm.</p></details>
+  </section>
+
+  <!-- 12. CAM KẾT CỬA HÀNG -->
+  <section class="trust">
+    <div><b>COD</b><span>Nhận hàng mới trả tiền</span></div>
+    <div><b>Toàn Malaysia</b><span>Giao đến mọi bang</span></div>
+    <div><b>Đổi 30 ngày</b><span>Miễn phí nếu hàng lỗi</span></div>
+    <div><b>Hỗ trợ</b><span>Gọi xác nhận trước khi giao</span></div>
+  </section>
+
+  <!-- 13. FORM -->
+  <section class="order" id="tempah">
+    <div class="order-head">
+      <span class="tag">Phiếu đặt hàng</span>
+      <h2>Đặt hàng ngay</h2>
+      <p>Điền thông tin bên dưới, shop sẽ gọi xác nhận đơn cho bạn.</p>
+    </div>
+
+    <div class="form">
+      <form>
+        <label class="f-lbl" for="name">Họ tên</label>
+        <input class="inp" id="name" name="name" type="text" placeholder="Họ tên người nhận">
+        <label class="f-lbl" for="phone">Số điện thoại</label>
+        <input class="inp" id="phone" name="phone" type="tel" placeholder="01x-xxx xxxx">
+        <label class="f-lbl" for="pakej">Chọn gói</label>
+        <select class="inp" id="pakej" name="pakej">
+          <option value="" disabled selected>Chọn gói</option>
+          <option>Gói 1 – 1 bộ – RM60</option><option>Gói 2 – 2 bộ – RM110</option><option>Gói 3 – 3 bộ – RM150</option>
+        </select>
+        <label class="f-lbl" for="state">Bang</label>
+        <select class="inp" id="state" name="state">
+          <option value="" disabled selected>Chọn bang</option>
+          <option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Putrajaya</option><option>Sabah</option><option>Sarawak</option><option>W.P. Labuan</option>
+        </select>
+        <label class="f-lbl" for="addr">Địa chỉ đầy đủ</label>
+        <textarea class="inp" id="addr" name="message" rows="2" placeholder="Số nhà, đường, khu, thành phố, mã bưu chính"></textarea>
+        <button class="btn submit" type="submit">Gửi đơn hàng</button>
+      </form>
+    </div>
+
+    <!-- PHẦN CAM KẾT (bản dịch; trang thật dùng nguyên văn tiếng Mã Lai) -->
+    <div class="commit">
+      <h3>Lưu ý</h3>
+      <ol>
+        <li><i>1</i><span>Vui lòng điền thông tin <b>đầy đủ và chính xác</b>.</span></li>
+        <li><i>2</i><span>Đơn hàng sẽ được giao trong <b>2–5 ngày làm việc</b> (tùy khu vực/địa chỉ của bạn).</span></li>
+        <li><i>3</i><span><b>Lưu ý:</b> Giao hàng đến <b>khu vực Đông Malaysia (Sabah &amp; Sarawak)</b> có thể mất nhiều thời gian hơn.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CHÂN TRANG (nội dung cố định) -->
+  <footer>
+    <div class="fb">MONNA <span>STORE</span></div>
+    <div><span class="k">Website:</span> <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></div>
+    <div><span class="k">Address:</span> Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</div>
+    <div><span class="k">Mail:</span> <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></div>
+    <h4>CUSTOMER SERVICE</h4>
+    <ul>
+      <li><a href="#">Returns &amp; Shipping Policy</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+    <div class="copy">©2023 Allrights reserved takagarden</div>
+  </footer>
+
+  <div class="dock">
+    <div class="promo"><b>PROMO · Chỉ RM60 một bộ</b><span>Thanh toán khi nhận hàng, giao toàn Malaysia</span></div>
+    <a href="#tempah" class="btn">TEMPAH</a>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-slide]').forEach(function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute('aria-controls'));t.scrollBy({left:(b.dataset.slide==='next'?1:-1)*t.clientWidth,behavior:'smooth'});};});
+setInterval(function(){var t=document.getElementById('gal-track');if(!t)return;if(t.scrollLeft+t.clientWidth>=t.scrollWidth-5)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:t.clientWidth,behavior:'smooth'});},4000);
+</script>
+</body>
+</html>
