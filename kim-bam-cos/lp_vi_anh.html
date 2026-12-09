@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Kìm bấm đầu cốt 1200 | MONNA STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1b2d;        /* navy gelap */
+  --ink-2:#1c2b44;
+  --steel:#e9edf3;
+  --paper:#f6f7f9;
+  --yellow:#ffc21a;     /* kuning keselamatan */
+  --orange:#ff6a13;
+  --red:#e2312b;
+  --green:#14a44d;
+  --muted:#5b6678;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#d9dde4;-webkit-font-smoothing:antialiased}
+.page{max-width:440px;margin:0 auto;background:var(--paper);overflow:hidden;padding-bottom:100px}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+section{padding:32px 18px}
+.tag{display:inline-block;font:700 11px/1 Inter;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--yellow);color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;cursor:pointer;font:800 17px/1 Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#ffd34d,var(--yellow));padding:18px;border-radius:14px;box-shadow:0 6px 0 #c48f00,0 12px 24px rgba(255,194,26,.35);text-decoration:none;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c48f00}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--ink);color:#fff}
+.brand{font:900 18px/1 Archivo;letter-spacing:.06em}
+.brand span{color:var(--yellow)}
+.top a{font:700 12px Inter;color:var(--ink);background:var(--yellow);padding:9px 14px;border-radius:999px;text-decoration:none}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 50% 0%,#24395c 0%,var(--ink) 60%);color:#fff;padding:26px 18px 34px;position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+.hero h1{font-size:31px;line-height:1.08;font-weight:900;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{color:#c8d2e2;font-size:15px;line-height:1.5}
+.hero-img{margin:20px 0 18px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips span{font:600 12.5px Inter;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.price-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.price-row .lbl{font-size:13px;color:#c8d2e2}
+.price-row .amt{font:900 40px/1 Archivo;color:var(--yellow)}
+.price-row .amt small{font-size:16px;color:#fff;font-weight:700}
+.cod{font-size:12.5px;color:#c8d2e2;text-align:center;margin-top:14px}
+
+/* problem */
+.pain{background:#fff}
+.pain h2,.sec-h{font-size:24px;line-height:1.15;font-weight:900;margin:10px 0 16px}
+.pain-list{display:grid;gap:10px}
+.pain-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:#fff4f3;border:1px solid #ffd9d6}
+.pain-item b{display:block;font-size:14.5px;margin-bottom:2px}
+.pain-item p{font-size:13.5px;color:var(--muted);line-height:1.45}
+.x{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 14px/26px Inter;text-align:center}
+.arrow{text-align:center;margin:22px 0 4px;font:800 15px Archivo;color:var(--green)}
+
+/* features */
+.feat{background:var(--steel)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:var(--radius);padding:16px 14px;box-shadow:0 2px 0 rgba(15,27,45,.06)}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--ink);display:grid;place-items:center;margin-bottom:10px}
+.card .ic svg{width:22px;height:22px;stroke:var(--yellow);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:15px;margin-bottom:4px}
+.card p{font-size:13px;color:var(--muted);line-height:1.45}
+
+/* box contents */
+.box{background:var(--ink);color:#fff}
+.box .sec-h{color:#fff}
+.box-img{border-radius:18px;overflow:hidden;background:#fff;margin-bottom:18px}
+.inbox{display:grid;gap:10px}
+.inbox div{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:var(--ink-2);font-size:14.5px}
+.inbox b{font:900 20px Archivo;color:var(--yellow);min-width:64px}
+
+/* use */
+.use{background:#fff}
+.uses{display:flex;flex-wrap:wrap;gap:8px}
+.uses span{font:600 13.5px Inter;padding:10px 13px;border-radius:999px;background:var(--steel)}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:10px;background:var(--yellow);font:900 17px/34px Archivo;text-align:center}
+.step b{display:block;font-size:15px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.45}
+
+/* compare */
+.cmp{background:var(--steel)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--steel)}
+th{font:800 13px Archivo;background:var(--ink);color:#fff}
+th.us{background:var(--yellow);color:var(--ink)}
+td.us{font-weight:700;color:var(--green)}
+td.no{color:var(--red)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff}
+.trust div{border:2px solid var(--steel);border-radius:14px;padding:14px 12px;text-align:center}
+.trust b{display:block;font:900 15px Archivo}
+.trust span{font-size:12.5px;color:var(--muted)}
+
+/* form */
+.order{background:linear-gradient(180deg,var(--ink) 0 140px,var(--paper) 140px)}
+.order-head{color:#fff;text-align:center;margin-bottom:18px}
+.order-head h2{font-size:28px;font-weight:900;margin:10px 0 4px}
+.order-head p{font-size:13.5px;color:#c8d2e2}
+.form{background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 14px 40px rgba(15,27,45,.18)}
+.f-lbl{font:700 13px Inter;margin:14px 0 7px;display:block}
+.f-lbl:first-child{margin-top:0}
+.inp{width:100%;font:500 15px Inter;padding:14px;border-radius:12px;border:1.5px solid #d5dbe4;background:#fbfcfd;color:var(--ink);outline:none}
+.inp:focus{border-color:var(--orange);background:#fff}
+.inp.err{border-color:var(--red);background:#fff6f5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk{display:grid;gap:10px}
+.pk label{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:2px solid #d5dbe4;cursor:pointer;transition:.15s}
+.pk input{position:absolute;opacity:0}
+.pk .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b7c0cd;display:grid;place-items:center}
+.pk .name{font:800 15px Archivo}
+.pk .sub{font-size:12px;color:var(--muted)}
+.pk .pr{margin-left:auto;text-align:right;font:900 19px Archivo}
+.pk .badge{position:absolute;top:-10px;right:12px;font:800 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;background:var(--orange);color:#fff;padding:5px 8px;border-radius:999px}
+.pk label.on{border-color:var(--orange);background:#fff7f0}
+.pk label.on .dot{border-color:var(--orange)}
+.pk label.on .dot:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.upsell{display:none;margin-top:10px;padding:11px 12px;border-radius:10px;background:#fff5d6;font-size:13px;line-height:1.4;border:1px dashed #e0a800}
+.sum{margin-top:16px;border-radius:14px;background:var(--steel);padding:14px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.sum .tot{border-top:1.5px dashed #b7c0cd;margin-top:6px;padding-top:10px;font:900 19px Archivo}
+.sum .tot span:last-child{color:var(--orange)}
+.f-err{display:none;margin:14px 0 -4px;padding:10px 12px;border-radius:10px;background:#ffe9e7;color:var(--red);font:600 13px Inter;text-align:center}
+.submit{margin-top:16px}
+.ok{display:none;text-align:center;padding:28px 10px}
+.ok .big{font:900 22px Archivo;margin:10px 0 6px}
+
+/* commitment */
+.commit{margin-top:16px;border-radius:16px;border:2px solid var(--ink);overflow:hidden;background:#fff}
+.commit h3{background:var(--ink);color:var(--yellow);font:800 14px Archivo;letter-spacing:.08em;text-transform:uppercase;padding:11px 14px}
+.commit ol{list-style:none;padding:6px 14px 10px}
+.commit li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:9px 0;border-bottom:1px dashed #d5dbe4}
+.commit li:last-child{border:0}
+.commit li i{flex:none;font-style:normal;width:22px;height:22px;border-radius:7px;background:var(--yellow);font:900 12px/22px Archivo;text-align:center;margin-top:1px}
+
+/* footer */
+footer{background:var(--ink);color:#c8d2e2;padding:30px 18px 110px;font-size:13.5px;line-height:1.6;position:relative}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 12px,var(--ink) 12px 24px)}
+footer .fb{font:900 22px Archivo;color:#fff;letter-spacing:.06em;margin-bottom:12px}
+footer .fb span{color:var(--yellow)}
+footer a{color:#fff}
+footer .k{color:var(--yellow);font-weight:700}
+footer h4{font:800 12.5px Archivo;letter-spacing:.12em;color:#fff;margin:20px 0 8px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer ul a{text-decoration:none;color:#c8d2e2}
+footer .copy{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#8a96aa}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,27,45,.97);backdrop-filter:blur(8px);border-top:3px solid var(--yellow)}
+.dock .promo{flex:1;min-width:0;height:40px;overflow:hidden;position:relative}
+.dock .promo div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transition:transform .45s,opacity .45s}
+.dock .promo b{font:800 14.5px Archivo;color:var(--yellow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .promo span{font-size:12px;color:#c8d2e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .btn{width:auto;flex:none;padding:13px 18px;font-size:15px;box-shadow:0 4px 0 #c48f00}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+.pics{padding:0;background:#fff}
+.im{display:block;width:100%;height:auto}
+.form label.f-lbl{margin-top:12px}
+.dock .promo{display:flex;flex-direction:column;justify-content:center}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="pics">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-shop-1-20261209041057426-7jruJ.png" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 1">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-c-20261209041101385-GrkSl.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 2">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-d-20261209041102518-DTjsH.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 3">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-e-20261209041103504-LdigF.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 4">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-f-20261209041104563-A5JyW.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 5">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-a-20261209041059593-f6acx.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 6">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-g-20261209041106153-IVuF9.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 7">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-h-20261209041107261-y8-oM.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 8">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-i-20261209041108960-XuixA.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 9">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-j-20261209041109871-TmWHD.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 10">
+  <img class="im" src="https://w.ladicdn.com/ladisales/15965/kim-bam-cos-1200-b-20261209041100484-m2YEs.jpg" alt="Bộ kìm bấm đầu cốt HSC8 6-4A kèm 1200 đầu cốt - ảnh 11">
+  </section>
+
+  <!-- 13. FORM -->
+  <section class="order" id="tempah">
+    <div class="order-head">
+      <span class="tag">Phiếu đặt hàng</span>
+      <h2>Đặt hàng ngay</h2>
+      <p>Điền thông tin bên dưới, shop sẽ gọi xác nhận đơn cho bạn.</p>
+    </div>
+
+    <div class="form">
+      <form>
+        <label class="f-lbl" for="name">Họ tên</label>
+        <input class="inp" id="name" name="name" type="text" placeholder="Họ tên người nhận">
+        <label class="f-lbl" for="phone">Số điện thoại</label>
+        <input class="inp" id="phone" name="phone" type="tel" placeholder="01x-xxx xxxx">
+        <label class="f-lbl" for="pakej">Chọn gói</label>
+        <select class="inp" id="pakej" name="pakej">
+          <option value="" disabled selected>Chọn gói</option>
+          <option>Gói 1 – 1 bộ – RM60</option><option>Gói 2 – 2 bộ – RM110</option><option>Gói 3 – 3 bộ – RM150</option>
+        </select>
+        <label class="f-lbl" for="state">Bang</label>
+        <select class="inp" id="state" name="state">
+          <option value="" disabled selected>Chọn bang</option>
+          <option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Putrajaya</option><option>Sabah</option><option>Sarawak</option><option>W.P. Labuan</option>
+        </select>
+        <label class="f-lbl" for="addr">Địa chỉ đầy đủ</label>
+        <textarea class="inp" id="addr" name="message" rows="2" placeholder="Số nhà, đường, khu, thành phố, mã bưu chính"></textarea>
+        <button class="btn submit" type="submit">Gửi đơn hàng</button>
+      </form>
+    </div>
+
+    <!-- PHẦN CAM KẾT (bản dịch; trang thật dùng nguyên văn tiếng Mã Lai) -->
+    <div class="commit">
+      <h3>Lưu ý</h3>
+      <ol>
+        <li><i>1</i><span>Vui lòng điền thông tin <b>đầy đủ và chính xác</b>.</span></li>
+        <li><i>2</i><span>Đơn hàng sẽ được giao trong <b>2–5 ngày làm việc</b> (tùy khu vực/địa chỉ của bạn).</span></li>
+        <li><i>3</i><span><b>Lưu ý:</b> Giao hàng đến <b>khu vực Đông Malaysia (Sabah &amp; Sarawak)</b> có thể mất nhiều thời gian hơn.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CHÂN TRANG (nội dung cố định) -->
+  <footer>
+    <div class="fb">MONNA <span>STORE</span></div>
+    <div><span class="k">Website:</span> <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></div>
+    <div><span class="k">Address:</span> Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</div>
+    <div><span class="k">Mail:</span> <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></div>
+    <h4>CUSTOMER SERVICE</h4>
+    <ul>
+      <li><a href="#">Returns &amp; Shipping Policy</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+    <div class="copy">©2023 Allrights reserved takagarden</div>
+  </footer>
+
+  <div class="dock">
+    <div class="promo"><b>PROMO · Chỉ RM60 một bộ</b><span>Thanh toán khi nhận hàng, giao toàn Malaysia</span></div>
+    <a href="#tempah" class="btn">TEMPAH</a>
+  </div>
+</div>
+</body>
+</html>
