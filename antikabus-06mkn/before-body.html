@@ -290,6 +290,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mn-foot ul{list-style:none;margin:0;padding:0}.mn-foot li{margin:0 0 6px}
 .mn-foot li::before{content:"›";color:#ea8028;margin-right:7px;font-weight:800}
 .mn-foot .mn-copy{margin-top:18px;padding-top:14px;border-top:1px solid #2e2e2e;font-size:11px;color:#8a8a8a;text-align:center}
+#SECTION16{background:#f5f5f3!important}
 /* ===== Section form: đồng bộ với landing page (Poppins, đen #121212, nâu cam #a84613) ===== */
 #SECTION14,#SECTION14 *,.mn-janji,.mn-janji *,.md-dock,.md-dock *{font-family:Poppins,Arial,sans-serif!important}
 #SECTION14 #BOX2>.ladi-box{background:#f5f5f3!important}
@@ -335,29 +336,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #SECTION14 #PARAGRAPH1{transform:translateY(12px)}
 .mn-janji-box li b{font-weight:700!important}
 </style>
-<script>
-(function(){
-var tries=0;
-function add(){
-  var form=document.getElementById('SECTION14'),last=document.getElementById('SECTION13');
-  if(!form||!last){if(tries++<40)setTimeout(add,250);return;}
-  if(document.querySelector('.mn-janji'))return;
-  var j=document.createElement('div');j.className='mn-janji';
-  j.innerHTML='<div class="mn-janji-box"><h3>Sebelum hantar tempahan</h3><ol>'+
-   '<li><span>Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.</span></li>'+
-   '<li><span>Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).</span></li>'+
-   '<li class="mn-nota"><span><b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.</span></li>'+
-   '</ol></div>';
-  form.parentNode.insertBefore(j,form.nextSibling);
-  var f=document.createElement('footer');f.className='mn-foot';
-  f.innerHTML='<p class="mn-brand">MONNA<span> STORE</span></p>'+
-   '<p><b>Website:</b> <a href="https://www.lureher.website/06mkn">https://www.lureher.website/06mkn</a></p>'+
-   '<p><b>Address:</b> Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>'+
-   '<p><b>Mail:</b> <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>'+
-   '<h4>CUSTOMER SERVICE</h4><ul><li>Returns &amp; Shipping Policy</li><li>Privacy Policy</li><li>Terms of Use</li><li>Contact Us</li></ul>'+
-   '<p class="mn-copy">©2023 Allrights reserved takagarden</p>';
-  last.parentNode.insertBefore(f,last.nextSibling);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
-})();
-</script>
+
