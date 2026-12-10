@@ -1,0 +1,44 @@
+<style>
+.mn-janji{background:#fff;padding:6px 16px 22px;font-family:Poppins,Arial,sans-serif;color:#121212;max-width:420px;margin:0 auto}
+.mn-janji-box{border:1px solid #e4e1dc;border-top:4px solid #ea8028;border-radius:14px;background:#faf8f5;padding:14px 14px 6px}
+.mn-janji-box h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.mn-janji-box ol{list-style:none;margin:0;padding:0;counter-reset:mn}
+.mn-janji-box li{counter-increment:mn;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;margin:0 0 10px}
+.mn-janji-box li::before{content:counter(mn);flex:none;width:22px;height:22px;border-radius:50%;background:#121212;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.mn-janji-box li.mn-nota::before{content:"!";background:#ea8028}
+.mn-foot{background:#121212;color:#d9d9d9;font-family:Poppins,Arial,sans-serif;font-size:12.5px;line-height:1.6;padding:26px 20px 110px;max-width:420px;margin:0 auto}
+.mn-foot .mn-brand{font-weight:900;font-style:italic;font-size:22px;letter-spacing:-.04em;color:#fff;margin:0 0 12px}
+.mn-foot .mn-brand span{color:#ea8028}
+.mn-foot p{margin:0 0 7px}.mn-foot b{color:#fff;font-weight:700}
+.mn-foot a{color:#ffb070;text-decoration:none;word-break:break-all}
+.mn-foot h4{margin:18px 0 8px;color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;padding-top:16px;border-top:1px solid #2e2e2e}
+.mn-foot ul{list-style:none;margin:0;padding:0}.mn-foot li{margin:0 0 6px}
+.mn-foot li::before{content:"›";color:#ea8028;margin-right:7px;font-weight:800}
+.mn-foot .mn-copy{margin-top:18px;padding-top:14px;border-top:1px solid #2e2e2e;font-size:11px;color:#8a8a8a;text-align:center}
+</style>
+<script>
+(function(){
+var tries=0;
+function add(){
+  var form=document.getElementById('SECTION14'),last=document.getElementById('SECTION13');
+  if(!form||!last){if(tries++<40)setTimeout(add,250);return;}
+  if(document.querySelector('.mn-janji'))return;
+  var j=document.createElement('div');j.className='mn-janji';
+  j.innerHTML='<div class="mn-janji-box"><h3>Sebelum hantar tempahan</h3><ol>'+
+   '<li><span>Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.</span></li>'+
+   '<li><span>Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).</span></li>'+
+   '<li class="mn-nota"><span><b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.</span></li>'+
+   '</ol></div>';
+  form.parentNode.insertBefore(j,form.nextSibling);
+  var f=document.createElement('footer');f.className='mn-foot';
+  f.innerHTML='<p class="mn-brand">MONNA<span> STORE</span></p>'+
+   '<p><b>Website:</b> <a href="https://www.lureher.website/06mkn">https://www.lureher.website/06mkn</a></p>'+
+   '<p><b>Address:</b> Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>'+
+   '<p><b>Mail:</b> <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>'+
+   '<h4>CUSTOMER SERVICE</h4><ul><li>Returns &amp; Shipping Policy</li><li>Privacy Policy</li><li>Terms of Use</li><li>Contact Us</li></ul>'+
+   '<p class="mn-copy">©2023 Allrights reserved takagarden</p>';
+  last.parentNode.insertBefore(f,last.nextSibling);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();
+</script>

@@ -1,0 +1,89 @@
+{
+ "ids": {
+  "form": "FORM2",
+  "section": "SECTION14",
+  "pakej": "FORM_ITEM2",
+  "name": "FORM_ITEM3",
+  "phone": "FORM_ITEM4",
+  "address": "FORM_ITEM5",
+  "postcode": "FORM_ITEM6",
+  "warna": "FORM_ITEM7",
+  "kosong": "FORM_ITEM8",
+  "product": "FORM_ITEM9",
+  "addr_group": "FORM_ITEM10",
+  "nota": "FORM_ITEM11",
+  "cod": "PARAGRAPH5",
+  "l_pakej": "PARAGRAPH6",
+  "l_name": "PARAGRAPH7",
+  "l_phone": "PARAGRAPH9",
+  "l_alamat": "PARAGRAPH10",
+  "l_negeri": "PARAGRAPH11",
+  "l_poskod": "PARAGRAPH12",
+  "l_cajpos": "PARAGRAPH13",
+  "l_nota": "PARAGRAPH14",
+  "button": "BUTTON2",
+  "bg_box": "BOX2",
+  "card_box": "BOX3",
+  "card_group": "GROUP1",
+  "dock_section": "SECTION15",
+  "dock_group": "GROUP3"
+ },
+ "product": "Sisipan Antikabus Helmet",
+ "unit_word": "unit",
+ "packages": [
+  {
+   "val": "Set 1",
+   "n": "1 unit",
+   "sub": "+ pos RM5 / RM10 (Sabah, Sarawak)",
+   "price": 29,
+   "west": 5,
+   "east": 10
+  },
+  {
+   "val": "Set 2",
+   "n": "2 unit",
+   "sub": "Pos PERCUMA seluruh Malaysia",
+   "price": 59,
+   "west": 0,
+   "east": 0,
+   "hot": "POS PERCUMA"
+  },
+  {
+   "val": "Set 3",
+   "n": "3 unit",
+   "sub": "Pos PERCUMA seluruh Malaysia",
+   "price": 69,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING JIMAT"
+  }
+ ],
+ "default": 1,
+ "offers": [
+  [
+   "Set 3 · RM69",
+   "Pos PERCUMA seluruh Malaysia"
+  ],
+  [
+   "RM23 seunit je",
+   "Dengan Set 3 (3 unit RM69)"
+  ],
+  [
+   "+RM10 dapat 1 unit lagi",
+   "Naik dari Set 2 ke Set 3"
+  ],
+  [
+   "Pos PERCUMA",
+   "Untuk Set 2 & Set 3 · Bayar bila sampai"
+  ]
+ ],
+ "thumb": "https://w.ladicdn.com/61d718ce74fe7c0011e727d9/6afe36bf7b2fd1001300d53c/img/8c9dc7035300eed8.jpg",
+ "theme": {
+  "primary": "#121212",
+  "primary_light": "#f3f1ee",
+  "accent": "#ea8028",
+  "accent_dark": "#c85d10",
+  "accent_2": "#f08c35",
+  "accent_3": "#ffa24d"
+ }
+}
