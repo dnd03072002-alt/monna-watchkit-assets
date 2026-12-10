@@ -1,34 +1,318 @@
-<!-- 06MKN: chỉ phần tính toán (ship theo bang + cột D + tóm tắt). Giao diện form chỉnh trong editor LadiPage. -->
+<style>
+#FORM2>.ladi-form>.ladi-element:not(#PARAGRAPH5):not(#PARAGRAPH6):not(#PARAGRAPH7):not(#PARAGRAPH9):not(#PARAGRAPH10):not(#PARAGRAPH11):not(#PARAGRAPH12):not(#FORM_ITEM2):not(#FORM_ITEM3):not(#FORM_ITEM4):not(#FORM_ITEM5):not(#FORM_ITEM10):not(#FORM_ITEM6):not(#PARAGRAPH14):not(#FORM_ITEM11):not(#BUTTON2):not(#PARAGRAPH13):not(#FORM_ITEM12){display:none!important}
+#FORM2{height:auto!important}
+#FORM2>.ladi-form{position:relative!important;height:auto!important;display:flex!important;flex-direction:column;gap:6px;padding-bottom:4px}
+#FORM2>.ladi-form>.ladi-element{position:relative!important;top:auto!important;left:auto!important;width:348px!important;margin-left:0!important}
+#PARAGRAPH6{order:1}#FORM_ITEM2{order:2}
+#PARAGRAPH7{order:5;margin-top:8px}#FORM_ITEM3{order:6}#PARAGRAPH9{order:7;margin-top:8px}#FORM_ITEM4{order:8}
+#PARAGRAPH11{order:9;margin-top:8px}#FORM_ITEM10{order:10}#PARAGRAPH10{order:11;margin-top:8px}#FORM_ITEM5{order:12}
+#PARAGRAPH12{order:13;margin-top:8px}#FORM_ITEM6{order:14}#PARAGRAPH14{order:15;margin-top:8px}#FORM_ITEM11{order:16}.kp-extra{order:17}#BUTTON2{order:20;margin-top:8px}#PARAGRAPH5{order:21}
+#PARAGRAPH59,#FORM_ITEM8,#FORM_ITEM9{display:none!important}
+#FORM_ITEM2{height:auto!important}
+#FORM_ITEM2 .ladi-form-item-container,#FORM_ITEM2 .ladi-form-item{position:static!important;height:auto!important}
+#FORM_ITEM2 .ladi-form-item-background{display:none!important}
+#FORM_ITEM2 .ladi-form-checkbox-box-item{display:grid!important;gap:8px}
+#FORM_ITEM2 .ladi-form-checkbox-item{position:relative;display:grid!important;grid-template-columns:18px 1fr;gap:10px;align-items:center;margin:0!important;border:2px solid #dbe2ec;border-radius:14px;padding:11px 13px;background:#fff;cursor:pointer;transition:all .15s;height:auto!important}
+#FORM_ITEM2 .ladi-form-checkbox-item::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #9aa7bb;box-sizing:border-box;background:#fff}
+#FORM_ITEM2 .ladi-form-checkbox-item.on{border-color:#1f3b63;background:#eef3fb}
+#FORM_ITEM2 .ladi-form-checkbox-item.on::before{border:5px solid #1f3b63}
+#FORM_ITEM2 .ladi-form-checkbox-item input{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item>span{display:flex!important;width:auto!important;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+#FORM_ITEM2 .kp-t{flex:1;min-width:0;text-align:left}#FORM_ITEM2 .kp-t b{display:block;font-weight:800;font-size:16px;color:#121826;line-height:1.2}
+#FORM_ITEM2 .kp-t small{display:block;font-size:12px;color:#5b6678;line-height:1.3;margin-top:2px;white-space:normal}
+#FORM_ITEM2 .kp-p{flex:none;font-style:normal;font-weight:800;font-size:18px;color:#121826}
+#FORM_ITEM2 .ladi-form-item-container{border:0!important;box-shadow:none!important;background:none!important}
+#FORM_ITEM10 .ladi-form-item-background{display:none!important}
+#FORM_ITEM10 .ladi-form-item{display:grid!important;grid-template-columns:1fr 1fr;border:2px solid #f0803c;border-radius:14px;overflow:hidden;background:#fff;box-sizing:border-box}
+#FORM_ITEM10 select[name=ward]{display:none!important}
+#FORM_ITEM10 select{-webkit-appearance:none;appearance:none;border:0!important;border-radius:0!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 12px center!important;font-weight:800!important;font-size:14px!important;text-transform:uppercase;color:#121826!important;padding:0 28px 0 12px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;height:100%!important;outline:0}
+#FORM_ITEM10 select[name=district]{border-left:1px solid #f3d3bf!important}
+.kp-extra{display:flex;flex-direction:column;gap:8px;width:348px;margin-top:6px}
+#PARAGRAPH5 .ladi-paragraph{text-align:center!important;color:#5b6678!important}
+.kp-hint{display:none;font-size:12px;color:#c2410c}.kp-hint.on{display:block}
+.kp-region{display:none;align-items:center;gap:8px;font-size:13px;font-weight:700;border-radius:10px;padding:8px 10px}
+.kp-region.on{display:flex}.kp-region.west{background:#e3f6ec;color:#11593a}.kp-region.east{background:#e4eefb;color:#173e78}
+.kp-up{display:none;background:#fff4d1;border:1px dashed #d9a800;border-radius:10px;padding:9px 12px;font-size:13px;color:#121826}.kp-up.on{display:block}
+.kp-sum{background:#121826;color:#fff;border-radius:14px;padding:14px;display:grid;gap:6px;font-size:14px}
+.kp-sum div{display:flex;justify-content:space-between;gap:10px}
+.kp-sum .free{color:#7ff0ad;font-weight:700}.kp-sum .wait{color:#9aa4b6;font-size:12.5px}
+.kp-sum .tot{border-top:1px dashed #4b5466;padding-top:8px;margin-top:2px;font-weight:800;font-size:22px;color:#ff8a94}
+.kp-err{width:348px;color:#d63443;font-size:12.5px;font-weight:600;line-height:1.35;margin-top:-1px}
+.kp-err::before{content:"\26A0  "}
+.kp-bad .ladi-form-item-background{box-shadow:0 0 0 2px #d63443!important;border-color:#d63443!important}
+#FORM_ITEM10.kp-bad .ladi-form-item{border-color:#d63443!important}
+
+/* tema hijau, huruf besar (ikut versi pratonton) */
+#PARAGRAPH6 .ladi-paragraph,#PARAGRAPH7 .ladi-paragraph,#PARAGRAPH9 .ladi-paragraph,#PARAGRAPH10 .ladi-paragraph,#PARAGRAPH11 .ladi-paragraph,#PARAGRAPH12 .ladi-paragraph,#PARAGRAPH14 .ladi-paragraph{font-size:17px!important;font-weight:800!important;color:#1d2321!important;line-height:1.4!important}
+#FORM2 .ladi-form-item-background{background:#fff!important;border:2px solid #b9c2bb!important;border-radius:10px!important}
+#FORM2 .ladi-form-control{font-size:18px!important;color:#1d2321!important}
+#FORM2 .ladi-form-control::placeholder{color:#8a948e!important}
+#FORM2>.ladi-form{gap:8px}
+#FORM_ITEM2 .ladi-form-checkbox-box-item{gap:10px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item{grid-template-columns:24px 1fr!important;gap:12px!important;border:2px solid #b9c2bb!important;border-radius:12px!important;padding:14px!important;overflow:visible!important}
+#FORM_ITEM2 .ladi-form-checkbox-item::before{width:24px!important;height:24px!important;border-color:#7d887f!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on{border:3px solid #121212!important;background:#f3f1ee!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on::before{border:7px solid #121212!important}
+#FORM_ITEM2 .kp-t b{font-size:20px!important;color:#1d2321!important}
+#FORM_ITEM2 .kp-t small{font-size:14px!important;color:#46504b!important}
+#FORM_ITEM2 .kp-p{font-size:22px!important;color:#ea8028!important}
+#FORM_ITEM2 .kp-hot{position:absolute;right:10px;top:-12px;background:#ea8028;color:#fff;font-style:normal;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;line-height:1.5}
+#FORM_ITEM10 .ladi-form-item{border:2px solid #121212!important;border-radius:10px!important}
+#FORM_ITEM10 select{font-size:15px!important;text-transform:none!important}
+#FORM_ITEM10 select[name=district]{border-left:1px solid #b9c2bb!important}
+.kp-hint{font-size:15px!important;color:#b42318!important}
+.kp-region{font-size:16px!important}
+.kp-up{font-size:16px!important;border-width:2px!important}
+.kp-sum{background:#fff!important;color:#1d2321!important;border:2px solid #1d2321!important;border-radius:12px!important;font-size:17px!important;gap:8px!important}
+.kp-sum .free{color:#121212!important;font-weight:800}.kp-sum .wait{color:#46504b!important;font-size:15px!important}
+.kp-sum .tot{border-top:2px dashed #d9ddd6!important;font-size:26px!important;color:#ea8028!important}
+#BUTTON2 .ladi-button-background{background:#ea8028!important;border-radius:12px!important;box-shadow:0 4px 0 #c85d10!important}
+#BUTTON2 .ladi-headline{font-family:"Be Vietnam Pro",Arial,sans-serif!important;font-size:20px!important;font-weight:800!important;color:#fff!important}
+#PARAGRAPH5 .ladi-paragraph{font-size:15px!important;color:#46504b!important}
+.kp-err{font-size:15px!important;color:#b42318!important}
+#FORM2>.ladi-form>.ladi-element{width:360px!important;margin-left:12.75px!important}
+#FORM2 .kp-extra,#FORM2 .kp-err{width:360px!important;margin-left:12.75px!important}
+
+/* padat */
+#FORM2>.ladi-form{gap:4px!important}
+#PARAGRAPH6 .ladi-paragraph,#PARAGRAPH7 .ladi-paragraph,#PARAGRAPH9 .ladi-paragraph,#PARAGRAPH10 .ladi-paragraph,#PARAGRAPH11 .ladi-paragraph,#PARAGRAPH12 .ladi-paragraph,#PARAGRAPH14 .ladi-paragraph{font-size:15px!important}
+#PARAGRAPH7,#PARAGRAPH9,#PARAGRAPH10,#PARAGRAPH11,#PARAGRAPH12{margin-top:4px!important}
+#FORM_ITEM3,#FORM_ITEM4,#FORM_ITEM6,#FORM_ITEM10,#FORM_ITEM11{height:44px!important;width:360px!important}
+#FORM_ITEM5{height:58px!important}
+#FORM2 .ladi-form-control{font-size:16px!important}
+#FORM_ITEM2 .ladi-form-checkbox-box-item{gap:8px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item{padding:9px 12px!important;grid-template-columns:20px 1fr!important;gap:10px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item::before{width:20px!important;height:20px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on::before{border-width:6px!important}
+#FORM_ITEM2 .kp-t b{font-size:17px!important}
+#FORM_ITEM2 .kp-t small{font-size:12.5px!important;margin-top:0!important}
+#FORM_ITEM2 .kp-p{font-size:19px!important}
+.kp-region{display:none!important}
+.kp-up{font-size:14px!important;padding:7px 10px!important}
+.kp-sum{padding:10px 12px!important;gap:4px!important;font-size:15px!important}
+.kp-sum .tot{font-size:21px!important;padding-top:6px!important}
+#FORM2 .kp-extra{gap:6px!important;margin-top:4px!important}
+#BUTTON2{height:50px!important;margin-top:6px!important}
+#BUTTON2 .ladi-headline{font-size:18px!important}
+
+/* gon: 2 cot */
+#FORM2>.ladi-form{display:grid!important;grid-template-columns:176px 176px;column-gap:8px;row-gap:3px!important;padding-left:12.75px;align-content:start}
+#FORM2>.ladi-form>.ladi-element{width:auto!important;margin-left:0!important;min-width:0}
+#FORM2 .kp-extra,#FORM2 .kp-err{width:auto!important;margin-left:0!important;grid-column:1 / -1}
+#FORM2>.ladi-form>#PARAGRAPH6,#FORM2>.ladi-form>#FORM_ITEM2,#FORM2>.ladi-form>#PARAGRAPH11,#FORM2>.ladi-form>#FORM_ITEM10,#FORM2>.ladi-form>#PARAGRAPH10,#FORM2>.ladi-form>#FORM_ITEM5,#FORM2>.ladi-form>#BUTTON2,#FORM2>.ladi-form>#PARAGRAPH5{grid-column:1 / -1}
+#FORM2>.ladi-form>#PARAGRAPH7,#FORM2>.ladi-form>#FORM_ITEM3,#FORM2>.ladi-form>#PARAGRAPH12,#FORM2>.ladi-form>#FORM_ITEM6{grid-column:1}
+#FORM2>.ladi-form>#PARAGRAPH9,#FORM2>.ladi-form>#FORM_ITEM4,#FORM2>.ladi-form>#PARAGRAPH14,#FORM2>.ladi-form>#FORM_ITEM11{grid-column:2}
+#PARAGRAPH6{order:1}#FORM_ITEM2{order:2}#PARAGRAPH7{order:3}#PARAGRAPH9{order:4}#FORM_ITEM3{order:5}#FORM_ITEM4{order:6}
+#PARAGRAPH11{order:7}#FORM_ITEM10{order:8}#PARAGRAPH10{order:9}#FORM_ITEM5{order:10}
+#PARAGRAPH12{order:11}#PARAGRAPH14{order:12}#FORM_ITEM6{order:13}#FORM_ITEM11{order:14}.kp-extra{order:15}
+#FORM2 .kp-err{order:16!important}#BUTTON2{order:20}#PARAGRAPH5{order:21}
+#FORM2>.ladi-form>#PARAGRAPH7,#FORM2>.ladi-form>#PARAGRAPH9,#FORM2>.ladi-form>#PARAGRAPH10,#FORM2>.ladi-form>#PARAGRAPH11,#FORM2>.ladi-form>#PARAGRAPH12,#FORM2>.ladi-form>#PARAGRAPH14{margin-top:5px!important;height:auto!important}
+#PARAGRAPH6 .ladi-paragraph,#PARAGRAPH7 .ladi-paragraph,#PARAGRAPH9 .ladi-paragraph,#PARAGRAPH10 .ladi-paragraph,#PARAGRAPH11 .ladi-paragraph,#PARAGRAPH12 .ladi-paragraph,#PARAGRAPH14 .ladi-paragraph{font-size:13.5px!important;line-height:1.3!important}
+#FORM2>.ladi-form>#FORM_ITEM3,#FORM2>.ladi-form>#FORM_ITEM4,#FORM2>.ladi-form>#FORM_ITEM6,#FORM2>.ladi-form>#FORM_ITEM10,#FORM2>.ladi-form>#FORM_ITEM11,#FORM2>.ladi-form>#FORM_ITEM5{height:40px!important}
+#FORM2 .ladi-form-control{font-size:15px!important}
+#FORM_ITEM5 textarea{padding-top:9px!important;resize:none}
+#FORM_ITEM2 .ladi-form-checkbox-box-item{gap:6px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item{padding:7px 10px!important;grid-template-columns:18px 1fr!important;gap:9px!important;border-width:1.5px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on{border-width:2px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item::before{width:18px!important;height:18px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on::before{border-width:5px!important}
+#FORM_ITEM2 .kp-t b{font-size:15px!important}
+#FORM_ITEM2 .kp-t small{font-size:11.5px!important;line-height:1.25!important}
+#FORM_ITEM2 .kp-p{font-size:17px!important}
+#FORM_ITEM2 .kp-hot{font-size:10px!important;top:-9px!important;padding:0 7px!important}
+.kp-up{font-size:13px!important;padding:6px 9px!important;border-width:1.5px!important}
+.kp-sum{padding:8px 11px!important;gap:2px!important;font-size:14px!important;border-width:1.5px!important}
+.kp-sum .tot{font-size:19px!important;padding-top:5px!important}
+#FORM2 .kp-extra{gap:5px!important;margin-top:6px!important}
+#FORM2>.ladi-form>#BUTTON2{height:46px!important;margin-top:6px!important}
+#BUTTON2 .ladi-headline{font-size:17px!important}
+#PARAGRAPH5 .ladi-paragraph{font-size:13px!important;line-height:1.35!important}
+#FORM2>.ladi-form>#PARAGRAPH5{margin-top:14px!important;height:auto!important}
+#FORM2>.ladi-form{padding-bottom:10px!important}
+.kp-err{font-size:13.5px!important}
+
+.kp-var{grid-column:1 / -1;order:2;margin-top:6px}
+.kp-var-l{margin:0 0 4px;font:800 13.5px/1.3 "Be Vietnam Pro",Arial,sans-serif;color:#1d2321}
+.kp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kp-chip{border:1.5px solid #b9c2bb;background:#fff;border-radius:999px;padding:6px 13px;font:700 13.5px "Be Vietnam Pro",Arial,sans-serif;color:#1d2321;cursor:pointer}
+.kp-chip.on{border:2px solid #121212;background:#f3f1ee;color:#121212}
+.kp-vbad .kp-chip{border-color:#b42318}
+
+/* v3: chữ từ editor; thêm hàng Warna dưới gói */
+#FORM2>.ladi-form>#PARAGRAPH13,#FORM2>.ladi-form>#FORM_ITEM12{grid-column:1 / -1}
+#PARAGRAPH6{order:1}#FORM_ITEM2{order:2}#PARAGRAPH13{order:3;margin-top:6px!important;height:auto!important}#FORM_ITEM12{order:4}
+#PARAGRAPH7{order:5}#PARAGRAPH9{order:6}#FORM_ITEM3{order:7}#FORM_ITEM4{order:8}
+#PARAGRAPH11{order:9}#FORM_ITEM10{order:10}#PARAGRAPH10{order:11}#FORM_ITEM5{order:12}
+#PARAGRAPH12{order:13}#PARAGRAPH14{order:14}#FORM_ITEM6{order:15}#FORM_ITEM11{order:16}.kp-extra{order:17}
+#FORM_ITEM12{height:auto!important}
+#FORM_ITEM12 .ladi-form-item-container,#FORM_ITEM12 .ladi-form-item{position:static!important;height:auto!important;border:0!important;box-shadow:none!important;background:none!important;padding:0!important}
+#FORM_ITEM12 .ladi-form-item-background{display:none!important}
+#FORM_ITEM12 .ladi-form-checkbox-box-item{display:flex!important;flex-wrap:wrap;gap:8px}
+#FORM_ITEM12 .ladi-form-checkbox-item{position:relative;display:inline-flex!important;align-items:center;gap:7px;margin:0!important;border:1px solid #d6d1ce;border-radius:999px;background:#fff;padding:7px 16px;cursor:pointer}
+#FORM_ITEM12 .ladi-form-checkbox-item input{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important}
+#FORM_ITEM12 .ladi-form-checkbox-item::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);background:#ccc}
+#FORM_ITEM12 .ladi-form-checkbox-item[data-v="Hitam"]::before{background:#121212}
+#FORM_ITEM12 .ladi-form-checkbox-item[data-v="Oren"]::before{background:#ea7a1c}
+#FORM_ITEM12 .ladi-form-checkbox-item span{font-size:14px!important;font-weight:700!important;color:#121212!important;width:auto!important}
+#FORM_ITEM12 .ladi-form-checkbox-item.on{border:2px solid #a84613;background:#fff2e7;padding:6px 15px}
+#FORM_ITEM12.kp-bad .ladi-form-checkbox-item{border-color:#b42318}
+</style>
 <script>
 (function(){
-  var PRODUCT='Sisipan Antikabus Helmet';
-  var PK=[{val:'Set 1',n:'1 unit',price:29,west:5,east:10},{val:'Set 2',n:'2 unit',price:59,west:0,east:0},{val:'Set 3',n:'3 unit',price:69,west:0,east:0}];
-  var DEF=1, SUM='PARAGRAPH59';
+  var VARIANTS=[]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
+  var PK=[{val:"Set 1",n:"1 unit",sub:"+ pos RM5 / RM10 (Sabah, Sarawak)",price:29,west:5,east:10},{val:"Set 2",n:"2 unit",sub:"Pos PERCUMA seluruh Malaysia",price:59,west:0,east:0,hot:"POS PERCUMA"},{val:"Set 3",n:"3 unit",sub:"Pos PERCUMA seluruh Malaysia",price:69,west:0,east:0,hot:"PALING JIMAT"}];
+  var ORIG=null;
+  function $(id){return document.getElementById(id);}
   function q(s){return document.querySelector(s);}
-  function radios(){return [].slice.call(document.querySelectorAll('#FORM2 input[type=radio][name=pakej]'));}
-  function cur(){var r=radios();for(var i=0;i<r.length;i++)if(r[i].checked)return i;return -1;}
-  function region(){var s=q('#FORM2 select[name=state]');if(!s||!s.value)return null;var o=s.options[s.selectedIndex];var t=(o?o.text:'')+' '+s.value;return /Sabah|Sarawak|Labuan/i.test(t)?'east':'west';}
+  function radios(){return [].slice.call(document.querySelectorAll('input[type=radio][name=pakej]'));}
+  function cur(){var r=radios();for(var i=0;i<r.length;i++)if(r[i].checked)return i;return 1;}
+  function pcState(pc){var n=parseInt((pc||'').slice(0,2),10);if(isNaN(n)||pc.length<5)return null;
+    var m=[[1,2,'Perlis'],[5,9,'Kedah'],[10,14,'Penang'],[15,18,'Kelantan'],[20,24,'Terengganu'],[25,28,'Pahang'],[39,39,'Pahang'],[49,49,'Pahang'],[30,36,'Perak'],[40,48,'Selangor'],[63,64,'Selangor'],[68,68,'Selangor'],[50,60,'Kuala Lumpur'],[62,62,'Putrajaya'],[70,73,'Negeri Sembilan'],[75,78,'Melaka'],[79,86,'Johor'],[87,87,'Labuan'],[88,91,'Sabah'],[93,98,'Sarawak']];
+    for(var i=0;i<m.length;i++)if(n>=m[i][0]&&n<=m[i][1])return m[i][2];return null;}
+  function regOf(s){return s?(/Sabah|Sarawak|Labuan/i.test(s)?'east':'west'):null;}
+  function stateSel(){return q('#FORM_ITEM10 select[name=state]');}
+  function city(){return q('#FORM_ITEM10 select[name=district]');}
+  function pcEl(){return q('#FORM2 input[name=postcode]');}
+  function stName(){var s=stateSel();if(!s||!s.value)return '';var o=s.options[s.selectedIndex];return (o?o.text:'')+' '+s.value;}
+  function norm(t){t=(t||'').toLowerCase().replace(/w\.?\s*p\.?|wilayah persekutuan|[^a-z ]/g,' ').replace(/\s+/g,' ').trim();if(t==='pulau pinang')t='penang';if(t==='malacca')t='melaka';return t;}
+  function setState(name){var s=stateSel();if(!s)return false;var want=norm(name);for(var i=0;i<s.options.length;i++){var o=s.options[i];if(o.value&&(norm(o.text)===want||norm(o.text).indexOf(want)>=0)){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));return true;}}return false;}
+  function setVal(name,v){var el=q('#FORM2 input[name='+name+']');if(el&&el.value!==v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}}
   function rm(n){return 'RM'+n;}
   var last='';
   function calc(){
-    var r=radios();if(!r.length)return;
-    if(cur()<0&&r[DEF]){r[DEF].checked=true;r[DEF].dispatchEvent(new Event('change',{bubbles:true}));}
-    var i=cur(),p=PK[i],reg=region();
-    /* cột D: "Set 1 Sisipan Antikabus Helmet: RM29 + RM10 Shipping fee" */
-    r.forEach(function(x,j){var k=PK[j];if(!k)return;var sh=reg?k[reg]:(k.west>0?null:0);var v=k.val+' '+PRODUCT+': RM'+k.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(x.value!==v){x.value=v;x.setAttribute('value',v);}});
-    var key=i+'|'+reg;if(key===last)return;last=key;
-    var el=q('#'+SUM+' .ladi-paragraph');if(!el||!p)return;
-    var html;
-    if(!reg){html='Caj pos: pilih negeri dahulu';}
-    else{var sh=p[reg],tot=p.price+sh;
-      html='Caj pos'+(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)')+': '+(sh?rm(sh):'PERCUMA')+'<br><b>Jumlah: '+rm(tot)+'</b> ('+p.n+')';
-      var nx=PK[i+1];if(sh>0&&nx&&nx[reg]<sh)html+='<br>💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat '+nx.n+' + pos PERCUMA';}
-    el.innerHTML=html;
+    var p=PK[cur()],sn=stName(),pc=pcEl(),pv=pc?pc.value.replace(/\D/g,''):'',g=pv.length===5?pcState(pv):null;
+    var reg=regOf(sn)||(g?regOf(g):null);
+    var hint='';
+    if(pv.length===5&&!g)hint='Poskod tak dikenali. Sila semak semula.';
+    else if(g&&sn&&regOf(g)!==regOf(sn))hint='Poskod '+pv+' biasanya di '+g+', tapi negeri dipilih lain. Sila semak supaya caj pos betul.';
+    var ship=reg?p[reg]:null,tot=reg?p.price+ship:null;
+    var key=[cur(),reg,hint].join('|');
+    radios().forEach(function(r){var it=r.closest('.ladi-form-checkbox-item');if(it)it.classList.toggle('on',r.checked);});[].forEach.call(document.querySelectorAll('#FORM_ITEM12 .ladi-form-checkbox-item'),function(z){var zi=z.querySelector('input');z.classList.toggle('on',!!(zi&&zi.checked));});
+    if(key===last)return;last=key;
+    var h=q('.kp-hint');if(h){h.textContent=hint;h.className='kp-hint'+(hint?' on':'');}
+    var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
+    var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.n+'</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
+    var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.n+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
+    radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Sisipan Antikabus Helmet: RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
+    setTimeout(fit,30);
   }
-  function init(){document.addEventListener('change',function(){last='';calc();},true);document.addEventListener('click',function(){setTimeout(function(){calc();},50);},true);calc();setInterval(calc,500);}
+  function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}
+  function fit(){
+    var f=$('FORM2'),fm=f&&f.querySelector('.ladi-form');if(!fm||!f.offsetWidth)return;
+    var nh=fm.scrollHeight,dlt=nh-883;
+    f.style.setProperty('height',nh+'px','important');
+    var c=$('BOX3');if(c)c.style.setProperty('height',(919+dlt)+'px','important');
+    var g=$('GROUP1');if(g)g.style.setProperty('height',(919+dlt)+'px','important');
+    ['BOX2','SECTION14'].forEach(function(id){var e=$(id);if(e)e.style.setProperty('height',(1129+dlt)+'px','important');});
+  }
+  function kpErr(id,m){var el=$(id);if(!el)return;el.classList.add('kp-bad');var d=document.createElement('div');d.className='kp-err';d.setAttribute('data-for',id);d.textContent=m;d.style.order=getComputedStyle(el).order;el.parentNode.insertBefore(d,el.nextSibling);setTimeout(fit,30);}
+  function kpClr(id){[].slice.call(document.querySelectorAll(id?'.kp-err[data-for='+id+']':'.kp-err')).forEach(function(d){d.parentNode.removeChild(d);});[].slice.call(document.querySelectorAll(id?'#'+id:'.kp-bad')).forEach(function(el){el.classList.remove('kp-bad');});setTimeout(fit,30);}
+  function kpWatch(e){var t=e.target,it=t&&t.closest&&t.closest('#FORM2 .ladi-element.kp-bad');if(it)kpClr(it.id);}
+  function build(){
+    var f=$('FORM2');if(!f||f.getAttribute('data-kp'))return;f.setAttribute('data-kp','1');
+    var fm=f.querySelector('.ladi-form');
+    radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p){var raw=(sp.getAttribute('data-raw')||sp.textContent).trim();sp.setAttribute('data-raw',raw);var parts=raw.split(/\s*[·|]\s*/),ttl=parts.shift()||p.n,pr='',rest=[];parts.forEach(function(x){if(!pr&&/^RM\s?\d+/.test(x))pr=x;else rest.push(x);});sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+ttl+'</b><small>'+rest.join(' · ')+'</small></div><b class="kp-p">'+(pr||('RM'+p.price))+'</b>';}
+      if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
+    /* chữ nhãn, nút, dòng COD: lấy nguyên từ editor */
+    /* ô màu (radio native FORM_ITEM12) hiển thị dạng nút tròn */
+    [].forEach.call(document.querySelectorAll('#FORM_ITEM12 .ladi-form-checkbox-item'),function(it){var t=(it.textContent||'').trim();it.setAttribute('data-v',t);it.addEventListener('click',function(e){var r=it.querySelector('input');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}setTimeout(function(){[].forEach.call(document.querySelectorAll('#FORM_ITEM12 .ladi-form-checkbox-item'),function(z){var zi=z.querySelector('input');z.classList.toggle('on',!!(zi&&zi.checked));});kpClr('FORM_ITEM12');},0);},true);});
+    var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';fm.appendChild(x);
+    var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value)setState(g);last='';calc();});}
+    if(!radios().some(function(r){return r.checked;}))pick(1);
+    document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#BUTTON2');if(!b)return;
+      var nm=q('#FORM2 input[name=name]'),ph=q('#FORM2 input[name=phone]'),ad=q('#FORM2 textarea[name=message]'),st=stateSel(),c=city(),errs=[];
+      if(!nm||!nm.value.trim())errs.push(['FORM_ITEM3','Sila isi nama anda']);
+      if(!ph||ph.value.replace(/\D/g,'').length<9)errs.push(['FORM_ITEM4','Sila isi no. telefon yang betul (contoh: 012-345 6789)']);
+      if(!ad||!ad.value.trim())errs.push(['FORM_ITEM5','Sila isi alamat penghantaran']);
+      if(document.querySelector('#FORM2 input[name=warna]')&&!document.querySelector('#FORM2 input[name=warna]:checked'))errs.unshift(['FORM_ITEM12','Sila pilih warna']);
+      if(!st||!st.value)errs.push(['FORM_ITEM10','Sila pilih negeri']);
+      else if(c&&c.options.length>1&&!c.value)errs.push(['FORM_ITEM10','Sila pilih bandar']);
+      kpClr();
+      if(errs.length){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();errs.forEach(function(x){kpErr(x[0],x[1]);});var f0=$(errs[0][0]);if(f0)f0.scrollIntoView({behavior:'smooth',block:'center'});return;}
+      last='';calc();},true);
+  }
+  function init(){
+    document.addEventListener('change',function(){last='';calc();},true);
+    document.addEventListener('input',kpWatch,true);document.addEventListener('change',kpWatch,true);
+    build();last='';calc();fit();
+    setInterval(function(){calc();fit();},400);window.addEventListener('resize',fit);setTimeout(fit,800);
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<style>
+.mn-janji{position:relative;z-index:1;background:#f5f5f3;padding:4px 16px 24px;font-family:Poppins,Arial,sans-serif;color:#121212;max-width:420px;margin:0 auto}
+.mn-janji-box{border:1px solid #dfe3e5;border-left:4px solid #ec852c;border-radius:12px;background:#fff;padding:14px 14px 6px}
+.mn-janji-box h3{margin:0 0 10px;font-size:12px;font-weight:750;letter-spacing:.14em;color:#b65a13;text-transform:uppercase}
+.mn-janji-box ol{list-style:none;margin:0;padding:0;counter-reset:mn}
+.mn-janji-box li{counter-increment:mn;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;margin:0 0 10px}
+.mn-janji-box li::before{content:counter(mn);flex:none;width:22px;height:22px;border-radius:50%;background:#121212;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.mn-janji-box li.mn-nota::before{content:"!";background:#a84613}
+.mn-janji-box li{color:#3d464d}.mn-janji-box li b{color:#121212}
+.mn-foot{position:relative;z-index:1;background:#121212;color:#d9d9d9;font-family:Poppins,Arial,sans-serif;font-size:12.5px;line-height:1.6;padding:26px 20px 110px;max-width:420px;margin:0 auto}
+.mn-foot .mn-brand{font-weight:900;font-style:italic;font-size:22px;letter-spacing:-.04em;color:#fff;margin:0 0 12px}
+.mn-foot .mn-brand span{color:#c85d10}
+.mn-foot p{margin:0 0 7px}.mn-foot b{color:#fff;font-weight:700}
+.mn-foot a{color:#ffb070;text-decoration:none;word-break:break-all}
+.mn-foot h4{margin:18px 0 8px;color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;padding-top:16px;border-top:1px solid #2e2e2e}
+.mn-foot ul{list-style:none;margin:0;padding:0}.mn-foot li{margin:0 0 6px}
+.mn-foot li::before{content:"›";color:#ea8028;margin-right:7px;font-weight:800}
+.mn-foot .mn-copy{margin-top:18px;padding-top:14px;border-top:1px solid #2e2e2e;font-size:11px;color:#8a8a8a;text-align:center}
+#SECTION16{background:#f5f5f3!important}
+/* ===== Section form: đồng bộ với landing page (Poppins, đen #121212, nâu cam #a84613) ===== */
+#SECTION14,#SECTION14 *,.mn-janji,.mn-janji *,.md-dock,.md-dock *{font-family:Poppins,Arial,sans-serif!important}
+#SECTION14 #BOX2>.ladi-box{background:#f5f5f3!important}
+#SECTION14 #BOX3>.ladi-box{background:#fff!important;border:1px solid #dfe3e5!important;border-radius:16px!important;box-shadow:0 6px 22px rgba(18,18,18,.06)!important}
+#SECTION14 #BOX4{display:none!important}
+#SECTION14 #HEADLINE3{left:0!important;width:100%!important}
+#SECTION14 #HEADLINE3 .ladi-headline{text-align:center!important;font-size:23px!important;font-weight:850!important;letter-spacing:-.025em!important;line-height:1.26!important;color:#121212!important}
+#SECTION14 #HEADLINE3 .ladi-headline::before{content:"BAYAR BILA BARANG SAMPAI";display:block;font-size:12px;font-weight:750;letter-spacing:.14em;color:#b65a13;line-height:1.4;margin-bottom:4px}
+#SECTION14 #PARAGRAPH1 .ladi-paragraph{text-align:center!important;font-size:14px!important;line-height:1.65!important;color:#657079!important;letter-spacing:.02em!important}
+/* nhãn + ô nhập */
+#FORM2 #PARAGRAPH6 .ladi-paragraph,#FORM2 #PARAGRAPH7 .ladi-paragraph,#FORM2 #PARAGRAPH9 .ladi-paragraph,#FORM2 #PARAGRAPH10 .ladi-paragraph,#FORM2 #PARAGRAPH11 .ladi-paragraph,#FORM2 #PARAGRAPH12 .ladi-paragraph,#FORM2 #PARAGRAPH14 .ladi-paragraph{font-size:13px!important;font-weight:800!important;color:#121212!important;letter-spacing:.01em!important}
+#FORM2 .ladi-form-item-background{background:#fff!important;border:1px solid #d6d1ce!important;border-radius:8px!important}
+#FORM2 .ladi-form-control{font-size:14px!important;color:#121212!important}
+#FORM2 .ladi-form-control::placeholder{color:#9a938e!important}
+#FORM2 .ladi-form-item-container:focus-within .ladi-form-item-background{border-color:#a84613!important;box-shadow:0 0 0 2px #fff2e7!important}
+#FORM_ITEM10 .ladi-form-item{border:1px solid #d6d1ce!important;border-radius:8px!important}
+#FORM_ITEM10 select{font-size:14px!important;font-weight:600!important;color:#121212!important}
+#FORM_ITEM10 select[name=district]{border-left:1px solid #d6d1ce!important}
+/* ô chọn gói: rộng bằng các ô bên dưới, kiểu giống bộ chọn combo ở đầu trang */
+#FORM_ITEM2 .ladi-form-item{padding:0!important}
+#FORM_ITEM2 .ladi-form-checkbox-box-item{width:100%!important;margin:0!important;padding:0!important;gap:8px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item{width:100%!important;box-sizing:border-box!important;border:1px solid #d6d1ce!important;border-radius:8px!important;background:#fff!important;padding:10px 12px!important;grid-template-columns:19px 1fr!important;gap:10px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item::before{width:19px!important;height:19px!important;border:1.5px solid #8a817a!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on{border:2px solid #a84613!important;background:#fff2e7!important;padding:9px 11px!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on::before{border:6px solid #a84613!important}
+#FORM_ITEM2 .kp-t b{font-size:15px!important;font-weight:800!important;color:#121212!important}
+#FORM_ITEM2 .kp-t small{font-size:12px!important;color:#333!important;line-height:1.35!important}
+#FORM_ITEM2 .kp-p{font-size:15px!important;font-weight:800!important;color:#121212!important}
+#FORM_ITEM2 .ladi-form-checkbox-item.on .kp-p{font-size:17px!important;color:#a84613!important}
+#FORM_ITEM2 .kp-hot{background:#121212!important;color:#fff!important;font-size:10px!important;font-weight:800!important;letter-spacing:.04em;border-radius:4px!important;padding:1px 7px!important;top:-9px!important;right:10px!important}
+/* tóm tắt, gợi ý, nút */
+.kp-up{background:#fff2e7!important;border:1px dashed #a84613!important;border-radius:8px!important;color:#121212!important;font-size:13px!important}
+.kp-sum{background:#faf9f7!important;border:1px solid #d6d1ce!important;border-radius:8px!important;color:#121212!important;font-size:13.5px!important}
+.kp-sum .free{color:#121212!important;font-weight:800!important}
+.kp-sum .wait{color:#657079!important;font-size:12.5px!important}
+.kp-sum .tot{border-top:1px dashed #d6d1ce!important;color:#a84613!important;font-weight:850!important;font-size:19px!important}
+#BUTTON2 .ladi-button-background{background:#000!important;border-radius:8px!important;box-shadow:none!important}
+#BUTTON2>*{box-shadow:none!important}
+#BUTTON2 .ladi-headline{font-size:16px!important;font-weight:700!important;letter-spacing:.03em!important;color:#fff!important}
+#FORM2 #PARAGRAPH5 .ladi-paragraph{font-size:12px!important;line-height:1.5!important;color:#333!important}
+#FORM2 #PARAGRAPH5 .ladi-paragraph::before{content:"COD";display:inline-block;background:#121212;color:#fff;font-size:10.5px;font-weight:900;border-radius:4px;padding:0 6px;margin-right:6px;line-height:1.6}
+.kp-err{color:#b42318!important;font-size:12.5px!important}
+.kp-var-l{font-size:13px!important;font-weight:800!important;color:#121212!important}
+.kp-chips{gap:8px!important}
+.kp-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #d6d1ce!important;border-radius:999px!important;background:#fff!important;padding:7px 16px!important;font-size:14px!important;font-weight:700!important;color:#121212!important}
+.kp-chip::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.kp-chip[data-v="Hitam"]::before{background:#121212}
+.kp-chip[data-v="Oren"]::before{background:#ea7a1c}
+.kp-chip.on{border:2px solid #a84613!important;background:#fff2e7!important;padding:6px 15px!important}
+.kp-vbad .kp-chip{border-color:#b42318!important}
+#SECTION14 #PARAGRAPH1{transform:translateY(12px)}
+.mn-janji-box li b{font-weight:700!important}
+</style>
+
 <!-- 06MKN: thanh ghim chạy luân phiên ưu đãi (phần tự chạy) -->
 <style>
 #SECTION15{height:84px!important;background:transparent!important}
