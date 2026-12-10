@@ -172,8 +172,8 @@
     if(key===last)return;last=key;
     var h=q('.kp-hint');if(h){h.textContent=hint;h.className='kp-hint'+(hint?' on':'');}
     var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
-    var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.val+' ('+p.n+')</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
-    var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
+    var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.n+'</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
+    var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.n+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
     radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Sisipan Antikabus Helmet: RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
     setTimeout(fit,30);
   }
@@ -192,7 +192,7 @@
   function build(){
     var f=$('FORM2');if(!f||f.getAttribute('data-kp'))return;f.setAttribute('data-kp','1');
     var fm=f.querySelector('.ladi-form');
-    radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.val+' · '+p.n+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
+    radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.n+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
       if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
     [['PARAGRAPH6','Pilih pakej'],['PARAGRAPH7','Nama'],['PARAGRAPH9','No. telefon'],['PARAGRAPH11','Negeri & bandar'],['PARAGRAPH10','Alamat penghantaran'],['PARAGRAPH12','Poskod'],['PARAGRAPH14','Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON2'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='HANTAR TEMPAHAN';var cd=$('PARAGRAPH5'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).';
     var pkEl=$('FORM_ITEM2'),after=pkEl;VARIANTS.forEach(function(v){var inp=q('#FORM2 input[name='+v.field+']');if(!inp||!pkEl)return;var b=document.createElement('div');b.className='kp-var';b.setAttribute('data-f',v.field);b.innerHTML='<p class="kp-var-l">'+v.label+'</p><div class="kp-chips">'+v.options.map(function(o){return '<button type="button" class="kp-chip">'+o+'</button>';}).join('')+'</div>';pkEl.parentNode.insertBefore(b,after.nextSibling);after=b;
@@ -244,7 +244,7 @@
 </style>
 <script>
 (function(){
-var OFFERS=[["Set 3 · RM69", "Pos PERCUMA seluruh Malaysia"], ["RM23 seunit je", "Dengan Set 3 (3 unit RM69)"], ["+RM10 dapat 1 unit lagi", "Naik dari Set 2 ke Set 3"], ["Pos PERCUMA", "Untuk Set 2 &amp; Set 3 · Bayar bila sampai"]];
+var OFFERS=[["3 unit · RM69", "Pos PERCUMA seluruh Malaysia"], ["RM23 seunit je", "Ambil 3 unit dengan RM69"], ["+RM10 dapat 1 unit lagi", "Naik dari 2 unit ke 3 unit"], ["Pos PERCUMA", "Untuk 2 unit &amp; 3 unit · Bayar bila sampai"]];
 var IMG='https://w.ladicdn.com/61d718ce74fe7c0011e727d9/6afe36bf7b2fd1001300d53c/img/8c9dc7035300eed8.jpg';
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
