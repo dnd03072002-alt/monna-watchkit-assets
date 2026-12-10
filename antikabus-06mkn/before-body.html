@@ -263,7 +263,7 @@ function dock(){
   d.querySelector('.md-btn').addEventListener('click',function(e){e.preventDefault();pick(1);toForm();});
 }
 document.addEventListener('click',function(e){
-  var t=e.target;if(!t.closest||t.closest('#FORM2')||t.closest('.md-dock'))return;
+  var t=e.target;if(!t.closest||t.closest('#FORM2')||t.closest('.md-dock')||t.closest('#SECTION3'))return;
   var el=t.closest('.ladi-element');
   for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM29','RM59','RM69'].filter(function(x){return s.indexOf(x)>=0;});
     if(hit.length===1&&/unit/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);toForm();return;}
