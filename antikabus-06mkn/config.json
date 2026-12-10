@@ -85,5 +85,15 @@
   "accent_dark": "#c85d10",
   "accent_2": "#f08c35",
   "accent_3": "#ffa24d"
- }
+ },
+ "variants": [
+  {
+   "field": "warna",
+   "label": "Warna",
+   "options": [
+    "Hitam",
+    "Oren"
+   ]
+  }
+ ]
 }
