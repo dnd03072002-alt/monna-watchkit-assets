@@ -1,0 +1,45 @@
+<!-- 06MKN: thanh ghim chạy luân phiên ưu đãi (phần tự chạy) -->
+<style>
+#SECTION15{height:84px!important;background:transparent!important}
+#SECTION15 #GROUP3{visibility:hidden!important}
+.md-dock{position:absolute;left:8px;right:8px;bottom:8px;z-index:9}
+.md-dk{font-family:Poppins,Arial,sans-serif!important;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(16,40,24,.28),0 0 0 1px rgba(31,94,59,.12);position:relative;overflow:hidden;font-family:"Be Vietnam Pro",Arial,sans-serif}
+.md-dk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#121212,#ea8028,#ffb703,#121212);background-size:300% 100%;animation:mdShine 4s linear infinite}
+@keyframes mdShine{to{background-position:300% 0}}
+.md-th{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.md-mid{flex:1;min-width:0}
+.md-top{display:flex;align-items:center;gap:6px;margin-bottom:1px}
+.md-tag{background:linear-gradient(90deg,#ea8028,#ffa24d);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 7px;border-radius:999px;line-height:1.4}
+.md-dots{display:flex;gap:3px}.md-dots i{width:5px;height:5px;border-radius:3px;background:#d9ddd6;transition:all .3s}.md-dots i.on{width:14px;background:#121212}
+.md-ot{position:relative;height:36px;overflow:hidden}
+.md-ot p{position:absolute;left:0;right:0;top:0;height:36px;margin:0;opacity:0;transform:translateY(60%);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.md-ot p.on{opacity:1;transform:none}.md-ot p.out{opacity:0;transform:translateY(-60%)}
+.md-ot b{display:block;font-size:15.5px;line-height:19px;font-weight:800;color:#1d2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-ot small{display:block;font-size:12px;line-height:16px;color:#46504b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-btn{flex:none;display:flex;align-items:center;gap:4px;text-decoration:none;color:#fff;font-weight:800;font-size:16px;letter-spacing:.3px;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,#f08c35,#ea8028);box-shadow:0 4px 0 #c85d10,0 6px 16px rgba(232,89,12,.35);animation:mdGlow 2s infinite;cursor:pointer}
+.md-btn span{font-size:20px;line-height:1}.md-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c85d10}
+@keyframes mdGlow{50%{box-shadow:0 4px 0 #c85d10,0 6px 22px rgba(232,89,12,.6)}}
+</style>
+<script>
+(function(){
+var OFFERS=[["3 unit · RM69", "Pos PERCUMA seluruh Malaysia"], ["RM23 seunit je", "Ambil 3 unit dengan RM69"], ["+RM10 dapat 1 unit lagi", "Naik dari 2 unit ke 3 unit"], ["Pos PERCUMA", "Untuk 2 unit &amp; 3 unit · Bayar bila sampai"]];
+var IMG='https://w.ladicdn.com/61d718ce74fe7c0011e727d9/6afe36bf7b2fd1001300d53c/img/8c9dc7035300eed8.jpg';
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
+function pick(i){var r=document.querySelectorAll('#FORM2 input[type=radio][name=pakej]')[i];if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}}
+function toForm(){var sc=document.getElementById('SECTION14');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'});}
+var tries=0;
+function dock(){
+  var sec=document.getElementById('SECTION15');if(!sec){if(tries++<40)setTimeout(dock,250);return;}
+  if(sec.querySelector('.md-dock'))return;
+  var host=sec.querySelector('.ladi-container')||sec;
+  var d=document.createElement('div');d.className='md-dock';
+  d.innerHTML='<div class="md-dk"><img class="md-th" src="'+IMG+'" alt=""><div class="md-mid"><div class="md-top"><span class="md-tag">PROMO</span><span class="md-dots">'+OFFERS.map(function(o,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span></div><div class="md-ot">'+OFFERS.map(function(o,i){return '<p'+(i?'':' class="on"')+'><b>'+o[0]+'</b><small>'+o[1]+'</small></p>';}).join('')+'</div></div><a class="md-btn">TEMPAH<span>›</span></a></div>';
+  host.appendChild(d);
+  var ps=$$('.md-ot p',d),ds=$$('.md-dots i',d),k=0;
+  setInterval(function(){var o=ps[k];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out');},450);k=(k+1)%ps.length;ps[k].classList.add('on');ds.forEach(function(x,j){x.classList.toggle('on',j===k);});},3000);
+  d.querySelector('.md-btn').addEventListener('click',function(e){e.preventDefault();pick(1);toForm();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock();
+})();
+</script>

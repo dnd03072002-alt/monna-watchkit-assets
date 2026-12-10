@@ -1,0 +1,31 @@
+<!-- 06MKN: chỉ phần tính toán (ship theo bang + cột D + tóm tắt). Giao diện form chỉnh trong editor LadiPage. -->
+<script>
+(function(){
+  var PRODUCT='Sisipan Antikabus Helmet';
+  var PK=[{val:'Set 1',n:'1 unit',price:29,west:5,east:10},{val:'Set 2',n:'2 unit',price:59,west:0,east:0},{val:'Set 3',n:'3 unit',price:69,west:0,east:0}];
+  var DEF=1, SUM='PARAGRAPH59';
+  function q(s){return document.querySelector(s);}
+  function radios(){return [].slice.call(document.querySelectorAll('#FORM2 input[type=radio][name=pakej]'));}
+  function cur(){var r=radios();for(var i=0;i<r.length;i++)if(r[i].checked)return i;return -1;}
+  function region(){var s=q('#FORM2 select[name=state]');if(!s||!s.value)return null;var o=s.options[s.selectedIndex];var t=(o?o.text:'')+' '+s.value;return /Sabah|Sarawak|Labuan/i.test(t)?'east':'west';}
+  function rm(n){return 'RM'+n;}
+  var last='';
+  function calc(){
+    var r=radios();if(!r.length)return;
+    if(cur()<0&&r[DEF]){r[DEF].checked=true;r[DEF].dispatchEvent(new Event('change',{bubbles:true}));}
+    var i=cur(),p=PK[i],reg=region();
+    /* cột D: "Set 1 Sisipan Antikabus Helmet: RM29 + RM10 Shipping fee" */
+    r.forEach(function(x,j){var k=PK[j];if(!k)return;var sh=reg?k[reg]:(k.west>0?null:0);var v=k.val+' '+PRODUCT+': RM'+k.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(x.value!==v){x.value=v;x.setAttribute('value',v);}});
+    var key=i+'|'+reg;if(key===last)return;last=key;
+    var el=q('#'+SUM+' .ladi-paragraph');if(!el||!p)return;
+    var html;
+    if(!reg){html='Caj pos: pilih negeri dahulu';}
+    else{var sh=p[reg],tot=p.price+sh;
+      html='Caj pos'+(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)')+': '+(sh?rm(sh):'PERCUMA')+'<br><b>Jumlah: '+rm(tot)+'</b> ('+p.n+')';
+      var nx=PK[i+1];if(sh>0&&nx&&nx[reg]<sh)html+='<br>💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat '+nx.n+' + pos PERCUMA';}
+    el.innerHTML=html;
+  }
+  function init(){document.addEventListener('change',function(){last='';calc();},true);document.addEventListener('click',function(){setTimeout(function(){calc();},50);},true);calc();setInterval(calc,500);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
