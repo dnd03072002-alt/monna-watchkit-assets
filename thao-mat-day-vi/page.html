@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Bộ dụng cụ tháo mắt dây đồng hồ - MONNA STORE (bản xem trước)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:#222;background:#f4f4f4;line-height:1.55}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.topbar{background:#1d1d1f;color:#fff}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;letter-spacing:2px;font-size:18px}
+.logo span{color:#ff8a00}
+.btn{display:inline-block;background:#ff8a00;color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:14px 26px;font-size:17px;text-transform:uppercase;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(255,138,0,.35)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.hero{background:#1d1d1f;color:#fff;padding:36px 0 44px}
+.hero .wrap{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.hero .txt{flex:1 1 380px}
+.hero .pic{flex:1 1 380px;background:#fff;border-radius:18px;overflow:hidden}
+.tag{display:inline-block;background:#ff8a00;color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:32px;line-height:1.25;margin-bottom:14px}
+.hero h1 .hl{color:#ff8a00}
+.hero p.sub{color:#d6d6d6;font-size:17px;margin-bottom:18px}
+.ticks{list-style:none;margin-bottom:22px}
+.ticks li{padding:6px 0 6px 30px;position:relative;font-size:16px}
+.ticks li:before{content:"✓";position:absolute;left:0;top:5px;color:#ff8a00;font-weight:800}
+.hero .note{font-size:13px;color:#bbb;margin-top:12px}
+.sec{padding:46px 0}
+.sec.dark{background:#2b2b2e;color:#fff}
+.sec.white{background:#fff}
+.sec h2{font-size:27px;line-height:1.3;margin-bottom:12px;text-align:center}
+.sec h2 .hl{color:#ff8a00}
+.sec .lead{text-align:center;max-width:720px;margin:0 auto 24px;font-size:17px;color:#555}
+.sec.dark .lead{color:#d0d0d0}
+.pic-wide{border-radius:16px;overflow:hidden;margin:0 auto 22px}
+.pains{display:flex;flex-wrap:wrap;gap:14px}
+.pain{flex:1 1 260px;background:#fff;border-left:5px solid #ff8a00;border-radius:12px;padding:16px 18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.pain b{display:block;font-size:17px;margin-bottom:4px}
+.grid4{display:flex;flex-wrap:wrap;gap:14px}
+.card{flex:1 1 200px;background:#3a3a3e;border-radius:14px;padding:18px;color:#fff;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.card .ic{font-size:28px;margin-bottom:8px}
+.card b{display:block;font-size:17px;margin-bottom:6px;color:#ffb35c}
+.row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.row .pic{flex:1 1 360px;border-radius:16px;overflow:hidden}
+.row .txt{flex:1 1 360px}
+.row .txt h2{text-align:left}
+.row .txt p{font-size:17px;margin-bottom:12px}
+.steps{list-style:none;counter-reset:s;margin-top:6px}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 50px;font-size:16px;border-bottom:1px dashed #ddd}
+.steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:#ff8a00;color:#fff;font-weight:800;text-align:center;line-height:36px}
+.okno{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.okno div{flex:1 1 280px;border-radius:12px;padding:16px 18px;font-size:16px}
+.ok{background:#eaf7ee;border:2px solid #39a85a}
+.no{background:#fdecec;border:2px solid #d9443c}
+.box-list{list-style:none;columns:2;column-gap:24px;margin-top:8px}
+.box-list li{padding:7px 0 7px 26px;position:relative;font-size:16px;break-inside:avoid}
+.box-list li:before{content:"■";position:absolute;left:0;color:#ff8a00}
+.faq details{background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.faq summary{font-weight:700;font-size:17px;cursor:pointer}
+.faq details p{margin-top:10px;font-size:16px;color:#444}
+.order{background:#1d1d1f;padding:46px 0}
+.order .box{max-width:560px;margin:0 auto;background:#fff;border-radius:18px;padding:26px 22px;border-top:6px solid #ff8a00}
+.order h2{text-align:center;font-size:26px;margin-bottom:6px}
+.order .lead{text-align:center;color:#555;margin-bottom:18px;font-size:15px}
+.order label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.order input,.order select,.order textarea{width:100%;border:1.5px solid #ccc;border-radius:10px;padding:12px 14px;font-size:16px;font-family:inherit;background:#fafafa}
+.order textarea{min-height:76px}
+.order button{width:100%;margin-top:18px;background:#ff8a00;color:#fff;font-weight:800;font-size:18px;border:0;border-radius:10px;padding:16px;cursor:pointer;text-transform:uppercase}
+.commit{max-width:560px;margin:18px auto 0;background:#2b2b2e;color:#eee;border-radius:14px;padding:18px 20px}
+.commit h3{color:#ffb35c;font-size:17px;margin-bottom:8px}
+.commit ol{padding-left:20px}
+.commit li{padding:4px 0;font-size:15px}
+.footer{background:#111;color:#cfcfcf;padding:34px 0 110px;font-size:14px}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
+.footer .col{flex:1 1 280px}
+.footer h4{color:#fff;font-size:16px;margin-bottom:10px;letter-spacing:1px}
+.footer p{margin-bottom:6px}
+.footer a{color:#ffb35c;text-decoration:none}
+.footer .copy{flex:1 1 100%;border-top:1px solid #333;padding-top:14px;text-align:center;color:#888}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#1d1d1f;border-top:3px solid #ff8a00;z-index:99}
+.dock .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;gap:12px}
+.dock .promo{color:#fff;font-size:14px}
+.dock .promo b{display:block;color:#ffb35c;font-size:16px}
+@keyframes thoNhe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.pulse{animation:thoNhe 2.2s ease-in-out infinite}
+@media(max-width:640px){.hero h1{font-size:26px}.sec h2{font-size:23px}.box-list{columns:1}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">MONNA <span>STORE</span></div>
+    <a class="btn btn-sm" href="#dat-hang">Đặt hàng</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="tag">Dụng cụ chỉnh dây đồng hồ tại nhà</span>
+      <h1>Dây đồng hồ rộng? <span class="hl">Tự chỉnh vừa tay</span> tại nhà chỉ với 4 bước</h1>
+      <p class="sub">Bộ tháo mắt dây đồng hồ có bệ nâng chỉnh được, đủ búa, cây đóng chốt và kim dự phòng. Không cần ra tiệm, không cần kinh nghiệm.</p>
+      <ul class="ticks">
+        <li>Bệ nâng vặn lên xuống, hợp nhiều độ dày dây</li>
+        <li>Hai cách đẩy chốt: vặn tay cầm hoặc gõ búa</li>
+        <li>9 đầu kim dự phòng, 2 độ dài cho dây bản nhỏ và bản rộng</li>
+        <li>Que đầu V/O: vừa tháo mắt, vừa thay dây</li>
+      </ul>
+      <a class="btn pulse" href="#dat-hang">Đặt hàng ngay</a>
+      <p class="note">Thanh toán khi nhận hàng (COD)</p>
+    </div>
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-01-tron-bo-20261213041655724-zfLrY.jpg" alt="Trọn bộ dụng cụ tháo mắt dây đồng hồ: bàn tháo mắt dây, búa, cây đóng chốt, kim dự phòng, que tháo chốt, khăn lau"></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <h2>Đồng hồ đẹp mà dây <span class="hl">lỏng lẻo, tuột xuống cổ tay?</span></h2>
+    <p class="lead">Dây kim loại mua về luôn dài sẵn. Đeo rộng thì đồng hồ xoay, trượt, dễ va đập. Chỉnh xong thì gọn gàng, ôm tay như hình dưới.</p>
+    <div class="pic-wide"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-02-truoc-sau-20261213041656864-lddZz.jpg" alt="Trước và sau khi chỉnh dây đồng hồ: dây rộng thành vừa tay, bàn tháo mắt dây và cách đẩy chốt"></div>
+    <div class="pains">
+      <div class="pain"><b>Ra tiệm mất công</b>Đi lại, chờ đợi, và mỗi lần muốn nới hay bớt mắt lại phải đi tiếp.</div>
+      <div class="pain"><b>Tự làm bằng kim, đinh</b>Dễ trượt tay làm trầy dây, cong chốt hoặc làm rơi mất chốt nhỏ.</div>
+      <div class="pain"><b>Dụng cụ rẻ, không đồ thay</b>Đầu kim mềm, gãy một cái là bỏ cả bộ.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <h2>Thiết kế để <span class="hl">đẩy chốt chính xác, không trượt tay</span></h2>
+    <p class="lead">Bàn tháo mắt dây giữ dây cố định, bạn chỉ việc vặn tay cầm, đầu kim đi thẳng vào lỗ chốt.</p>
+    <div class="pic-wide"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-03-chi-tiet-20261213041658912-HAyhr.jpg" alt="Chi tiết bàn tháo mắt dây: tay cầm chống trượt, chỉnh độ dài đẩy, bệ nâng, đầu kim thay được hai độ dài"></div>
+    <div class="grid4">
+      <div class="card"><div class="ic">✊</div><b>Tay cầm chống trượt</b>Tay cầm có rãnh, vặn chắc tay, không bị trơn.</div>
+      <div class="card"><div class="ic">🎯</div><b>Chỉnh độ dài đẩy</b>Vặn từ từ, đẩy chốt ra đúng mức, có kiểm soát.</div>
+      <div class="card"><div class="ic">⬆️</div><b>Bệ nâng chỉnh được</b>Núm xoay nâng hạ bệ cho khớp lỗ chốt.</div>
+      <div class="card"><div class="ic">🔩</div><b>Đầu kim vặn thay</b>Kim gãy hay mòn thì vặn kim mới vào, dùng tiếp.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap row">
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-04-be-nang-20261213041659993-9X0FR.jpg" alt="Bệ nâng của bàn tháo mắt dây được nâng lên bằng núm xoay để hợp độ dày dây"></div>
+    <div class="txt">
+      <h2>Bệ nâng hợp <span class="hl">mọi độ dày dây</span></h2>
+      <p>Dây mỏng hay dây dày, bạn chỉ cần xoay núm màu cam phía dưới để nâng hoặc hạ bệ.</p>
+      <p>Lỗ chốt nằm thẳng hàng với đầu kim, chốt ra êm, không bị kẹt hay cong.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap row">
+    <div class="txt">
+      <h2>Kim đẩy <span class="hl">hai độ dài</span>, chọn theo bản dây</h2>
+      <p>Kim ngắn dùng cho phần lớn dây đồng hồ. Kim dài dùng cho dây bản rộng, đẩy chốt ra hết mà không phải gõ.</p>
+      <p>Trong hộp có sẵn 9 đầu kim dự phòng, đủ dùng lâu dài cho cả nhà.</p>
+    </div>
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-05-dau-kim-20261213041701180-bZoRK.jpg" alt="Hai độ dài đầu kim đẩy chốt, chọn theo bản dây đồng hồ rộng hay hẹp"></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap row">
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-06-hai-cach-20261213041702311-DgWSA.jpg" alt="Hai cách tháo chốt đồng hồ: vặn bằng bàn tháo mắt dây và gõ bằng búa với cây đóng chốt"></div>
+    <div class="txt">
+      <h2><span class="hl">Hai cách</span> tháo chốt dây</h2>
+      <p><b>Cách 1, vặn tay cầm:</b> đặt dây lên bàn, vặn tay cầm cho kim đẩy chốt ra. Nhẹ nhàng, hợp người mới.</p>
+      <p><b>Cách 2, gõ búa:</b> dùng cây đóng chốt và búa nhỏ cho chốt chặt hoặc dây bản rộng.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <h2>Que tháo chốt lò xo <span class="hl">hai đầu V và O</span></h2>
+    <p class="lead">Đầu V để tháo dây khỏi mặt đồng hồ khi thay dây mới. Đầu O để đẩy chốt khi tháo mắt dây.</p>
+    <div class="pic-wide"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-07-que-lo-xo-20261213041722402-vuxR6.jpg" alt="Que tháo chốt lò xo: đầu V để thay dây, đầu O để tháo mắt dây"></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap row">
+    <div class="txt">
+      <h2>Chỉnh dây chỉ <span class="hl">4 bước</span></h2>
+      <ol class="steps">
+        <li><b>Tháo chốt:</b> đặt dây lên bàn theo chiều mũi tên in trên mắt dây, vặn tay cầm để đẩy chốt ra.</li>
+        <li><b>Đẩy thêm nếu cần:</b> với dây bản rất rộng, dùng cây đóng chốt và búa đẩy chốt ra thêm. Dây thường bỏ qua bước này.</li>
+        <li><b>Rút chốt, bỏ mắt:</b> rút chốt ra bằng tay và bỏ bớt số mắt dây cần thiết.</li>
+        <li><b>Lắp lại:</b> nối dây, đặt chốt vào và gõ nhẹ bằng đầu búa nhựa.</li>
+      </ol>
+    </div>
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-08-bon-buoc-20261213041715061-GoCwt.jpg" alt="Hướng dẫn 4 bước chỉnh dây đồng hồ: tháo chốt, đẩy thêm, rút mắt dây, lắp lại"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Xem đồng hồ của bạn <span class="hl">có dùng được không</span></h2>
+    <p class="lead">Kiểm tra trước khi đặt để chắc chắn bộ dụng cụ hợp với dây của bạn.</p>
+    <div class="pic-wide" style="max-width:620px"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-09-tuong-thich-20261213041716242-BxHUe.jpg" alt="Dùng được cho dây chốt lò xo chuẩn, không dùng được cho dây chốt vít"></div>
+    <div class="okno">
+      <div class="ok"><b>✓ Dùng được:</b> dây kim loại chốt đẩy, chốt lò xo thông thường; thay dây da, dây cao su có chốt lò xo.</div>
+      <div class="no"><b>✗ Không dùng được:</b> dây và tai đồng hồ bắt chốt vít (thấy đầu vít ở cạnh mắt dây hoặc tai đồng hồ).</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap row">
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-10-trong-hop-20261213041717796-30vJ9.jpg" alt="Trong hộp gồm bàn tháo mắt dây, búa hai đầu, 3 cây đóng chốt, 9 kim dự phòng, khăn lau và sách hướng dẫn"></div>
+    <div class="txt">
+      <h2>Trong hộp <span class="hl">có gì?</span></h2>
+      <ul class="box-list">
+        <li>1 bàn tháo mắt dây có bệ nâng</li>
+        <li>1 búa hai đầu (kim loại và nhựa)</li>
+        <li>3 cây đóng chốt</li>
+        <li>9 đầu kim dự phòng</li>
+        <li>1 que tháo chốt lò xo đầu V/O</li>
+        <li>1 khăn lau</li>
+        <li>1 sách hướng dẫn có hình</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap row">
+    <div class="txt">
+      <h2>Gọn nhẹ, <span class="hl">cho người mê đồng hồ</span></h2>
+      <p>Cả bộ nhẹ khoảng 120 g, cất gọn trong ngăn kéo hay mang theo khi đi xa.</p>
+      <p>Một bộ dùng được cho mọi chiếc đồng hồ trong nhà, và là món quà thiết thực cho bố, chồng hay người yêu hay đeo đồng hồ.</p>
+      <a class="btn" href="#dat-hang">Đặt hàng ngay</a>
+    </div>
+    <div class="pic"><img src="https://w.ladicdn.com/ladisales/15965/thao-mat-day-11-gon-nhe-20261213041719021-qzn-x.jpg" alt="Đồng hồ dây kim loại trưng bày, bộ dụng cụ gọn nhẹ dành cho người yêu đồng hồ"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap faq">
+    <h2>Câu hỏi <span class="hl">thường gặp</span></h2>
+    <details>
+      <summary>Tôi chưa làm bao giờ, có tự làm được không?</summary>
+      <p>Được. Chỉ có 4 bước như hình hướng dẫn phía trên, trong hộp có sẵn sách hướng dẫn có hình.</p>
+    </details>
+    <details>
+      <summary>Đồng hồ nào dùng được?</summary>
+      <p>Dây kim loại chốt đẩy hoặc chốt lò xo thông thường. Dây bắt chốt vít thì không dùng được bộ này.</p>
+    </details>
+    <details>
+      <summary>Có làm trầy dây không?</summary>
+      <p>Dây được giữ cố định trên bàn tháo, khi lắp lại thì gõ bằng đầu búa nhựa. Trong hộp có khăn lau để lau sạch dây sau khi chỉnh.</p>
+    </details>
+    <details>
+      <summary>Kim bị gãy thì sao?</summary>
+      <p>Đầu kim vặn thay được. Bộ có sẵn 9 đầu kim dự phòng với 2 độ dài.</p>
+    </details>
+    <details>
+      <summary>Gặp chốt quá chặt thì làm thế nào?</summary>
+      <p>Vặn tay cầm từ từ, đừng ép mạnh. Với chốt chặt hoặc dây bản rộng, dùng cây đóng chốt và búa để đẩy chốt ra.</p>
+    </details>
+    <details>
+      <summary>Có thay được dây da, dây cao su không?</summary>
+      <p>Được, dùng đầu V của que tháo chốt lò xo để tháo dây khỏi mặt đồng hồ rồi lắp dây mới.</p>
+    </details>
+  </div>
+</section>
+
+<section class="order" id="dat-hang">
+  <div class="wrap">
+    <div class="box">
+      <h2>Đặt hàng ngay</h2>
+      <p class="lead">Điền thông tin, MONNA STORE gọi xác nhận và giao hàng. Thanh toán khi nhận hàng.</p>
+      <form>
+        <label for="ten">Họ và tên</label>
+        <input id="ten" name="name" type="text" placeholder="Nhập họ và tên">
+        <label for="sdt">Số điện thoại</label>
+        <input id="sdt" name="phone" type="tel" placeholder="Nhập số điện thoại">
+        <label for="goi">Chọn gói</label>
+        <select id="goi" name="pakej">
+          <option value="" disabled selected>Chọn gói</option>
+          <option value="Goi 1 bo">Gói 1 bộ (giá chờ chốt)</option>
+          <option value="Goi 2 bo">Gói 2 bộ (giá chờ chốt)</option>
+        </select>
+        <label for="diachi">Địa chỉ nhận hàng</label>
+        <textarea id="diachi" name="message" placeholder="Số nhà, đường, khu vực"></textarea>
+        <label for="ghichu">Ghi chú</label>
+        <input id="ghichu" name="nota" type="text" placeholder="Ghi chú thêm (nếu có)">
+        <button type="submit">Đặt hàng ngay</button>
+      </form>
+    </div>
+    <div class="commit">
+      <h3>Cam kết của MONNA STORE</h3>
+      <ol>
+        <li>Vui lòng điền thông tin <b>đầy đủ và chính xác</b>.</li>
+        <li>Đơn hàng được giao trong <b>2–5 ngày làm việc</b> (tùy khu vực/địa điểm của bạn).</li>
+        <li><b>Lưu ý:</b> Giao hàng đến <b>khu vực Đông Malaysia (Sabah &amp; Sarawak)</b> có thể mất nhiều thời gian hơn.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="col">
+      <h4>MONNA STORE</h4>
+      <p>Website: <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>
+      <p>Address: Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>
+      <p>Mail: <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>
+    </div>
+    <div class="col">
+      <h4>CUSTOMER SERVICE</h4>
+      <p>Returns &amp; Shipping Policy</p>
+      <p>Privacy Policy</p>
+      <p>Terms of Use</p>
+      <p>Contact Us</p>
+    </div>
+    <div class="copy">©2023 Allrights reserved takagarden</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <div class="wrap">
+    <div class="promo"><b>ƯU ĐÃI</b>Thanh toán khi nhận hàng (COD)</div>
+    <a class="btn btn-sm" href="#dat-hang">Đặt hàng</a>
+  </div>
+</div>
+
+</body>
+</html>
