@@ -1,0 +1,12 @@
+{"ids":{"form":"FORM2","section":"SECTION12","pakej":"FORM_ITEM2","name":"FORM_ITEM3","phone":"FORM_ITEM4","address":"FORM_ITEM5","postcode":"FORM_ITEM6","warna":"FORM_ITEM7","kosong":"FORM_ITEM8","product":"FORM_ITEM9","addr_group":"FORM_ITEM10","nota":"FORM_ITEM11","cod":"PARAGRAPH3","l_pakej":"PARAGRAPH4","l_name":"PARAGRAPH6","l_phone":"PARAGRAPH8","l_alamat":"PARAGRAPH9","l_negeri":"PARAGRAPH10","l_poskod":"PARAGRAPH11","l_cajpos":"PARAGRAPH12","l_nota":"PARAGRAPH13","button":"BUTTON4","bg_box":"BOX1","card_box":"BOX2","card_group":"GROUP1","dock_section":"SECTION136","dock_group":"PARAGRAPH137"},
+ "product":"Filem Antikabus Topi Keledar",
+ "unit_word":"[Uu]nit",
+ "packages":[
+  {"val":"1 Unit","n":"1 unit","sub":"+ RM10 caj pos","price":29,"west":10,"east":10},
+  {"val":"2 Unit","n":"2 unit","sub":"Pos PERCUMA seluruh Malaysia","price":59,"west":0,"east":0,"hot":"POS PERCUMA"},
+  {"val":"3 Unit","n":"3 unit","sub":"Pos PERCUMA · paling jimat","price":69,"west":0,"east":0,"hot":"PALING JIMAT"}],
+ "default":1,
+ "offers":[["2 Unit · RM59","Pos PERCUMA seluruh Malaysia"],["3 Unit · RM69","Pos PERCUMA · paling jimat"],["RM23 seunit je","Dengan 3 Unit (RM69)"],["+RM10 dapat 1 unit lagi","Naik dari 2 Unit ke 3 Unit"]],
+ "thumb":"https://w.ladicdn.com/ladisales/15965/filem-n06-20261213161550208-_iJQC.jpg",
+ "theme":{"primary":"#0e1621","primary_light":"#e6edf4","accent":"#f08c00","accent_dark":"#b86b00","accent_2":"#f5a524","accent_3":"#ffb43a"}
+}
