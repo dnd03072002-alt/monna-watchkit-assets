@@ -36,6 +36,22 @@
   .pain-item b { display: block; font-size: 16px; margin-bottom: 2px; }
   .pain-item p { font-size: 14px; color: #4a5a6c; }
 
+  .why { background: #eaf3fd; border-radius: 14px; padding: 16px; margin-top: 16px; }
+  .why b { display: block; color: #1e88e5; font-size: 16px; margin-bottom: 6px; }
+  .why p { font-size: 14px; color: #33475b; margin-bottom: 6px; }
+  .spec { background: #182a42; border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .spec b { display: block; font-size: 15px; margin-bottom: 8px; color: #ffc107; }
+  .spec .row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 7px 0; border-top: 1px solid #24395a; }
+  .spec .row span:first-child { color: #9fb3c8; }
+  .spec .row span:last-child { text-align: right; }
+  .cmp { background: #fff; }
+  .cmp-list { display: grid; gap: 10px; }
+  .cmp-item { border: 1px solid #d8e2ee; border-radius: 12px; padding: 14px 16px; }
+  .cmp-item b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .cmp-item p { font-size: 14px; color: #4a5a6c; }
+  .cmp-item.best { border: 2px solid #1e88e5; background: #f0f7ff; }
+  .cmp-item.best b { color: #1e88e5; }
+  .ship { text-align: center; font-size: 13px; color: #4a5a6c; margin: -8px 0 16px; }
   .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ba-grid p { text-align: center; font-weight: 800; font-size: 15px; margin-top: 8px; }
   .ba-grid .no { color: #e5484d; }
@@ -117,15 +133,15 @@
 <section class="hero" id="dau-trang">
   <div class="wrap">
     <div class="tag">Mùa mưa · Chạy xe máy hằng ngày</div>
-    <h1>Đi mưa không còn <span>mờ kính</span> mũ bảo hiểm</h1>
-    <p>Miếng film chống mờ dán vào mặt trong kính mũ. Dán trong vài phút, giúp nhìn rõ đường hơn khi trời mưa hay lúc hơi thở làm đọng hơi nước.</p>
+    <h1>Biến kính mũ nào cũng thành <span>kính chống mờ</span></h1>
+    <p>Miếng film dán vào mặt trong kính mũ bảo hiểm. Không cần mua kính Pinlock, không cần xịt lại mỗi tuần. Tự dán trong vài phút, chỉ từ RM29.</p>
     <img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-hero-20261213112246425-nyk8q.jpg" alt="Kính mũ bảo hiểm: một nửa bị mờ hơi nước, nửa có dán film nhìn rõ đường">
     <div class="cap"><span>◀ Chưa dán: mờ hơi</span><span>Đã dán: nhìn rõ ▶</span></div>
     <a class="btn" href="#dat-hang">ĐẶT HÀNG NGAY</a>
     <div class="chips">
+      <span>✓ Hợp hầu hết kính mũ</span>
+      <span>✓ Không cần chốt Pinlock</span>
       <span>✓ Thanh toán khi nhận hàng</span>
-      <span>✓ Free ship từ 2 miếng</span>
-      <span>✓ Giao 2–5 ngày làm việc</span>
     </div>
   </div>
 </section>
@@ -139,6 +155,11 @@
       <div class="pain-item"><b>Phải mở kính khi đang chạy</b><p>Mở kính thì mưa, gió và bụi tạt thẳng vào mắt.</p></div>
       <div class="pain-item"><b>Đi đêm đèn xe nhòe</b><p>Kính mờ làm đèn xe ngược chiều loang ra, khó nhìn làn đường.</p></div>
       <div class="pain-item"><b>Lau mãi vẫn mờ lại</b><p>Lấy tay lau chỉ đỡ được vài giây, rồi kính lại đọng hơi.</p></div>
+    </div>
+    <div class="why">
+      <b>Vì sao kính mũ bị mờ?</b>
+      <p>Hơi thở ấm và ẩm trong mũ gặp mặt kính mát hơn thì ngưng tụ thành sương, giống như hà hơi vào gương. Trời mưa, trời lạnh hay chạy sáng sớm thì càng dễ bị.</p>
+      <p>Film chống mờ có lớp phủ ưa nước: hơi nước dàn thành một lớp mỏng trong suốt thay vì đọng thành hạt sương li ti, nên tầm nhìn không bị che.</p>
     </div>
   </div>
 </section>
@@ -160,21 +181,42 @@
     <h2>Vì sao nên dán?</h2>
     <p class="sub">Nhỏ gọn, rẻ, mà đỡ được nhiều phiền phức</p>
     <div class="feat-grid">
-      <div class="feat-card"><div class="ic">☁</div><b>Chống mờ hơi nước</b><p>Hạn chế đọng sương ở mặt trong kính khi thở hay trời lạnh.</p></div>
-      <div class="feat-card"><div class="ic">💧</div><b>Chống bám nước</b><p>Nước khó đọng thành mảng trên vùng dán.</p></div>
-      <div class="feat-card"><div class="ic">✋</div><b>Tự dán tại nhà</b><p>Không cần dụng cụ, không cần tháo mũ.</p></div>
-      <div class="feat-card"><div class="ic">◎</div><b>Mỏng, trong suốt</b><p>Dán vào mặt trong, không che tầm nhìn.</p></div>
+      <div class="feat-card"><div class="ic">☁</div><b>Chống mờ hơi thở</b><p>Dán mặt trong kính, ngay chỗ hơi thở hay đọng sương nhất.</p></div>
+      <div class="feat-card"><div class="ic">💧</div><b>Chống nước</b><p>Lớp phủ giữ tác dụng chống mờ cả khi trời mưa ẩm.</p></div>
+      <div class="feat-card"><div class="ic">⛑</div><b>Hợp hầu hết kính mũ</b><p>Fullface, 3/4, lật hàm. Không cần kính có chốt Pinlock.</p></div>
+      <div class="feat-card"><div class="ic">✋</div><b>Tự dán vài phút</b><p>Không cần dụng cụ chuyên dụng, làm ngay tại nhà.</p></div>
+    </div>
+    <div class="spec">
+      <b>Thông tin sản phẩm</b>
+      <div class="row"><span>Loại</span><span>Film dán mặt trong kính mũ</span></div>
+      <div class="row"><span>Chất liệu</span><span>[Cần xác nhận với nhà cung cấp]</span></div>
+      <div class="row"><span>Kích thước</span><span>[Cần xác nhận với nhà cung cấp]</span></div>
+      <div class="row"><span>Trong gói</span><span>[Cần xác nhận với nhà cung cấp]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cmp">
+  <div class="wrap">
+    <h2>So với các cách khác</h2>
+    <p class="sub">Ai đi mưa cũng từng thử ít nhất một cách</p>
+    <div class="cmp-list">
+      <div class="cmp-item"><b>Lấy tay lau</b><p>Đỡ được vài giây rồi lại mờ. Phải bỏ một tay khỏi tay lái.</p></div>
+      <div class="cmp-item"><b>Xịt chống mờ</b><p>Tác dụng chỉ giữ được một thời gian ngắn, phải xịt lại thường xuyên.</p></div>
+      <div class="cmp-item"><b>Kính Pinlock</b><p>Chống mờ tốt nhưng chỉ lắp được trên kính có sẵn 2 chốt, và thường phải mua đúng loại theo đời mũ.</p></div>
+      <div class="cmp-item best"><b>Film chống mờ MONNA</b><p>Dán một lần, dùng được cho hầu hết kính mũ, không cần chốt, tự dán tại nhà, từ RM29.</p></div>
     </div>
   </div>
 </section>
 
 <section class="steps">
   <div class="wrap">
-    <h2>Dán trong 3 bước</h2>
+    <h2>Dán trong 4 bước</h2>
     <p class="sub">Làm một lần, dùng hằng ngày</p>
-    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step1-20261213112250433-VXd2M.jpg" alt="Lau sạch mặt trong kính mũ bằng khăn"><div><div class="n">BƯỚC 1</div><b>Lau sạch, để khô kính</b><p>Lau mặt trong kính bằng khăn mềm, không còn bụi và nước.</p></div></div>
-    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step2-20261213112251929-kKjFK.jpg" alt="Bóc lớp bảo vệ màu xanh khỏi miếng film"><div><div class="n">BƯỚC 2</div><b>Bóc lớp bảo vệ</b><p>Lớp màu xanh chỉ là lớp bảo vệ, bóc ra ngay trước khi dán.</p></div></div>
-    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step3-20261213112253094-t8TMx.jpg" alt="Đặt film vào giữa kính rồi miết từ giữa ra hai bên"><div><div class="n">BƯỚC 3</div><b>Dán và miết từ giữa ra</b><p>Đặt film vào mặt trong kính, miết nhẹ từ giữa ra hai bên để đẩy hết bọt khí.</p></div></div>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step1-20261213112250433-VXd2M.jpg" alt="Lau sạch mặt trong kính mũ bằng khăn"><div><div class="n">BƯỚC 1</div><b>Tháo kính, lau sạch mặt trong</b><p>Lau bằng khăn mềm cho hết bụi và vân tay, để kính khô hẳn.</p></div></div>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-stepstick-20261213113645828-o-NND.jpg" alt="Bóc lớp đế phía sau rồi đặt film vào mặt trong kính"><div><div class="n">BƯỚC 2</div><b>Bóc lớp đế, dán vào mặt trong</b><p>Bóc lớp đế phía sau, đặt film vào giữa mặt trong kính, ngay trước tầm mắt.</p></div></div>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step3-20261213112253094-t8TMx.jpg" alt="Miết film từ giữa ra hai bên để đẩy bọt khí"><div><div class="n">BƯỚC 3</div><b>Miết từ giữa ra hai bên</b><p>Miết nhẹ bằng tay cho tới khi không còn bọt khí.</p></div></div>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step2-20261213112251929-kKjFK.jpg" alt="Bóc lớp bảo vệ màu xanh khỏi film đã dán"><div><div class="n">BƯỚC 4</div><b>Bóc lớp xanh, lắp lại kính</b><p>Bóc lớp bảo vệ màu xanh ở mặt ngoài film, rồi lắp kính lại vào mũ.</p></div></div>
   </div>
 </section>
 
@@ -194,12 +236,13 @@
   <div class="wrap">
     <h2>Chọn gói</h2>
     <p class="sub">Mua nhiều tiết kiệm hơn, dán dự phòng hoặc cho cả nhà</p>
-    <div class="temp">Giá lấy từ trang Sisipan Antikabus cũ, dùng tạm cho bản xem trước</div>
+    <div class="temp">Giá theo trang Pelekat Anti Kabus cũ, kiểm tra lại trước khi chạy</div>
     <div class="pk-list">
-      <div class="pk"><div><b>Set 1 · 1 miếng</b><small>+ ship RM5 / RM10 (Sabah, Sarawak)</small></div><div class="pr">RM29</div></div>
-      <div class="pk hot"><div><span class="badge">FREE SHIP</span><b>Set 2 · 2 miếng</b><small>Free ship toàn Malaysia</small></div><div class="pr">RM59</div></div>
-      <div class="pk"><div><span class="badge">TIẾT KIỆM NHẤT</span><b>Set 3 · 3 miếng</b><small>Free ship · chỉ RM23 một miếng</small></div><div class="pr">RM69</div></div>
+      <div class="pk"><div><b>Set 1 · 1 miếng</b><small>Dán cho 1 mũ</small></div><div class="pr">RM29</div></div>
+      <div class="pk hot"><div><span class="badge">MUA NHIỀU NHẤT</span><b>Set 2 · 2 miếng</b><small>Thêm 1 miếng dự phòng · RM22,50 một miếng</small></div><div class="pr">RM45</div></div>
+      <div class="pk"><div><span class="badge">TIẾT KIỆM NHẤT</span><b>Set 3 · 3 miếng</b><small>Dán cho cả nhà · RM19,67 một miếng</small></div><div class="pr">RM59</div></div>
     </div>
+    <p class="ship">Phí ship: RM5 bán đảo Malaysia · RM10 Sabah, Sarawak &amp; Labuan</p>
     <a class="btn" href="#dat-hang">CHỌN GÓI VÀ ĐẶT HÀNG</a>
   </div>
 </section>
@@ -209,9 +252,12 @@
     <h2>Câu hỏi thường gặp</h2>
     <p class="sub">&nbsp;</p>
     <div class="faq">
-      <details><summary>Có vừa mũ của tôi không?</summary><p>[Cần bổ sung: kích thước miếng film và loại mũ phù hợp.]</p></details>
+      <details><summary>Có vừa mũ của tôi không?</summary><p>Film dán được cho hầu hết kính mũ fullface, 3/4 và lật hàm, không cần kính có chốt Pinlock. Kích thước film: [cần xác nhận], nên đo vùng kính trước mắt trước khi đặt.</p></details>
+      <details><summary>Mũ tôi đã có Pinlock, có cần không?</summary><p>Không cần. Film này dành cho kính mũ chưa có Pinlock hoặc không lắp được Pinlock.</p></details>
+      <details><summary>Khác gì xịt chống mờ?</summary><p>Xịt chống mờ chỉ giữ tác dụng một thời gian rồi phải xịt lại. Film dán một lần là xong.</p></details>
       <details><summary>Dán có bị bọt khí không?</summary><p>Lau sạch, để kính khô hẳn rồi miết từ giữa ra hai bên, bọt khí sẽ được đẩy ra ngoài.</p></details>
-      <details><summary>Film có màu xanh, đi đêm có tối không?</summary><p>Màu xanh là lớp bảo vệ, bạn bóc ra trước khi dán. Film dán lên kính là loại trong suốt.</p></details>
+      <details><summary>Film màu xanh, đi đêm có tối không?</summary><p>Màu xanh chỉ là lớp bảo vệ ở mặt ngoài. Bạn bóc nó ra sau khi dán xong, film còn lại trên kính là loại trong suốt.</p></details>
+      <details><summary>Vệ sinh film thế nào?</summary><p>Lau nhẹ bằng khăn mềm, tránh chà mạnh hay dùng vật cứng cạo lên film.</p></details>
       <details><summary>Thanh toán thế nào?</summary><p>Thanh toán bằng tiền mặt khi nhận hàng (COD).</p></details>
       <details><summary>Bao lâu thì nhận được hàng?</summary><p>Từ 2–5 ngày làm việc tùy khu vực. Sabah và Sarawak có thể lâu hơn.</p></details>
     </div>
@@ -227,8 +273,8 @@
       <select id="pakej" name="pakej">
         <option value="" disabled selected>Chọn gói</option>
         <option value="Set 1 – RM29">Set 1 · 1 miếng – RM29 + ship</option>
-        <option value="Set 2 – RM59">Set 2 · 2 miếng – RM59 (free ship)</option>
-        <option value="Set 3 – RM69">Set 3 · 3 miếng – RM69 (free ship)</option>
+        <option value="Set 2 – RM45">Set 2 · 2 miếng – RM45 + ship</option>
+        <option value="Set 3 – RM59">Set 3 · 3 miếng – RM59 + ship</option>
       </select>
       <label for="name">Họ và tên</label>
       <input id="name" name="name" type="text" placeholder="Họ tên người nhận">
@@ -280,7 +326,7 @@
 </footer>
 
 <div class="dock"><div class="wrap">
-  <div><div class="t">PROMO</div><div class="l1">Set 3 · RM69</div><div class="l2">Free ship toàn Malaysia · Trả tiền khi nhận</div></div>
+  <div><div class="t">PROMO</div><div class="l1">3 miếng · RM59</div><div class="l2">Chỉ RM19,67 một miếng · Trả tiền khi nhận</div></div>
   <a href="#dat-hang">ĐẶT HÀNG</a>
 </div></div>
 
