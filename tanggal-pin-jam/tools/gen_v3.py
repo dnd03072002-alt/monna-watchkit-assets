@@ -76,6 +76,7 @@ T={
  ft=dict(web='Trang web',addr='Địa chỉ',mail='Email',cs='CHĂM SÓC KHÁCH HÀNG',links=['Chính sách đổi trả &amp; giao hàng','Chính sách bảo mật','Điều khoản sử dụng','Liên hệ'],copy='©2023 Bảo lưu mọi quyền · takagarden'),
  dock=('ƯU ĐÃI','Bộ 2 · RM65','Miễn phí ship toàn Malaysia','ĐẶT HÀNG ›')),
 }
+import sys; sys.path.insert(0,'/home/claude/tools'); from mform import CSS as MCSS
 STATES=['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Penang','Perak','Perlis','Sabah','Sarawak','Selangor','Terengganu','Wp Kuala Lumpur','Wp Labuan','Wp Putrajaya']
 IC={'cash':'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
 'truck':'<svg viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>',
@@ -221,7 +222,7 @@ def build(lang,out):
     S=[]
     S.append('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>'%(t['lang'],t['title']))
     S.append('<meta name="claude:search" content="%s">'%('Preview of a dark, poster-style mobile landing page for a watch strap pin remover kit, with sticky price bar, big uppercase headlines over product images, comparison cards, steps grid, package cards, order form and comment area.'))
-    S.append('<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"><style>%s</style></head><body><div class="page">'%CSS)
+    S.append('<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"><style>%s</style></head><body><div class="page">'%(CSS+'\n'+MCSS))
     S.append('<div class="note">%s</div>'%t['note'])
     S.append('<header class="top"><div class="lg">MONNA</div><div class="tp"><b>%s</b><i>%s</i></div><a class="tb" href="#tempah">%s</a></header>'%(t['barp'],t['bars'],t['barb']))
     S.append('<section class="hero"><p class="scr">%s</p><h1>%s</h1><div class="rule"></div><p class="s">%s</p><img src="img/hero_cut.png" alt=""></section>'%(t['script'],''.join('<span%s>%s</span>'%(' class="ac"' if i==1 else '',l) for i,l in enumerate(t['h1'])),'<br>'.join(t['h1s'])))
@@ -240,9 +241,8 @@ def build(lang,out):
     S.append('<section class="p c alt">%s<img class="isi" src="img/isi.jpg" alt=""><div class="il">%s</div></section>'%(h2(t['isi_h']),''.join('<p>%s</p>'%x for x in t['isi_list'])))
     S.append('<section class="p c">%s<p class="s">%s</p><div class="real"><img src="img/hero_real.jpg" alt=""><img src="img/real3.jpg" alt=""><img src="img/dalam_beg.jpg" alt=""></div></section>'%(h2([t['real_h']],False),t['real_s']))
     S.append('<section class="cta"><h2>%s</h2><p class="s">%s</p><p class="ed">%s</p><div class="pk"><a href="#tempah"><span class="q">%s</span><span class="pr">%s</span><span class="sh">%s</span></a><a href="#tempah" class="best"><span class="tg">%s</span><span class="q">%s</span><span class="pr">%s</span><span class="sh">%s</span></a></div><a class="big" href="#tempah">%s ›</a></section>'%(t['cta_h'],t['cta_s'],t['ed_price'],*t['pk'][0],t['pk_tag'],*t['pk'][1],t['barb']))
-    opts=''.join('<option>%s</option>'%s for s in STATES)
-    S.append('''<section class="form" id="tempah"><h2>%s</h2><form class="of" onsubmit="event.preventDefault()"><p class="lb">1. %s</p><label class="pkr"><input type="radio" name="pakej"> %s</label><label class="pkr"><input type="radio" name="pakej" checked> %s</label>
-<label for="f1">2. %s</label><input id="f1" type="text" placeholder="%s"><label for="f2">3. %s</label><input id="f2" type="tel" placeholder="01x-xxx xxxx"><label for="f3">4. %s</label><select id="f3"><option value="" disabled selected>%s</option>%s</select><label for="f4">5. %s</label><input id="f4" type="text" placeholder="%s"><label for="f5">6. %s</label><input id="f5" type="text" placeholder="43000"><button type="submit" class="sb">%s</button></form></section>'''%(t['form_h'],t['f_pk'],t['f_pk_opts'][0],t['f_pk_opts'][1],t['f_name'],t['f_name_ph'],t['f_phone'],t['f_state'],t['f_state_ph'],opts,t['f_addr'],t['f_addr_ph'],t['f_pc'],t['f_btn']))
+    import sys; sys.path.insert(0,'/home/claude/tools'); from mform import form_html
+    S.append(form_html(lang))
     S.append('<section class="janji"><div class="jb"><p class="jt">%s</p><p class="jr"><i>1</i><span>%s</span></p><p class="jr"><i>2</i><span>%s</span></p><p class="jr"><i class="w">!</i><span>%s</span></p></div></section>'%(t['j_h'],*t['j']))
     S.append('<section class="cm"><p class="ed">%s</p><div class="cmh">%s<span>…</span></div>%s</section>'%(t['cm_ed'],t['cm_h'],''.join('<div class="ci"><div class="av"></div><div style="flex:1"><div class="bub"><b>%s #%d</b><p>%s</p><div class="shot">📷</div></div><p class="lk">%s</p></div></div>'%(t['cm_name'],i,t['cm_ph'],t['cm_like']) for i in (1,2,3))))
     S.append('<section class="faq"><h2>%s</h2>%s</section>'%(t['faq_h'],''.join('<details><summary>%s</summary><p>%s</p></details>'%qa for qa in t['faq'])))

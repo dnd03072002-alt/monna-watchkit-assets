@@ -165,6 +165,21 @@ h1 em{font-style:normal;color:#f08a00}
 .os{font-size:12px;line-height:16px;color:#4a4f57;white-space:nowrap}
 .dbtn{flex:none;text-decoration:none;color:#fff;font-weight:800;font-size:16px;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,#f5a300,#e8590c);box-shadow:0 4px 0 #b86400}
 @media (max-width:420px){.dock{left:0;margin-left:0}}
+.mf{background:#0d0d0d;padding:0 0 22px}
+.mf-ship{display:flex;align-items:center;gap:8px;background:#f5c400;color:#111;font-size:13.5px;font-style:italic;font-weight:600;padding:9px 12px}
+.mf-ship svg{width:22px;height:22px;flex:none;fill:none;stroke:#111;stroke-width:1.6;stroke-linejoin:round}
+.mf-h{font:800 24px/1.2 "Be Vietnam Pro",Arial,sans-serif;color:#f5c400;text-align:center;padding:18px 12px 4px;text-transform:uppercase}
+.mf-card{margin:12px 10px 0;border:2px solid #f5c400;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:#111}
+.mf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf input[type=text],.mf input[type=tel],.mf select,.mf textarea{width:100%;height:46px;border:1.5px solid #d9d9d9;border-radius:10px;background:#fff;color:#111;font:700 14.5px "Be Vietnam Pro",Arial,sans-serif;padding:0 12px;outline:0}
+.mf input::placeholder,.mf textarea::placeholder{color:#222;text-transform:uppercase;font-weight:700}
+.mf select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:28px;text-transform:uppercase}
+.mf textarea{height:50px;padding:14px 12px;resize:none}
+.mf-pk{background:#fff;border:1.5px solid #d9d9d9;border-radius:10px;padding:6px 10px}
+.mf-pk label{display:flex;align-items:center;gap:10px;padding:7px 0;font:700 13.5px "Be Vietnam Pro",Arial,sans-serif;color:#111;text-transform:uppercase;cursor:pointer}
+.mf-pk input{width:18px;height:18px;accent-color:#e0a800;flex:none;margin:0}
+.mf-btn{margin-top:4px;width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd52e,#f5b800);color:#111;font:900 21px "Be Vietnam Pro",Arial,sans-serif;letter-spacing:.5px;padding:15px;box-shadow:0 4px 0 #b88a00;cursor:pointer}
+.mf-cod{text-align:center;font-size:12.5px;color:#bbb;margin:12px 12px 0}
 </style></head><body><div class="page">
 <div style="background:#fff3cd;color:#664d03;font-size:13px;font-weight:700;text-align:center;padding:7px 10px">BẢN XEM TRƯỚC TIẾNG VIỆT · trang thật sẽ bằng tiếng Mã Lai</div>
 <div class="bar">🚚 Miễn phí ship cho Bộ 2 · 💵 Nhận hàng rồi trả tiền (COD)</div>
@@ -353,19 +368,19 @@ h1 em{font-style:normal;color:#f08a00}
 </div>
 </section>
 
-<section class="order" id="tempah"><h2 class="oh">Đặt hàng ngay</h2>
-<form class="of" onsubmit="event.preventDefault()">
-<p class="lg">1. Chọn gói</p>
-<label class="pkr"><input type="radio" name="pakej" value="Set 1 Alat Tanggal Pin Tali Jam: RM39 + Shipping fee"> Bộ 1 · RM39 + ship RM5 / RM10</label>
-<label class="pkr"><input type="radio" name="pakej" value="Set 2 Alat Tanggal Pin Tali Jam: RM65 + Free shipping" checked> Bộ 2 · RM65 · miễn phí ship</label>
-<label for="f-name">2. Họ tên</label><input id="f-name" name="name" type="text" placeholder="Họ và tên">
-<label for="f-phone">3. Số điện thoại</label><input id="f-phone" name="phone" type="tel" placeholder="01x-xxx xxxx">
-<label for="f-state">4. Bang</label><select id="f-state" name="state"><option value="" disabled selected>Chọn bang</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Wp Kuala Lumpur</option><option>Wp Labuan</option><option>Wp Putrajaya</option></select>
-<label for="f-addr">5. Địa chỉ nhận hàng</label><input id="f-addr" name="address" type="text" placeholder="Số nhà, đường, khu, thành phố">
-<label for="f-pc">6. Mã bưu chính</label><input id="f-pc" name="postcode" type="text" placeholder="43000">
-<button type="submit" class="sub">GỬI ĐƠN HÀNG</button>
+<section class="mf" id="tempah">
+<div class="mf-ship"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><span><b>Miễn phí ship</b> khi mua từ 2 bộ trở lên!</span></div>
+<h2 class="mf-h">Đặt hàng ngay</h2>
+<form class="mf-card" onsubmit="event.preventDefault()">
+<div class="mf-row"><input type="text" name="name" placeholder="Họ tên" aria-label="Họ tên"><input type="tel" name="phone" placeholder="Số điện thoại" aria-label="Số điện thoại"></div>
+<input type="text" name="address" placeholder="Địa chỉ (chi tiết)" aria-label="Địa chỉ (chi tiết)">
+<div class="mf-row"><select name="state" aria-label="Bang"><option value="" disabled selected>Bang</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Wp Kuala Lumpur</option><option>Wp Labuan</option><option>Wp Putrajaya</option></select><select name="city" aria-label="Thành phố"><option value="" disabled selected>Thành phố</option></select></div>
+<input type="text" name="postcode" placeholder="Mã bưu chính" aria-label="Mã bưu chính">
+<div class="mf-pk"><label><input type="radio" name="pakej"> 1 BỘ: RM39 + SHIP RM5 / RM10</label><label><input type="radio" name="pakej" checked> 2 BỘ: RM65 + MIỄN PHÍ SHIP</label></div>
+<textarea name="nota" placeholder="Để lại lời nhắn" aria-label="Để lại lời nhắn"></textarea>
+<button type="submit" class="mf-btn">ĐẶT HÀNG NGAY</button>
 </form>
-<p class="cod">Chúng tôi sẽ gọi xác nhận đơn trước khi gửi. Nhận hàng rồi trả tiền (COD).</p>
+<p class="mf-cod">Chúng tôi sẽ gọi xác nhận đơn trước khi gửi. Nhận hàng rồi trả tiền (COD).</p>
 </section>
 
 <section class="janji" id="camket"><div class="jbox">
