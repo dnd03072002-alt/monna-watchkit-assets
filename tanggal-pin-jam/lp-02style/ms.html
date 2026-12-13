@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Alat Tanggal Pin Jam - MONNA STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0d;font-family:Montserrat,sans-serif;color:#fff}
+.wrap{max-width:480px;margin:0 auto;background:#141414}
+img{display:block;width:100%;height:auto}
+section{padding:30px 16px}
+.flag{height:12px;width:60px;margin-bottom:10px;background:repeating-linear-gradient(90deg,#fff 0 6px,#141414 6px 12px)}
+.h{font-family:Oswald,sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;font-size:34px;line-height:1.08;color:#fff;letter-spacing:.3px}
+.h .o{color:#ff8a00}
+.rib{display:inline-block;background:#ff8a00;color:#141414;font-weight:800;font-size:14px;padding:7px 14px;margin:12px 0 18px;transform:skewX(-10deg)}
+.card{border-radius:14px;overflow:hidden;background:#fff}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#ffa22e,#ff7a00);color:#141414;font-family:Oswald,sans-serif;font-weight:700;font-size:22px;letter-spacing:.5px;padding:15px 10px;border-radius:40px;text-decoration:none;margin-top:18px;box-shadow:0 6px 0 #b85600}
+.price{display:flex;align-items:center;justify-content:space-between;margin-top:16px;background:#1f1f1f;border:2px solid #ff8a00;border-radius:12px;padding:12px 14px}
+.price b{font-family:Oswald,sans-serif;font-size:34px;color:#ff8a00}
+.price span{font-size:13px;line-height:1.4;color:#ddd;text-align:right}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:22px 12px;background:#1d1d1d;border-top:3px solid #ff8a00}
+.ic{text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+.ic i{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:#ff8a00;color:#141414;font-style:normal;font-family:Oswald,sans-serif;font-size:20px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps p{font-size:12px;line-height:1.35;margin-top:8px;text-align:center;color:#eee}
+.steps .n{display:block;font-family:Oswald,sans-serif;color:#ff8a00;font-size:18px}
+.steps .card{aspect-ratio:1/1}
+.steps .card img{height:100%;object-fit:cover}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .wide{grid-column:1/3}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 p{text-align:center;font-size:12px;font-weight:700;margin-top:6px}
+.list{background:#1f1f1f;border-radius:12px;padding:16px 18px;margin-top:14px}
+.list li{list-style:none;font-size:15px;line-height:1.9;border-bottom:1px dashed #333}
+.list li:last-child{border:0}
+.list b{color:#ff8a00}
+.faq details{background:#1f1f1f;border-radius:10px;margin-bottom:10px;padding:14px 16px;border-left:4px solid #ff8a00}
+.faq summary{font-weight:700;font-size:15px;cursor:pointer}
+.faq details p{font-size:14px;line-height:1.55;color:#ddd;margin-top:10px}
+.offer{background:#ff8a00;color:#141414}
+.offer .h{color:#141414}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pk div{background:#fff;border-radius:12px;padding:14px 10px;text-align:center;position:relative}
+.pk .hot{background:#141414;color:#fff;border:3px solid #fff}
+.pk em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#e8271b;color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pk h4{font-family:Oswald,sans-serif;font-size:18px}
+.pk b{display:block;font-family:Oswald,sans-serif;font-size:36px;color:#ff7a00;margin:4px 0}
+.pk small{font-size:12px;line-height:1.4;display:block}
+.cod{margin-top:14px;text-align:center;font-weight:800;font-size:15px}
+#tempah{background:#141414}
+form{background:#fff;border-radius:14px;padding:18px;border:3px solid #ff8a00;margin-top:14px}
+form label{display:block;color:#141414;font-weight:700;font-size:14px;margin:10px 0 6px}
+form input,form textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-family:Montserrat,sans-serif;font-size:15px;color:#141414;background:#fff}
+form .r{display:flex;align-items:center;gap:8px;color:#141414;font-size:14px;margin:6px 0}
+form .r input{width:auto}
+form button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:40px;background:#ff8a00;color:#141414;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px}
+.janji{padding:24px 16px}
+.janji div{display:flex;gap:12px;align-items:flex-start;background:#1f1f1f;border-radius:12px;padding:14px;margin-bottom:10px;font-size:14px;line-height:1.5}
+.janji i{flex:0 0 36px;height:36px;border-radius:50%;background:#ff8a00;color:#141414;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.janji b{color:#ff8a00}
+footer{background:#0a0a0a;padding:26px 18px 110px;font-size:13px;line-height:1.8;color:#ccc}
+footer h3{font-family:Oswald,sans-serif;font-size:22px;color:#fff;margin-bottom:8px}
+footer h4{color:#ff8a00;margin:14px 0 4px}
+footer a{color:#ccc;text-decoration:none}
+footer .links{display:grid;grid-template-columns:1fr 1fr}
+footer .cp{margin-top:14px;border-top:1px solid #222;padding-top:10px;font-size:12px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:480px;margin:0 auto;background:#141414;border-top:3px solid #ff8a00;padding:10px 12px}
+.dock p{font-size:13px;line-height:1.3}
+.dock p b{font-family:Oswald,sans-serif;font-size:18px;color:#ff8a00}
+.dock a{background:#ff8a00;color:#141414;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:30px;font-size:15px}
+.ic img.ico{display:block;width:54px;height:54px;margin:0 auto 8px}
+.grid2 .card{background:#2b2b2b;display:flex;align-items:center}
+.bn{position:relative;border-radius:14px;overflow:hidden;margin-top:14px}
+.bn-t{position:absolute;left:0;right:0;top:9%;text-align:center;color:#fff}
+.bn-t span{display:block;font-family:Oswald,sans-serif;font-style:italic;font-weight:700;font-size:30px}
+.bn-t b{display:block;font-family:Oswald,sans-serif;font-size:76px;line-height:1;color:#141414}
+.bn-t em{display:inline-block;margin-top:8px;background:#141414;color:#ff8a00;font-style:normal;font-weight:800;font-size:15px;padding:6px 16px;border-radius:20px}
+.pk{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pk div{padding:14px 6px}
+.pk b{font-size:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="flag"></div>
+  <h1 class="h">Tak perlu ke kedai jam!<br><span class="o">Laras tali jam sendiri</span></h1>
+  <div class="rib">Set lengkap tanggal pin jam · 6 jenis alat</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ai-hero-20261213073552239-EfyTF.jpg" alt="Set alat tanggal pin jam lengkap"></div>
+  <div class="price"><b>RM30</b><span>1 set · Bayar Tunai<br>Semasa Terima (COD)</span></div>
+  <a class="btn" href="#tempah">TEMPAH SEKARANG</a>
+</section>
+
+<!-- 4 LOGO -->
+<div class="icons">
+  <div class="ic"><img class="ico" src="https://w.ladicdn.com/ladisales/15965/tpj-ai-i1-20261213073602482-ja4VT.png" alt="">Jimat kos kedai jam</div>
+  <div class="ic"><img class="ico" src="https://w.ladicdn.com/ladisales/15965/tpj-ai-i2-20261213073603731-2Jwor.png" alt="">Siap dalam beberapa minit</div>
+  <div class="ic"><img class="ico" src="https://w.ladicdn.com/ladisales/15965/tpj-ai-i3-20261213073604841-gqgFG.png" alt="">Rantai, kulit &amp; getah</div>
+  <div class="ic"><img class="ico" src="https://w.ladicdn.com/ladisales/15965/tpj-ai-i4-20261213073606147-iPPG-.png" alt="">Kecil, mudah disimpan</div>
+</div>
+
+<!-- MASALAH -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Tali jam longgar?<br><span class="o">Jangan biar lagi!</span></h2>
+  <div class="rib">Jam terlurut, tak selesa dipakai setiap hari</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ba-20261213065124171-GCQTt.jpg" alt="Sebelum longgar, selepas muat elok"></div>
+</section>
+
+<!-- JIMAT -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Buat sendiri di rumah,<br><span class="o">jimat kos kedai!</span></h2>
+  <div class="rib">Setiap kali ke kedai, rugi duit &amp; masa menunggu</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ai-jimat-20261213073553321-WAf5z.jpg" alt="Laras tali jam sendiri di rumah"></div>
+</section>
+
+<!-- CARA KERJA -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Tanggal mata rantai,<br><span class="o">senang saja!</span></h2>
+  <div class="rib">Alat tanggal pin + tukul · kerja macam kedai jam</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-haicach-20261213065125776-3ONK_.jpg" alt="Alat tanggal pin dan tolak pin dengan tukul"></div>
+  <div style="height:10px"></div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ai-tukul-20261213073555625-xOekh.jpg" alt="Ketuk pin dengan tukul di rumah"></div>
+</section>
+
+<!-- 3 LANGKAH -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">3 langkah <span class="o">siap!</span></h2>
+  <div class="rib">Tak perlu pengalaman, ikut saja</div>
+  <div class="steps">
+    <div><div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-step2-20261213065126899-f81eo.jpg" alt="Tolak pin keluar"></div><p><span class="n">01</span>Letak rantai, tolak pin keluar</p></div>
+    <div><div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-step3-20261213065128221-FwBcU.jpg" alt="Cabut mata rantai"></div><p><span class="n">02</span>Cabut mata rantai yang lebih</p></div>
+    <div><div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-step4-20261213065129682-cTaxO.jpg" alt="Ketuk pin masuk semula"></div><p><span class="n">03</span>Masukkan pin, ketuk perlahan</p></div>
+  </div>
+  <a class="btn" href="#tempah">SAYA NAK SATU SET!</a>
+</section>
+
+<!-- CIRI -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Direka untuk<br><span class="o">kerja yang tepat!</span></h2>
+  <div class="rib">Pegang kemas · laras tepat · jarum mudah ditukar</div>
+  <div class="grid2">
+    <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-p1-20261213065134402-xPqJ2.jpg" alt="Pemegang tak licin"></div>
+    <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-p2-20261213065135834-k8-Uv.jpg" alt="Laras panjang dengan tepat"></div>
+    <div class="card wide"><img src="https://w.ladicdn.com/ladisales/15965/tpj-p3-20261213065137443-7wmw-.jpg" alt="Tapak boleh naik turun"></div>
+    <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-p4-20261213065138737-9wYCy.jpg" alt="Jarum mudah ditukar"></div>
+    <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-p5-20261213065139911-alCIt.jpg" alt="Jarum ganti 2 panjang"></div>
+  </div>
+</section>
+
+<!-- JENIS JAM -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Tukar tali pun boleh,<br><span class="o">pelbagai jenis jam!</span></h2>
+  <div class="rib">Penumbuk pin untuk buka pin spring tali</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ai-loai-20261213073556807-1NHuO.jpg" alt="Tali kulit, tali getah dan rantai logam"></div>
+</section>
+
+<!-- ISI SET -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Apa ada <span class="o">dalam set?</span></h2>
+  <div class="rib">Semua yang anda perlu, dalam satu set</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-isi-20261213065141004-ceNbh.jpg" alt="Isi set alat tanggal pin jam"></div>
+  <ul class="list">
+    <li><b>1</b> × Alat tanggal pin</li>
+    <li><b>1</b> × Tukul 2 kepala</li>
+    <li><b>3</b> × Penumbuk pin</li>
+    <li><b>9</b> × Jarum ganti</li>
+    <li><b>1</b> × Kain lap</li>
+    <li><b>1</b> × Buku panduan</li>
+  </ul>
+</section>
+
+<!-- KECIL -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Kecil &amp; <span class="o">mudah disimpan</span></h2>
+  <div class="rib">Simpan dalam laci, guna bila-bila masa</div>
+  <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ai-gon-20261213073557845-cUAIr.jpg" alt="Set dalam beg zip, simpan dalam laci"></div>
+</section>
+
+<!-- GAMBAR SEBENAR -->
+<section>
+  <div class="flag"></div>
+  <h2 class="h">Gambar <span class="o">produk sebenar</span></h2>
+  <div class="rib">Apa yang anda nampak, itu yang anda terima</div>
+  <div class="grid2">
+    <div class="card wide"><img src="https://w.ladicdn.com/ladisales/15965/tpj-real2-20261213065149787-9AiDi.jpg" alt="Gambar produk sebenar"></div>
+    <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-real3-20261213065151125-3kKrg.jpg" alt="Gambar produk sebenar"></div>
+    <div class="card"><img src="https://w.ladicdn.com/ladisales/15965/tpj-beg-20261213065152217-NII5G.jpg" alt="Produk dalam beg"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="flag"></div>
+  <h2 class="h">Soalan <span class="o">lazim</span></h2>
+  <div class="rib">Baca sebelum tempah</div>
+  <div>
+    <details><summary>Perlu pengalaman ke?</summary><p>Tidak. Set disertakan buku panduan, dan caranya hanya 3 langkah: tolak pin, cabut mata rantai, masukkan semula pin.</p></details>
+    <details><summary>Sesuai untuk jam apa?</summary><p>Jam bertali rantai logam (tanggal mata rantai), serta tali kulit dan getah yang guna pin spring (tukar tali).</p></details>
+    <details><summary>Jarum patah, macam mana?</summary><p>Set ada 9 jarum ganti dalam 2 panjang. Jarum mudah diskru keluar dan ditukar.</p></details>
+    <details><summary>Boleh bayar semasa terima?</summary><p>Boleh. Bayar tunai kepada kurier semasa barang sampai (COD).</p></details>
+  </div>
+</section>
+
+<!-- TAWARAN -->
+<section class="offer">
+  <h2 class="h">Pilih set anda</h2>
+  <div class="bn"><img src="https://w.ladicdn.com/ladisales/15965/tpj-ai-banner-20261213073558931-JR5-q.jpg" alt="2 set alat tanggal pin jam"><div class="bn-t"><span>BELI 2 SET</span><b>RM60</b><em>POS PERCUMA</em></div></div>
+  <div class="pk">
+    <div><h4>1 SET</h4><b>RM30</b><small>+ pos RM10</small></div>
+    <div class="hot"><em>PALING POPULAR</em><h4>2 SET</h4><b>RM60</b><small>POS PERCUMA</small></div>
+    <div><h4>3 SET</h4><b>RM80</b><small>POS PERCUMA<br>RM26.67 se-set</small></div>
+  </div>
+  <p class="cod">✓ Bayar Tunai Semasa Terima (COD)</p>
+  <a class="btn" href="#tempah" style="background:#141414;color:#ff8a00;box-shadow:0 6px 0 #000">TEMPAH SEKARANG</a>
+</section>
+
+<!-- FORM (sementara, akan diganti) -->
+<section id="tempah">
+  <h2 class="h">Tempah <span class="o">sekarang</span></h2>
+  <form>
+    <label for="nama">Nama anda</label><input id="nama" name="name" type="text" placeholder="Nama penuh">
+    <label for="tel">Nombor telefon</label><input id="tel" name="phone" type="tel" placeholder="01x-xxx xxxx">
+    <label for="alamat">Alamat penuh</label><textarea id="alamat" name="message" rows="3" placeholder="No. rumah, jalan, taman, poskod, bandar, negeri"></textarea>
+    <label>Pilih pakej</label>
+    <div class="r"><input type="radio" id="p1" name="pakej" value="Set 1 Alat Tanggal Pin Jam: RM30 + RM10 Shipping fee"><label for="p1" style="margin:0;font-weight:600">1 SET – RM30 + pos RM10</label></div>
+    <div class="r"><input type="radio" id="p2" name="pakej" value="Set 2 Alat Tanggal Pin Jam: RM60 + Free shipping" checked><label for="p2" style="margin:0;font-weight:600">2 SET – RM60 pos percuma</label></div>
+    <div class="r"><input type="radio" id="p3" name="pakej" value="Set 3 Alat Tanggal Pin Jam: RM80 + Free shipping"><label for="p3" style="margin:0;font-weight:600">3 SET – RM80 pos percuma</label></div>
+    <button type="submit">TEMPAH SEKARANG</button>
+  </form>
+</section>
+
+<!-- CAM KẾT -->
+<div class="janji">
+  <div><i>1</i><p>Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.</p></div>
+  <div><i>2</i><p>Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).</p></div>
+  <div><i>!</i><p><b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.</p></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h3>MONNA STORE</h3>
+  <p>Website: <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>
+  <p>Address: Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>
+  <p>Mail: takagarden.store@gmail.com</p>
+  <h4>CUSTOMER SERVICE</h4>
+  <div class="links">
+    <a href="#">Returns &amp; Shipping Policy</a><a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a><a href="#">Contact Us</a>
+  </div>
+  <p class="cp">©2023 Allrights reserved takagarden</p>
+</footer>
+
+</div>
+
+<!-- DOCK -->
+<div class="dock">
+  <p>PROMO<br><b>2 SET RM60</b> · Pos percuma</p>
+  <a href="#tempah">TEMPAH</a>
+</div>
+</body>
+</html>
