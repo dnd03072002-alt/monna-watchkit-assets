@@ -141,7 +141,7 @@
 <script>
 (function(){
   var VARIANTS=[]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
-  var PK=[{val:"1 Unit",n:"1 unit",sub:"+ RM10 caj pos",price:29,west:10,east:10},{val:"2 Unit",n:"2 unit",sub:"Pos PERCUMA seluruh Malaysia",price:59,west:0,east:0,hot:"POS PERCUMA"},{val:"3 Unit",n:"3 unit",sub:"Pos PERCUMA · paling jimat",price:69,west:0,east:0,hot:"PALING JIMAT"}];
+  var PK=[{val:"1 Unit",n:"1 keping filem",sub:"+ RM10 caj pos",price:29,west:10,east:10},{val:"2 Unit",n:"2 keping filem",sub:"Pos PERCUMA seluruh Malaysia",price:59,west:0,east:0,hot:"POS PERCUMA"},{val:"3 Unit",n:"3 keping filem",sub:"Pos PERCUMA · paling jimat",price:69,west:0,east:0,hot:"PALING JIMAT"}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
   function q(s){return document.querySelector(s);}
@@ -276,6 +276,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* nền section form + tiêu đề theo bảng màu tối của trang */
 #SECTION12 #BOX1>.ladi-box{background:#0a1119!important}
 #SECTION12 #GROUP2 .ladi-headline,#SECTION12 #GROUP2 .ladi-paragraph{color:#fff!important}
-#SECTION12 #GROUP2 .ladi-box{background:#f5a524!important}
+#SECTION12 #BOX3>.ladi-box{background:transparent!important;border-color:#f5a524!important}
+#SECTION12 #BOX2>.ladi-box{border-color:#f5a524!important}
 #SECTION136 #BUTTON138{visibility:hidden!important}
 </style>
