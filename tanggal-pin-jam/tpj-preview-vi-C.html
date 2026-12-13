@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản C · Xem trước tiếng Việt: Dụng cụ tháo chốt dây đồng hồ</title>
+<meta name="claude:search" content="Bản C xem trước tiếng Việt của landing page bán dụng cụ tháo chốt dây đồng hồ, nền vàng tươi chữ đen kiểu banner bán hàng. Trang dọc kiểu điện thoại có ảnh sản phẩm trên vòng tròn, lưới 4 bước, bảng chọn bộ, câu hỏi thường gặp và form đặt hàng COD.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#111;background:#e9e4d6;font-size:16.5px;line-height:1.55}
+.page{max-width:420px;margin:0 auto;background:#fff}
+.note{background:#fff3cd;color:#664d03;font-size:13px;font-weight:700;text-align:center;padding:7px 10px}
+.y{background:#ffd400}
+.k{background:#111;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}
+.tb{background:#111;color:#ffd400;font-weight:800;font-size:14px;text-decoration:none;border-radius:999px;padding:8px 16px}
+.hero{padding:4px 16px 22px;text-align:center}
+.st1{display:inline-block;background:#111;color:#ffd400;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-size:36px;line-height:1.08;font-weight:900;letter-spacing:-1px;margin:12px 0 0}
+.hs{font-size:16px;font-weight:600;margin-top:8px}
+.circ{position:relative;width:300px;height:300px;margin:18px auto 0;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(255,255,255,.45)}
+.circ img{position:absolute;left:15%;top:13%;width:70%;height:auto}
+.price{position:absolute;right:-6px;bottom:18px;width:104px;height:104px;border-radius:50%;background:#e53935;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);border:4px solid #fff}
+.price small{font-size:12px;font-weight:700}
+.price b{font-size:30px;font-weight:900;line-height:1}
+.cta{display:block;background:#111;color:#ffd400;font-weight:900;font-size:20px;text-decoration:none;border-radius:16px;padding:16px;margin-top:22px;box-shadow:0 5px 0 #000}
+.ticks{display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:13.5px;font-weight:800;flex-wrap:wrap}
+.sec{padding:26px 16px}
+h2{font-size:27px;line-height:1.15;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.hl{background:linear-gradient(transparent 58%,#ffd400 58%)}
+.k .hl{background:none;color:#ffd400}
+.pains{display:grid;gap:10px}
+.pain{display:flex;gap:12px;align-items:center;border:2.5px solid #111;border-radius:16px;padding:12px 14px;background:#fff}
+.pain i{flex:none;font-style:normal;width:38px;height:38px;border-radius:50%;background:#ffd400;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.pain b{display:block;font-size:16px;line-height:1.3}
+.pain span{font-size:14px;color:#444}
+.arrow{text-align:center;font-size:30px;font-weight:900;margin:6px 0 -2px}
+.sol{border-radius:18px;overflow:hidden;background:#111;color:#fff}
+.sol img{display:block;width:100%;height:auto}
+.sol div{padding:14px 16px 16px}
+.sol b{display:block;font-size:20px;line-height:1.25;color:#ffd400}
+.sol p{font-size:15px;color:#ddd;margin-top:4px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp{background:#fff;border-radius:16px;overflow:hidden;position:relative;border:2.5px solid #111}
+.sp img{display:block;width:100%;height:150px;object-fit:cover}
+.sp .n{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#ffd400;border:2.5px solid #111;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
+.sp div{padding:9px 10px 11px}
+.sp b{display:block;font-size:15px;line-height:1.25}
+.sp p{font-size:13px;color:#444;line-height:1.4;margin-top:2px}
+.kit{background:#fff;border-radius:18px;padding:10px;border:2.5px solid #111}
+.kit img{display:block;width:100%;height:auto}
+.chk{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.chk p{font-size:14.5px;font-weight:700;display:flex;gap:8px;align-items:flex-start}
+.chk p:before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:#111;color:#ffd400;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.fit{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.fc{position:relative;border-radius:10px;overflow:hidden;background:#fff}
+.fc img{display:block;width:100%;height:84px;object-fit:cover}
+.fc span{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ok{background:#16a34a}.no{background:#e53935}
+.fl{display:grid;grid-template-columns:2fr 3fr;gap:5px;margin-top:6px;font-size:12.5px;font-weight:800;text-align:center}
+.fl p{border-radius:8px;padding:5px}
+.tip{margin-top:12px;font-size:14.5px;background:#fff;border-radius:12px;padding:10px 12px;border:2px dashed #111}
+.real{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.real img{display:block;width:100%;height:150px;object-fit:cover;border-radius:12px}
+.cap{font-size:14px;color:#ccc;margin:-6px 0 14px}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk a{position:relative;display:block;text-decoration:none;color:#111;background:#fff;border:2.5px solid #111;border-radius:18px;padding:18px 10px 14px;text-align:center}
+.pk a.best{background:#111;color:#fff;box-shadow:0 5px 0 #ffd400}
+.pk .q{font-size:15px;font-weight:800}
+.pk .p{display:block;font-size:36px;font-weight:900;line-height:1.1;margin:6px 0 4px}
+.pk a.best .p{color:#ffd400}
+.pk .s{font-size:13px;font-weight:600;opacity:.85}
+.pk .rib{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#e53935;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.faq details{background:#fff;border:2.5px solid #111;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.faq summary{font-weight:800;font-size:15.5px;cursor:pointer}
+.faq details p{font-size:14.5px;color:#444;margin-top:6px}
+.order{padding:26px 12px}
+.order h2{text-align:center}
+.of{background:#fff;border:3px solid #111;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 0 #111}
+.of label,.lg{font-size:14px;font-weight:800;margin-top:4px}
+.pkr{display:flex;align-items:center;gap:8px;border:2px solid #111;border-radius:12px;padding:9px 10px;font-size:14.5px!important;font-weight:700!important;margin-top:0!important}
+.pkr input{width:18px;height:18px;accent-color:#111;flex:none}
+.of input[type=text],.of input[type=tel],.of select{width:100%;font:500 15.5px "Be Vietnam Pro",Arial,sans-serif;color:#111;background:#fffbe0;border:2px solid #111;border-radius:12px;padding:10px;outline:0}
+.sb{margin-top:12px;width:100%;border:0;background:#e53935;color:#fff;font:900 19px "Be Vietnam Pro",Arial,sans-serif;padding:15px;border-radius:14px;box-shadow:0 5px 0 #8e1b18;cursor:pointer}
+.cod{text-align:center;font-size:13px;font-weight:600;margin-top:12px}
+.janji{padding:0 12px 26px}
+.jb{background:#fff;border:2.5px solid #111;border-radius:16px;padding:16px 14px 6px}
+.jt{font-size:12.5px;font-weight:900;letter-spacing:1px;margin-bottom:12px}
+.jr{display:flex;gap:10px;margin-bottom:12px;font-size:14px;line-height:1.55;color:#333}
+.jr i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:#111;color:#ffd400;font-weight:900;font-size:13px;text-align:center;line-height:26px}
+.jr i.w{background:#e53935;color:#fff}
+.jr b{color:#111}
+.foot{padding:28px 20px 110px;font-size:14px;line-height:1.65;color:#cfcfcf}
+.foot .logo{color:#ffd400;font-size:24px;margin-bottom:14px}
+.foot p{margin-bottom:8px}
+.foot p b{color:#fff}
+.foot a{color:#ffd400;text-decoration:none}
+.fh{margin-top:18px;padding-top:16px;border-top:1px solid #333;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:1px}
+.cp{margin-top:18px;padding-top:14px;border-top:1px solid #333;font-size:12px;text-align:center;color:#888}
+.dock{position:fixed;left:50%;bottom:0;width:100%;max-width:420px;margin-left:-210px;padding:0 8px 8px;z-index:60}
+.dk{display:flex;align-items:center;gap:10px;background:#ffd400;border:2.5px solid #111;border-radius:18px;padding:7px;box-shadow:0 6px 0 #111}
+.dk img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;background:#fff;border:2px solid #111}
+.dm{flex:1;min-width:0}
+.dt{display:inline-block;background:#e53935;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:1px 7px;border-radius:999px}
+.db{font-size:15.5px;font-weight:900;line-height:19px;white-space:nowrap}
+.ds{font-size:12px;font-weight:600;white-space:nowrap}
+.dbt{flex:none;text-decoration:none;background:#111;color:#ffd400;font-weight:900;font-size:16px;padding:12px 15px;border-radius:14px}
+@media (max-width:420px){.dock{left:0;margin-left:0}}
+</style></head><body><div class="page">
+<div class="note">BẢN C · XEM TRƯỚC TIẾNG VIỆT · trang thật sẽ bằng tiếng Mã Lai</div>
+<div class="y">
+<header class="top"><div class="logo">MONNA STORE</div><a class="tb" href="#dat">ĐẶT HÀNG</a></header>
+<section class="hero">
+<p class="st1">🚚 Bộ 2 miễn phí ship</p>
+<h1>Dây đồng hồ rộng?<br>Tự chỉnh trong vài phút!</h1>
+<p class="hs">Không cần ra tiệm. Không cần chờ.</p>
+<div class="circ"><img src="img/hero_kit.jpg" alt="Bộ dụng cụ tháo chốt dây đồng hồ"><div class="price"><small>chỉ từ</small><b>RM39</b></div></div>
+<a class="cta" href="#dat">ĐẶT HÀNG NGAY ›</a>
+<p class="ticks"><span>✓ Nhận hàng mới trả tiền</span><span>✓ Kèm 9 kim thay</span></p>
+</section>
+</div>
+
+<section class="sec">
+<h2>Bạn có đang <span class="hl">gặp chuyện này?</span></h2>
+<div class="pains">
+<div class="pain"><i>!</i><div><b>Đồng hồ mới, dây quá rộng</b><span>Đồng hồ tuột xuống, xoay vòng trên cổ tay.</span></div></div>
+<div class="pain"><i>!</i><div><b>Ra tiệm thì mất công</b><span>Mất tiền công, phải chờ, có khi gửi đồng hồ lại.</span></div></div>
+<div class="pain"><i>!</i><div><b>Tự chế bằng kim, đinh</b><span>Chốt không ra, dây bị trầy, tay còn đau.</span></div></div>
+</div>
+<p class="arrow">↓</p>
+<div class="sol"><img src="img/platform.jpg" alt="Xoay bánh xe cam để nâng bàn kẹp"><div><b>Bàn kẹp nâng hạ được: xoay bánh xe là kim khớp ngay lỗ chốt</b><p>Hợp cả dây mỏng lẫn dây dày. Đẩy chốt ra gọn gàng, không trầy dây.</p></div></div>
+</section>
+
+<section class="sec y">
+<h2>4 bước là <span style="background:#111;color:#ffd400;padding:0 6px;border-radius:6px">xong</span></h2>
+<div class="g4">
+<div class="sp"><img src="img/step1.jpg" alt="Đặt dây và vặn tay cầm" style="object-position:40% 50%"><p class="n">1</p><div><b>Đặt dây, vặn tay cầm</b><p>Theo chiều mũi tên trên dây.</p></div></div>
+<div class="sp"><img src="img/step2.jpg" alt="Gõ đột chốt bằng búa"><p class="n">2</p><div><b>Gõ nhẹ</b><p>Chỉ cho dây bản rộng.</p></div></div>
+<div class="sp"><img src="img/step3.jpg" alt="Rút chốt ra bằng tay"><p class="n">3</p><div><b>Rút chốt ra</b><p>Bỏ bớt mắt dây thừa.</p></div></div>
+<div class="sp"><img src="img/step4.jpg" alt="Lắp lại chốt bằng búa" style="object-position:50% 75%"><p class="n">4</p><div><b>Lắp lại chốt</b><p>Gõ nhẹ bằng đầu nhựa.</p></div></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Một bộ <span class="hl">đủ hết</span></h2>
+<div class="kit"><img src="img/isi_kotak_vi.jpg" alt="Trong bộ: dụng cụ tháo chốt, đột chốt, kim thay, búa, khăn lau và sách hướng dẫn"></div>
+<div class="chk">
+<p>1 dụng cụ tháo chốt</p><p>3 đột chốt nhiều cỡ</p><p>9 kim thay, 2 độ dài</p><p>1 búa 2 đầu</p><p>1 khăn lau</p><p>1 sách hướng dẫn</p>
+</div>
+</section>
+
+<section class="sec y">
+<h2>Đồng hồ của bạn <span style="background:#111;color:#ffd400;padding:0 6px;border-radius:6px">dùng được không?</span></h2>
+<div class="fit">
+<div class="fc"><img src="img/ok1.jpg" alt="Chốt lò xo thường"><span class="ok">✓</span></div>
+<div class="fc"><img src="img/ok2.jpg" alt="Dây kim loại chốt đẩy"><span class="ok">✓</span></div>
+<div class="fc"><img src="img/no1.jpg" alt="Càng bắt vít"><span class="no">✕</span></div>
+<div class="fc"><img src="img/no2.jpg" alt="Dây bắt vít"><span class="no">✕</span></div>
+<div class="fc"><img src="img/no3.jpg" alt="Mắt dây bắt vít"><span class="no">✕</span></div>
+</div>
+<div class="fl"><p style="background:#16a34a;color:#fff">Chốt đẩy, chốt lò xo</p><p style="background:#e53935;color:#fff">Dây hoặc càng bắt vít</p></div>
+<p class="tip"><b>Mẹo:</b> cạnh mắt dây có <b>mũi tên</b> là dùng được. Có <b>đầu vít</b> thì không dùng được.</p>
+</section>
+
+<section class="sec k">
+<h2>Ảnh <span class="hl">thật</span> sản phẩm</h2>
+<p class="cap">Dụng cụ, búa, kim thay và khăn lau như khi nhận hàng.</p>
+<div class="real">
+<img src="img/real2.jpg" alt="Mắt dây đã tháo cùng dụng cụ">
+<img src="img/real1.jpg" alt="Bộ dụng cụ trên bàn">
+<img src="img/real4.jpg" alt="Dụng cụ đang đẩy chốt dây">
+</div>
+</section>
+
+<section class="sec">
+<h2 style="text-align:center">Chọn <span class="hl">bộ của bạn</span></h2>
+<div class="pk">
+<a href="#dat"><span class="q">Bộ 1</span><span class="p">RM39</span><span class="s">+ ship RM5 / RM10</span></a>
+<a href="#dat" class="best"><span class="rib">MIỄN PHÍ SHIP</span><span class="q">Bộ 2</span><span class="p">RM65</span><span class="s">RM32.50 mỗi bộ</span></a>
+</div>
+</section>
+
+<section class="sec faq y">
+<h2>Hỏi nhanh, đáp gọn</h2>
+<details><summary>Dùng có khó không?</summary><p>Không. Làm theo 4 bước ở trên. Bộ còn có sách hướng dẫn kèm hình.</p></details>
+<details><summary>Dùng được cho mọi đồng hồ?</summary><p>Dùng cho dây kim loại chốt đẩy và chốt lò xo thường. Không dùng cho dây hoặc càng bắt vít.</p></details>
+<details><summary>Kim bị cong hoặc gãy thì sao?</summary><p>Bộ có sẵn 9 kim thay, 2 độ dài. Vặn kim mới vào dụng cụ là dùng tiếp.</p></details>
+<details><summary>Khi nào tôi trả tiền?</summary><p>Nhận hàng rồi mới trả (COD). Chúng tôi sẽ gọi xác nhận đơn trước.</p></details>
+<details><summary>Bao lâu thì nhận được?</summary><p>2–5 ngày làm việc tuỳ khu vực. Sabah &amp; Sarawak có thể lâu hơn.</p></details>
+</section>
+
+<section class="order" id="dat"><h2>Đặt hàng ngay</h2>
+<form class="of" onsubmit="event.preventDefault()">
+<p class="lg">1. Chọn gói</p>
+<label class="pkr"><input type="radio" name="pakej"> Bộ 1 · RM39 + ship RM5 / RM10</label>
+<label class="pkr"><input type="radio" name="pakej" checked> Bộ 2 · RM65 · miễn phí ship</label>
+<label for="c-name">2. Họ tên</label><input id="c-name" type="text" placeholder="Họ và tên">
+<label for="c-phone">3. Số điện thoại</label><input id="c-phone" type="tel" placeholder="01x-xxx xxxx">
+<label for="c-state">4. Bang</label><select id="c-state"><option value="" disabled selected>Chọn bang</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Wp Kuala Lumpur</option><option>Wp Labuan</option><option>Wp Putrajaya</option></select>
+<label for="c-addr">5. Địa chỉ nhận hàng</label><input id="c-addr" type="text" placeholder="Số nhà, đường, khu, thành phố">
+<label for="c-pc">6. Mã bưu chính</label><input id="c-pc" type="text" placeholder="43000">
+<button type="submit" class="sb">GỬI ĐƠN HÀNG</button>
+</form>
+<p class="cod">Chúng tôi sẽ gọi xác nhận đơn trước khi gửi. Nhận hàng rồi trả tiền (COD).</p>
+</section>
+<section class="janji"><div class="jb">
+<p class="jt">TRƯỚC KHI GỬI ĐƠN</p>
+<p class="jr"><i>1</i><span>Vui lòng điền thông tin <b>đầy đủ và chính xác</b>.</span></p>
+<p class="jr"><i>2</i><span>Đơn hàng sẽ được giao trong <b>2–5 ngày làm việc</b> (tuỳ khu vực/địa chỉ của bạn).</span></p>
+<p class="jr"><i class="w">!</i><span><b>Lưu ý:</b> Giao hàng tới <b>khu vực Đông Malaysia (Sabah &amp; Sarawak)</b> có thể lâu hơn.</span></p>
+</div></section>
+
+<footer class="foot k">
+<p class="logo">MONNA STORE</p>
+<p><b>Trang web:</b> <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>
+<p><b>Địa chỉ:</b> Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>
+<p><b>Email:</b> <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>
+<p class="fh">CHĂM SÓC KHÁCH HÀNG</p>
+<p>› Chính sách đổi trả &amp; giao hàng</p><p>› Chính sách bảo mật</p><p>› Điều khoản sử dụng</p><p>› Liên hệ</p>
+<p class="cp">©2023 Bảo lưu mọi quyền · takagarden</p>
+</footer>
+
+<div class="dock"><div class="dk"><img src="img/hero_kit.jpg" alt=""><div class="dm"><p class="dt">ƯU ĐÃI</p><p class="db">Bộ 2 · RM65</p><p class="ds">Miễn phí ship toàn Malaysia</p></div><a class="dbt" href="#dat">ĐẶT HÀNG ›</a></div></div>
+</div></body></html>
