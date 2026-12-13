@@ -1,0 +1,12 @@
+{"ids":{"form":"FORM2","section":"SECTION16","pakej":"FORM_ITEM2","name":"FORM_ITEM3","phone":"FORM_ITEM4","address":"FORM_ITEM5","postcode":"FORM_ITEM6","warna":"FORM_ITEM7","kosong":"FORM_ITEM8","product":"FORM_ITEM9","addr_group":"FORM_ITEM10","nota":"FORM_ITEM11","cod":"PARAGRAPH3","l_pakej":"PARAGRAPH4","l_name":"PARAGRAPH6","l_phone":"PARAGRAPH8","l_alamat":"PARAGRAPH9","l_negeri":"PARAGRAPH11","l_poskod":"PARAGRAPH13","l_cajpos":"PARAGRAPH15","l_nota":"PARAGRAPH17","button":"BUTTON4","bg_box":"BOX1","card_box":"BOX2","card_group":"GROUP1","dock_section":"SECTION118","dock_group":"PARAGRAPH119"},
+ "product":"Playar Kelim Ferul HSC8 6-4A",
+ "unit_word":"[Ss]et",
+ "packages":[
+  {"val":"1 Set","n":"playar + 1,200 ferul","sub":"+ pos RM5 / RM10 (Sabah, Sarawak)","price":65,"west":5,"east":10},
+  {"val":"2 Set","n":"2 playar + 2,400 ferul","sub":"Pos PERCUMA seluruh Malaysia","price":120,"west":0,"east":0,"hot":"POS PERCUMA"},
+  {"val":"3 Set","n":"3 playar + 3,600 ferul","sub":"Pos PERCUMA · paling jimat","price":160,"west":0,"east":0,"hot":"PALING JIMAT"}],
+ "default":1,
+ "offers":[["2 Set · RM120","Pos PERCUMA seluruh Malaysia"],["3 Set · RM160","Pos PERCUMA · paling jimat"],["+RM40 dapat 1 set lagi","Naik dari 2 Set ke 3 Set"],["Bayar bila sampai (COD)","Setiap set: playar + 1,200 ferul"]],
+ "thumb":"https://w.ladicdn.com/ladisales/15965/kbc-k02-20261213173314246-HrVLC.jpg",
+ "theme":{"primary":"#0f2a4a","primary_light":"#eaf0f7","accent":"#d92b2b","accent_dark":"#a51d1d","accent_2":"#e8453c","accent_3":"#f0625a"}
+}
