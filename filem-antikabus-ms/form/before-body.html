@@ -141,7 +141,7 @@
 <script>
 (function(){
   var VARIANTS=[]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
-  var PK=[{val:"1 Unit",n:"1 keping filem",sub:"+ RM10 caj pos",price:29,west:10,east:10},{val:"2 Unit",n:"2 keping filem",sub:"Pos PERCUMA seluruh Malaysia",price:59,west:0,east:0,hot:"POS PERCUMA"},{val:"3 Unit",n:"3 keping filem",sub:"Pos PERCUMA · paling jimat",price:69,west:0,east:0,hot:"PALING JIMAT"}];
+  var PK=[{val:"2 Unit",n:"2 keping filem",sub:"+ pos RM5 / RM10 (Sabah, Sarawak)",price:30,west:5,east:10},{val:"4 Unit",n:"4 keping filem",sub:"Pos PERCUMA seluruh Malaysia",price:60,west:0,east:0,hot:"POS PERCUMA"},{val:"6 Unit",n:"6 keping filem",sub:"Pos PERCUMA · paling jimat",price:80,west:0,east:0,hot:"PALING JIMAT"}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
   function q(s){return document.querySelector(s);}
@@ -244,7 +244,7 @@
 </style>
 <script>
 (function(){
-var OFFERS=[["2 Unit · RM59", "Pos PERCUMA seluruh Malaysia"], ["3 Unit · RM69", "Pos PERCUMA · paling jimat"], ["RM23 seunit je", "Dengan 3 Unit (RM69)"], ["+RM10 dapat 1 unit lagi", "Naik dari 2 Unit ke 3 Unit"]];
+var OFFERS=[["4 Unit · RM60", "Pos PERCUMA seluruh Malaysia"], ["6 Unit · RM80", "Pos PERCUMA · paling jimat"], ["RM13.33 sekeping je", "Dengan 6 Unit (RM80)"], ["+RM20 dapat 2 unit lagi", "Naik dari 4 Unit ke 6 Unit"]];
 var IMG='https://w.ladicdn.com/ladisales/15965/filem-n06-20261213161550208-_iJQC.jpg';
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
@@ -265,8 +265,8 @@ function dock(){
 document.addEventListener('click',function(e){
   var t=e.target;if(!t.closest||t.closest('#FORM2')||t.closest('.md-dock'))return;
   var el=t.closest('.ladi-element');
-  for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM29','RM59','RM69'].filter(function(x){return s.indexOf(x)>=0;});
-    if(hit.length===1&&/[Uu]nit/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);toForm();return;}
+  for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM30','RM60','RM80'].filter(function(x){return s.indexOf(x)>=0;});
+    if(hit.length===1&&/[Uu]nit/.test(s)&&s.length<60){var i=['RM30','RM60','RM80'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);toForm();return;}
     if(hit.length>1)return;el=el.parentElement&&el.parentElement.closest('.ladi-element');}
 });
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock();

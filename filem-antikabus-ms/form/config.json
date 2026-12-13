@@ -32,27 +32,27 @@
  "unit_word": "[Uu]nit",
  "packages": [
   {
-   "val": "1 Unit",
-   "n": "1 keping filem",
-   "sub": "+ RM10 caj pos",
-   "price": 29,
-   "west": 10,
+   "val": "2 Unit",
+   "n": "2 keping filem",
+   "sub": "+ pos RM5 / RM10 (Sabah, Sarawak)",
+   "price": 30,
+   "west": 5,
    "east": 10
   },
   {
-   "val": "2 Unit",
-   "n": "2 keping filem",
+   "val": "4 Unit",
+   "n": "4 keping filem",
    "sub": "Pos PERCUMA seluruh Malaysia",
-   "price": 59,
+   "price": 60,
    "west": 0,
    "east": 0,
    "hot": "POS PERCUMA"
   },
   {
-   "val": "3 Unit",
-   "n": "3 keping filem",
+   "val": "6 Unit",
+   "n": "6 keping filem",
    "sub": "Pos PERCUMA · paling jimat",
-   "price": 69,
+   "price": 80,
    "west": 0,
    "east": 0,
    "hot": "PALING JIMAT"
@@ -61,20 +61,20 @@
  "default": 1,
  "offers": [
   [
-   "2 Unit · RM59",
+   "4 Unit · RM60",
    "Pos PERCUMA seluruh Malaysia"
   ],
   [
-   "3 Unit · RM69",
+   "6 Unit · RM80",
    "Pos PERCUMA · paling jimat"
   ],
   [
-   "RM23 seunit je",
-   "Dengan 3 Unit (RM69)"
+   "RM13.33 sekeping je",
+   "Dengan 6 Unit (RM80)"
   ],
   [
-   "+RM10 dapat 1 unit lagi",
-   "Naik dari 2 Unit ke 3 Unit"
+   "+RM20 dapat 2 unit lagi",
+   "Naik dari 4 Unit ke 6 Unit"
   ]
  ],
  "thumb": "https://w.ladicdn.com/ladisales/15965/filem-n06-20261213161550208-_iJQC.jpg",
