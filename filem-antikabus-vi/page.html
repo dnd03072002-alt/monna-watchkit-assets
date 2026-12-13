@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
+<title>Film chống mờ kính mũ bảo hiểm – Bản xem trước (VI)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Be Vietnam Pro', 'Roboto', Arial, sans-serif; color: #14202e; background: #eef3f9; line-height: 1.5; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 18px; }
+  section { padding: 44px 0; }
+  h1 { font-size: 30px; line-height: 1.2; font-weight: 800; }
+  h2 { font-size: 24px; line-height: 1.25; font-weight: 800; text-align: center; margin-bottom: 8px; }
+  .sub { text-align: center; color: #4a5a6c; font-size: 15px; margin-bottom: 24px; }
+  .btn { display: block; text-align: center; background: #ffc107; color: #14202e; font-weight: 800; font-size: 18px; padding: 16px 20px; border-radius: 14px; text-decoration: none; box-shadow: 0 6px 18px rgba(255,193,7,.35); }
+  img { display: block; width: 100%; border-radius: 16px; }
+
+  .top { background: #0f1b2d; padding: 12px 0; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { color: #fff; font-weight: 800; letter-spacing: 2px; font-size: 16px; }
+  .top a { color: #0f1b2d; background: #ffc107; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 10px; text-decoration: none; }
+
+  .hero { background: #0f1b2d; color: #fff; padding-top: 28px; }
+  .tag { display: inline-block; background: rgba(30,136,229,.25); color: #8cc8ff; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; margin-bottom: 14px; }
+  .hero h1 span { color: #ffc107; }
+  .hero p { color: #c9d6e6; font-size: 16px; margin: 12px 0 20px; }
+  .hero img { margin-bottom: 10px; }
+  .cap { display: flex; justify-content: space-between; font-size: 13px; color: #9fb3c8; margin-bottom: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chips span { font-size: 13px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); padding: 6px 10px; border-radius: 10px; }
+
+  .pain { background: #fff; }
+  .pain-list { display: grid; gap: 12px; }
+  .pain-item { background: #f4f7fb; border-left: 5px solid #e5484d; border-radius: 12px; padding: 14px 16px; }
+  .pain-item b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .pain-item p { font-size: 14px; color: #4a5a6c; }
+
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ba-grid p { text-align: center; font-weight: 800; font-size: 15px; margin-top: 8px; }
+  .ba-grid .no { color: #e5484d; }
+  .ba-grid .yes { color: #1e88e5; }
+  .note { font-size: 12px; color: #7a8a9c; text-align: center; margin-top: 12px; }
+
+  .feat { background: #0f1b2d; color: #fff; }
+  .feat .sub { color: #9fb3c8; }
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feat-card { background: #182a42; border-radius: 14px; padding: 16px; }
+  .feat-card .ic { width: 40px; height: 40px; border-radius: 10px; background: #1e88e5; color: #fff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .feat-card b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .feat-card p { font-size: 13px; color: #b5c4d6; }
+
+  .steps { background: #fff; }
+  .step { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .step img { border-radius: 12px; }
+  .step .n { color: #1e88e5; font-weight: 800; font-size: 13px; letter-spacing: 1px; }
+  .step b { display: block; font-size: 16px; }
+  .step p { font-size: 14px; color: #4a5a6c; }
+
+  .who-list { display: grid; gap: 10px; }
+  .who { background: #fff; border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .who b { color: #1e88e5; }
+
+  .price { background: #fff; }
+  .pk-list { display: grid; gap: 12px; margin-bottom: 20px; }
+  .pk { border: 2px solid #d8e2ee; border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .pk.hot { border-color: #1e88e5; background: #f0f7ff; }
+  .pk b { display: block; font-size: 17px; }
+  .pk small { font-size: 13px; color: #4a5a6c; }
+  .pk .pr { font-size: 24px; font-weight: 800; color: #1e88e5; }
+  .badge { display: inline-block; background: #ffc107; color: #14202e; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 4px; }
+  .temp { background: #fff4d6; color: #8a6100; font-size: 13px; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 14px; }
+
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: #fff; border-radius: 12px; padding: 14px 16px; }
+  .faq summary { font-weight: 700; font-size: 15px; cursor: pointer; }
+  .faq details p { font-size: 14px; color: #4a5a6c; margin-top: 8px; }
+
+  .order { background: #0f1b2d; color: #fff; }
+  .order h2 { color: #fff; }
+  .order .sub { color: #9fb3c8; }
+  form { background: #fff; color: #14202e; border-radius: 18px; padding: 20px 18px; }
+  form label { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+  form input, form select, form textarea { width: 100%; font-family: inherit; font-size: 15px; color: #14202e; background: #f4f7fb; border: 1px solid #cfd9e5; border-radius: 10px; padding: 12px 14px; }
+  form textarea { min-height: 80px; }
+  form button { width: 100%; margin-top: 18px; background: #ffc107; color: #14202e; font-family: inherit; font-weight: 800; font-size: 17px; border: 0; border-radius: 12px; padding: 16px; }
+  .cod { text-align: center; font-size: 13px; color: #4a5a6c; margin-top: 10px; }
+
+  .commit { background: #132339; border-radius: 16px; padding: 18px; margin-top: 18px; }
+  .commit h3 { font-size: 16px; color: #ffc107; margin-bottom: 10px; }
+  .commit ol { padding-left: 20px; font-size: 14px; color: #d3dfec; display: grid; gap: 8px; }
+  .commit b { color: #fff; }
+
+  footer { background: #0a131f; color: #9fb3c8; font-size: 14px; padding: 36px 0 110px; }
+  footer .name { color: #fff; font-weight: 800; letter-spacing: 2px; font-size: 18px; margin-bottom: 12px; }
+  footer p { margin-bottom: 6px; }
+  footer a { color: #8cc8ff; text-decoration: none; }
+  footer h4 { color: #fff; font-size: 14px; letter-spacing: 1px; margin: 18px 0 8px; }
+  footer ul { list-style: none; display: grid; gap: 6px; }
+  footer .copy { border-top: 1px solid #1c2c40; margin-top: 18px; padding-top: 14px; font-size: 12px; color: #6f8399; }
+
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; background: #0f1b2d; border-top: 3px solid #ffc107; z-index: 50; }
+  .dock .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; }
+  .dock .t { color: #ffc107; font-weight: 800; font-size: 12px; letter-spacing: 2px; }
+  .dock .l1 { color: #fff; font-weight: 800; font-size: 16px; }
+  .dock .l2 { color: #9fb3c8; font-size: 12px; }
+  .dock a { background: #ffc107; color: #0f1b2d; font-weight: 800; padding: 12px 18px; border-radius: 12px; text-decoration: none; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="logo">MONNA STORE</div>
+  <a href="#dat-hang">ĐẶT HÀNG</a>
+</div></div>
+
+<section class="hero" id="dau-trang">
+  <div class="wrap">
+    <div class="tag">Mùa mưa · Chạy xe máy hằng ngày</div>
+    <h1>Đi mưa không còn <span>mờ kính</span> mũ bảo hiểm</h1>
+    <p>Miếng film chống mờ dán vào mặt trong kính mũ. Dán trong vài phút, giúp nhìn rõ đường hơn khi trời mưa hay lúc hơi thở làm đọng hơi nước.</p>
+    <img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-hero-20261213112246425-nyk8q.jpg" alt="Kính mũ bảo hiểm: một nửa bị mờ hơi nước, nửa có dán film nhìn rõ đường">
+    <div class="cap"><span>◀ Chưa dán: mờ hơi</span><span>Đã dán: nhìn rõ ▶</span></div>
+    <a class="btn" href="#dat-hang">ĐẶT HÀNG NGAY</a>
+    <div class="chips">
+      <span>✓ Thanh toán khi nhận hàng</span>
+      <span>✓ Free ship từ 2 miếng</span>
+      <span>✓ Giao 2–5 ngày làm việc</span>
+    </div>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap">
+    <h2>Bạn có hay gặp cảnh này?</h2>
+    <p class="sub">Chạy xe trong mưa, kính mũ mờ là chuyện ai cũng từng gặp</p>
+    <div class="pain-list">
+      <div class="pain-item"><b>Thở ra là kính mờ</b><p>Hơi thở ấm gặp kính lạnh, đọng thành lớp sương che tầm nhìn.</p></div>
+      <div class="pain-item"><b>Phải mở kính khi đang chạy</b><p>Mở kính thì mưa, gió và bụi tạt thẳng vào mắt.</p></div>
+      <div class="pain-item"><b>Đi đêm đèn xe nhòe</b><p>Kính mờ làm đèn xe ngược chiều loang ra, khó nhìn làn đường.</p></div>
+      <div class="pain-item"><b>Lau mãi vẫn mờ lại</b><p>Lấy tay lau chỉ đỡ được vài giây, rồi kính lại đọng hơi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Trước và sau khi dán</h2>
+    <p class="sub">Cùng một chiếc mũ, cùng trời mưa</p>
+    <div class="ba-grid">
+      <div><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-before-20261213112247691-ElbmI.jpg" alt="Kính mũ chưa dán film, bị mờ hơi nước"><p class="no">✗ Chưa dán</p></div>
+      <div><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-after-20261213112248956-oORLi.jpg" alt="Kính mũ đã dán film chống mờ, nhìn rõ đường"><p class="yes">✓ Đã dán film</p></div>
+    </div>
+    <p class="note">Hình minh họa</p>
+  </div>
+</section>
+
+<section class="feat">
+  <div class="wrap">
+    <h2>Vì sao nên dán?</h2>
+    <p class="sub">Nhỏ gọn, rẻ, mà đỡ được nhiều phiền phức</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="ic">☁</div><b>Chống mờ hơi nước</b><p>Hạn chế đọng sương ở mặt trong kính khi thở hay trời lạnh.</p></div>
+      <div class="feat-card"><div class="ic">💧</div><b>Chống bám nước</b><p>Nước khó đọng thành mảng trên vùng dán.</p></div>
+      <div class="feat-card"><div class="ic">✋</div><b>Tự dán tại nhà</b><p>Không cần dụng cụ, không cần tháo mũ.</p></div>
+      <div class="feat-card"><div class="ic">◎</div><b>Mỏng, trong suốt</b><p>Dán vào mặt trong, không che tầm nhìn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>Dán trong 3 bước</h2>
+    <p class="sub">Làm một lần, dùng hằng ngày</p>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step1-20261213112250433-VXd2M.jpg" alt="Lau sạch mặt trong kính mũ bằng khăn"><div><div class="n">BƯỚC 1</div><b>Lau sạch, để khô kính</b><p>Lau mặt trong kính bằng khăn mềm, không còn bụi và nước.</p></div></div>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step2-20261213112251929-kKjFK.jpg" alt="Bóc lớp bảo vệ màu xanh khỏi miếng film"><div><div class="n">BƯỚC 2</div><b>Bóc lớp bảo vệ</b><p>Lớp màu xanh chỉ là lớp bảo vệ, bóc ra ngay trước khi dán.</p></div></div>
+    <div class="step"><img src="https://w.ladicdn.com/ladisales/15965/antifog-vi-step3-20261213112253094-t8TMx.jpg" alt="Đặt film vào giữa kính rồi miết từ giữa ra hai bên"><div><div class="n">BƯỚC 3</div><b>Dán và miết từ giữa ra</b><p>Đặt film vào mặt trong kính, miết nhẹ từ giữa ra hai bên để đẩy hết bọt khí.</p></div></div>
+  </div>
+</section>
+
+<section class="who-sec">
+  <div class="wrap">
+    <h2>Hợp với ai?</h2>
+    <p class="sub">Ai chạy xe máy trong mùa mưa đều cần</p>
+    <div class="who-list">
+      <div class="who"><b>Tài xế giao hàng, xe ôm công nghệ:</b> chạy cả ngày, mưa cũng phải đi.</div>
+      <div class="who"><b>Người đi làm bằng xe máy:</b> sáng sớm và tối muộn là lúc kính dễ mờ nhất.</div>
+      <div class="who"><b>Người hay đi đường xa:</b> chạy đường dài gặp mưa giữa đường.</div>
+    </div>
+  </div>
+</section>
+
+<section class="price">
+  <div class="wrap">
+    <h2>Chọn gói</h2>
+    <p class="sub">Mua nhiều tiết kiệm hơn, dán dự phòng hoặc cho cả nhà</p>
+    <div class="temp">Giá lấy từ trang Sisipan Antikabus cũ, dùng tạm cho bản xem trước</div>
+    <div class="pk-list">
+      <div class="pk"><div><b>Set 1 · 1 miếng</b><small>+ ship RM5 / RM10 (Sabah, Sarawak)</small></div><div class="pr">RM29</div></div>
+      <div class="pk hot"><div><span class="badge">FREE SHIP</span><b>Set 2 · 2 miếng</b><small>Free ship toàn Malaysia</small></div><div class="pr">RM59</div></div>
+      <div class="pk"><div><span class="badge">TIẾT KIỆM NHẤT</span><b>Set 3 · 3 miếng</b><small>Free ship · chỉ RM23 một miếng</small></div><div class="pr">RM69</div></div>
+    </div>
+    <a class="btn" href="#dat-hang">CHỌN GÓI VÀ ĐẶT HÀNG</a>
+  </div>
+</section>
+
+<section class="faq-sec">
+  <div class="wrap">
+    <h2>Câu hỏi thường gặp</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="faq">
+      <details><summary>Có vừa mũ của tôi không?</summary><p>[Cần bổ sung: kích thước miếng film và loại mũ phù hợp.]</p></details>
+      <details><summary>Dán có bị bọt khí không?</summary><p>Lau sạch, để kính khô hẳn rồi miết từ giữa ra hai bên, bọt khí sẽ được đẩy ra ngoài.</p></details>
+      <details><summary>Film có màu xanh, đi đêm có tối không?</summary><p>Màu xanh là lớp bảo vệ, bạn bóc ra trước khi dán. Film dán lên kính là loại trong suốt.</p></details>
+      <details><summary>Thanh toán thế nào?</summary><p>Thanh toán bằng tiền mặt khi nhận hàng (COD).</p></details>
+      <details><summary>Bao lâu thì nhận được hàng?</summary><p>Từ 2–5 ngày làm việc tùy khu vực. Sabah và Sarawak có thể lâu hơn.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="dat-hang">
+  <div class="wrap">
+    <h2>Đặt hàng ngay</h2>
+    <p class="sub">Điền thông tin, nhận hàng rồi mới trả tiền</p>
+    <form>
+      <label for="pakej">Chọn gói</label>
+      <select id="pakej" name="pakej">
+        <option value="" disabled selected>Chọn gói</option>
+        <option value="Set 1 – RM29">Set 1 · 1 miếng – RM29 + ship</option>
+        <option value="Set 2 – RM59">Set 2 · 2 miếng – RM59 (free ship)</option>
+        <option value="Set 3 – RM69">Set 3 · 3 miếng – RM69 (free ship)</option>
+      </select>
+      <label for="name">Họ và tên</label>
+      <input id="name" name="name" type="text" placeholder="Họ tên người nhận">
+      <label for="phone">Số điện thoại</label>
+      <input id="phone" name="phone" type="tel" placeholder="01x-xxx xxxx">
+      <label for="message">Địa chỉ nhận hàng</label>
+      <textarea id="message" name="message" placeholder="Số nhà, đường, khu vực"></textarea>
+      <label for="state">Bang</label>
+      <select id="state" name="state">
+        <option value="" disabled selected>Chọn bang</option>
+        <option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option>
+        <option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option>
+        <option>Pulau Pinang</option><option>Selangor</option><option>Terengganu</option>
+        <option>Kuala Lumpur</option><option>Putrajaya</option><option>Sabah</option><option>Sarawak</option><option>Labuan</option>
+      </select>
+      <label for="postcode">Mã bưu điện</label>
+      <input id="postcode" name="postcode" type="text" placeholder="VD: 40160">
+      <label for="nota">Ghi chú</label>
+      <textarea id="nota" name="nota" placeholder="Ghi chú thêm (nếu có)"></textarea>
+      <button type="submit">ĐẶT HÀNG · TRẢ TIỀN KHI NHẬN</button>
+      <p class="cod">Thanh toán khi nhận hàng (COD)</p>
+    </form>
+    <div class="commit">
+      <h3>Cam kết của chúng tôi</h3>
+      <ol>
+        <li>Vui lòng điền thông tin <b>đầy đủ và chính xác</b>.</li>
+        <li>Đơn hàng sẽ được giao trong <b>2–5 ngày làm việc</b> (tùy khu vực/địa điểm của bạn).</li>
+        <li><b>Lưu ý:</b> Giao hàng tới <b>khu vực Đông Malaysia (Sabah &amp; Sarawak)</b> có thể mất nhiều thời gian hơn.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="name">MONNA STORE</div>
+    <p>Website: <a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></p>
+    <p>Address: Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</p>
+    <p>Mail: <a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></p>
+    <h4>CUSTOMER SERVICE</h4>
+    <ul>
+      <li>Returns &amp; Shipping Policy</li>
+      <li>Privacy Policy</li>
+      <li>Terms of Use</li>
+      <li>Contact Us</li>
+    </ul>
+    <div class="copy">©2023 Allrights reserved takagarden</div>
+  </div>
+</footer>
+
+<div class="dock"><div class="wrap">
+  <div><div class="t">PROMO</div><div class="l1">Set 3 · RM69</div><div class="l2">Free ship toàn Malaysia · Trả tiền khi nhận</div></div>
+  <a href="#dat-hang">ĐẶT HÀNG</a>
+</div></div>
+
+</body>
+</html>
