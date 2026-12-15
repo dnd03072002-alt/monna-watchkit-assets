@@ -319,6 +319,9 @@
   .cimg .cpanel img{display:block!important}
   .checks li{padding-left:0!important}
   .checks li::before{display:none!important}
+  .uses{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:20px 12px 8px}
+  .uses img{aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+  .uses figcaption{text-align:center;font-weight:800;font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -340,14 +343,11 @@
     <a class="btn" href="#mua">Beli sekarang · 2 unit hanya RM69</a>
   </section>
 
-  <div aria-roledescription="carousel">
-    <div class="rail" id="rail-track">
-      <figure aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m02.jpg" alt="Cawan kopi pagi"><figcaption>Kopi pagi</figcaption></figure>
-      <figure aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m03.jpg" alt="Botol air ke tempat kerja"><figcaption>Ulang-alik kerja</figcaption></figure>
-      <figure aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m04.jpg" alt="Botol termos untuk perjalanan jauh"><figcaption>Perjalanan jauh</figcaption></figure>
+  <div class="uses">
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m02.jpg" alt="Cawan kopi pagi"><figcaption>Kopi pagi</figcaption></figure>
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m03.jpg" alt="Botol air ke tempat kerja"><figcaption>Ke tempat kerja</figcaption></figure>
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m04.jpg" alt="Botol termos untuk perjalanan jauh"><figcaption>Perjalanan jauh</figcaption></figure>
     </div>
-  </div>
-  <div class="rnav"><button type="button" aria-controls="rail-track" data-slide="prev" aria-label="Previous">‹</button><button type="button" aria-controls="rail-track" data-slide="next" aria-label="Next">›</button></div>
 
   <section class="sec">
     <h2>Bila dua tempat cawan tak mencukupi</h2>
