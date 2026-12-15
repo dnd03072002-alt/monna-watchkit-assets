@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pemegang Cawan Pintu Kereta Boleh Lipat</title>
+<style>
+  :root{--ac:#b4440e;--ac2:#9c3a0b;--dark:#1c1c1c;--ink:#111;--muted:#666;--line:#e8e8e8;--soft:#f6f6f6}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:#e9e9e9;color:var(--ink);font-family:-apple-system,"Inter","Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+  .page{max-width:480px;margin:0 auto;background:#fff;overflow:clip}
+  img{display:block;width:100%;height:auto}
+  h2{font-size:24px;line-height:1.2;font-weight:800;text-align:center;letter-spacing:-.2px}
+  .lead{text-align:center;color:#333;font-size:14.5px;margin-top:8px}
+  .sec{padding:34px 16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px;border-radius:4px}
+  .btn::after{content:"›";font-size:26px;line-height:0;margin-top:-2px}
+
+  .ann{position:sticky;top:0;z-index:21;height:32px;box-sizing:border-box;background:#111;color:#fff;text-align:center;font-size:12.5px;font-weight:700;padding:7px}
+  .hdr{position:sticky;top:32px;z-index:20;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .logo{font-weight:900;font-size:16px;letter-spacing:.5px}
+  .logo span{color:var(--ac)}
+  .hdr a{background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 18px;border-radius:4px}
+
+  .hero{position:relative;background:#7a4a26 url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m01.jpg) center top/100% auto no-repeat;aspect-ratio:750/1288;padding:24px 22px 26px;display:flex;flex-direction:column;color:#fff;text-align:center}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.08) 42%,rgba(0,0,0,0) 60%,rgba(0,0,0,.18) 100%)}
+  .hero>*{position:relative}
+  .pill{align-self:center;background:#fff;color:#111;font-weight:800;font-size:14px;padding:8px 18px;border-radius:30px}
+  .hero h1{font-size:30px;line-height:1.15;font-weight:800;margin-top:18px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .hero p{font-size:14px;margin-top:10px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .hero .cards{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero .card{background:#fff;color:#111;border-radius:6px;padding:12px 10px;display:flex;align-items:center;gap:10px;text-align:left;font-weight:800;font-size:14px;line-height:1.2}
+  .hero .card svg{width:34px;height:34px;flex:none;fill:var(--ac)}
+  .hero .btn{margin-top:14px}
+
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 16px 6px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail figure{flex:0 0 78%;scroll-snap-align:start}
+  .rail img{border-radius:8px}
+  .rail figcaption{text-align:center;font-weight:800;font-size:14px;margin-top:10px}
+  .dots{display:flex;justify-content:center;gap:5px;padding:6px 0 4px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#ccc}
+  .dots i:first-child{width:18px;background:#111}
+
+  .pain{display:grid;gap:14px;margin-top:20px}
+  .pain figure{position:relative;border-radius:8px;overflow:hidden}
+  .pain img{}
+  .pain video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd}
+  .pain figcaption{background:#1c1c1c;color:#fff;padding:12px 14px}
+  .pain b{display:block;font-size:16px}
+  .pain span{font-size:13.5px;color:#ddd}
+
+  .size{background:#f4f5f8}
+  .size img{margin-top:16px;mix-blend-mode:multiply}
+
+  .tabs{background:var(--dark);color:#fff}
+  .tabbar{display:grid;grid-template-columns:1fr 1fr;padding:12px 16px 0}
+  .tabbar button{background:none;border:0;color:#aaa;font:inherit;font-weight:700;font-size:14.5px;padding:10px 4px;border-bottom:3px solid transparent;cursor:pointer}
+  .tabbar button.on{color:#fff;border-color:#fff}
+  .pane{display:none;position:relative;aspect-ratio:750/1305;background-size:100% auto;background-position:center top;background-repeat:no-repeat;padding:0 22px 30px;flex-direction:column;justify-content:flex-end;text-align:center}
+  .pane.on{display:flex}
+  .pane::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.82) 100%)}
+  .pane>*{position:relative}
+  .kick{font-weight:800;font-size:14px;color:#f5dfce;letter-spacing:.3px}
+  .pane h3{font-size:25px;line-height:1.15;font-weight:800;margin:4px 0 10px}
+  .pane p{font-size:14.5px;color:#eee}
+  .checks{list-style:none;margin:18px auto 0;text-align:left;display:inline-block}
+  .checks li{font-weight:800;font-size:14.5px;padding:4px 0 4px 30px;position:relative}
+  .checks li::before{content:"";position:absolute;left:4px;top:8px;width:14px;height:8px;border-left:3px solid #f06a25;border-bottom:3px solid #f06a25;transform:rotate(-45deg)}
+
+  .ctab{display:flex;gap:18px;overflow-x:auto;padding:14px 16px 0;scrollbar-width:none;border-bottom:1px solid var(--line)}
+  .ctab::-webkit-scrollbar{display:none}
+  .ctab button{flex:none;background:none;border:0;font:inherit;font-size:14.5px;color:#333;padding:6px 0 10px;border-bottom:2px solid transparent;cursor:pointer}
+  .ctab button.on{color:#111;font-weight:700;border-color:#4a6cf7}
+  .cimg{padding:16px}
+  .cimg img{display:none;border-radius:10px}
+  .cimg img.on{display:block}
+
+  .steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 16px 6px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 86%;scroll-snap-align:start}
+  .step .ph{position:relative;border-radius:6px;overflow:hidden}
+  .step .ph img{}
+  .step .bar{display:flex;align-items:center;justify-content:space-between;background:#1c1c1c;color:#fff;font-weight:800;font-size:15px}
+  .step .bar em{font-style:normal;background:var(--ac);padding:8px 14px;font-size:18px}
+  .step .bar span{padding-right:14px}
+  .step p{text-align:center;font-size:14px;margin-top:10px;color:#222}
+
+  .spec{background:var(--dark);color:#fff;padding:34px 16px}
+  .spec h2{letter-spacing:.5px}
+  .spec .lead{color:#ccc}
+  .spec table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+  .spec td{padding:14px 2px;border-bottom:1px solid #444;vertical-align:top}
+  .spec td:first-child{color:#bbb;width:38%}
+  .spec td:last-child{text-align:right;font-weight:800}
+  .spec img{margin-top:18px;border-radius:8px}
+
+  .buy{padding:30px 16px}
+  .marq{overflow:hidden;white-space:nowrap;margin:14px -16px 16px;font-weight:800;font-size:15px}
+  .marq div{display:inline-block;animation:mq 18s linear infinite}
+  .marq span{margin:0 14px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .pcard{border:3px solid var(--ac);border-radius:10px;overflow:hidden}
+  .pcard{border:0;background:var(--ac);padding:12px 12px 0}
+  .pimg{background:#fff;padding:6px;border-radius:10px;overflow:hidden}
+  .pbody{background:#fff;margin:0 -12px}
+  .pimg img{display:none}
+  .pimg img.on{display:block}
+  .pbody{padding:16px 14px 18px}
+  .ptitle{font-size:19px;font-weight:800;line-height:1.3}
+  .price{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+  .price b{font-size:26px;color:#e0352b}
+  .price small{color:var(--muted);font-size:13px}
+  /* form theo chuẩn skill: thẻ gói, chip màu, tóm tắt, báo lỗi */
+  .f{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .lbl{font-weight:800;font-size:15px;line-height:1.3;color:#1d1d1d;margin:8px 0 2px}
+  .pk{display:grid;gap:8px}
+  .pk label{position:relative;display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;border:1.5px solid #d6cfca;border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;transition:all .15s}
+  .pk input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+  .pk label::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #9a8f88;box-sizing:border-box;background:#fff}
+  .pk label:has(input:checked){border:2px solid var(--ac);background:#fbefe8}
+  .pk label:has(input:checked)::before{border:6px solid var(--ac)}
+  .pk .t b{display:block;font-size:16px;font-weight:800;line-height:1.25;color:#1d1d1d}
+  .pk .t small{display:block;font-size:12.5px;color:#5f5650;line-height:1.3;margin-top:1px}
+  .pk .p{font-size:18px;font-weight:800;color:#e0352b;white-space:nowrap}
+  .pk .hot{position:absolute;right:10px;top:-9px;background:#e0352b;color:#fff;font-style:normal;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:6px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{position:relative;display:inline-flex;align-items:center;border:1.5px solid #d6cfca;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;background:#fff;color:#1d1d1d;cursor:pointer}
+  .f .chip input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+  .chip:has(input:checked){border:2px solid var(--ac);background:#fbefe8;color:var(--ac)}
+  .vbad .chip{border-color:#c62828}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .f input:not([type=radio]),.f textarea{width:100%;padding:11px 12px;border:1.5px solid #cfc8c3;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#1d1d1d}
+  .f textarea{resize:none}
+  .f input::placeholder,.f textarea::placeholder{color:#8f8781}
+  .f input:focus,.f textarea:focus{outline:none;border-color:var(--ac)}
+  .f .bad{border-color:#c62828!important;box-shadow:0 0 0 1px #c62828}
+  .err{color:#c62828;font-size:13px;font-weight:600;line-height:1.35;margin-top:-2px}
+  .err::before{content:"\26A0  "}
+  .up{display:none;background:#fff4d1;border:1.5px dashed #d9a800;border-radius:10px;padding:7px 10px;font-size:13.5px;color:#1d1d1d;margin-top:6px}
+  .up.on{display:block}
+  .sum{background:#fff;border:1.5px solid #1d1d1d;border-radius:12px;padding:9px 12px;display:grid;gap:3px;font-size:14.5px;margin-top:6px}
+  .sum div{display:flex;justify-content:space-between;gap:10px}
+  .sum .tot{border-top:2px dashed #ddd6d1;padding-top:6px;margin-top:3px;font-weight:800;font-size:20px;color:#e0352b}
+  .f button{width:100%;border:0;background:var(--ac);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:14px;border-radius:12px;box-shadow:0 4px 0 #7a2e09;cursor:pointer;margin-top:8px}
+  .f button:active{transform:translateY(2px);box-shadow:0 2px 0 #7a2e09}
+  .fnote{text-align:center;color:#5f5650;font-size:13px;line-height:1.4;margin-top:6px}
+  .ok{display:none;margin-top:8px;background:#eef8ef;border:1px solid #b9dfbd;color:#2e6b36;border-radius:10px;padding:12px;text-align:center;font-size:14px}
+
+  .guar{background:var(--dark);padding:30px 16px}
+  .guar h2{color:#fff;font-size:22px}
+  .gc{background:#fff;border-radius:8px;display:flex;gap:14px;align-items:center;padding:14px;margin-top:14px}
+  .badge{flex:none;width:72px;height:72px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
+  .badge i{width:52px;height:52px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;line-height:1.05;text-align:center}
+  .badge i b{display:block;font-size:20px}
+  .gc h4{font-size:16px;font-weight:800;line-height:1.2}
+  .gc p{font-size:13.5px;color:#444;margin-top:3px}
+
+  .faq{padding:34px 16px 10px;background:#f4f5f8}
+  .endcta{background:#f4f5f8}
+  .faq details{border-bottom:1px solid var(--line);padding:16px 2px}
+  .faq summary{list-style:none;font-weight:800;font-size:15px;display:flex;justify-content:space-between;cursor:pointer}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"⌄";color:#999;font-size:18px;line-height:1}
+  .faq details[open] summary::after{transform:rotate(180deg)}
+  .faq details p{font-size:14px;color:#444;margin-top:8px}
+  .endcta{padding:22px 16px 30px}
+
+  .foot{background:#d9342b;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:18px 8px 22px;text-align:center;font-weight:800;font-size:11.5px;line-height:1.2}
+  .foot svg{width:30px;height:30px;fill:#fff;margin:0 auto 6px;display:block}
+  .copy{text-align:center;font-size:12px;color:#888;padding:12px 16px 18px;background:#fff}
+
+  /* menu như trang gốc */
+  .hl{display:flex;align-items:center;gap:12px}
+  .mbtn{width:32px;height:32px;border:0;background:none;padding:4px;cursor:pointer}
+  .mbtn svg{width:24px;height:24px;display:block}
+  .drw{position:fixed;inset:0;z-index:50;display:none}
+  .drw.on{display:block}
+  .drw .bk{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+  .drw nav{position:absolute;left:0;top:0;bottom:0;width:260px;background:#fff;padding:18px 16px}
+  .drw .x{position:absolute;right:10px;top:10px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer}
+  .drw b{display:block;font-size:16px;margin:4px 0 18px}
+  .drw a{display:block;padding:10px 6px;font-weight:700;font-size:15px;color:#111;text-decoration:none;border-bottom:1px solid var(--line)}
+  /* dải ảnh tình huống: 2 ảnh mỗi lần, mũi tên như trang gốc */
+  .rail{gap:10px!important;padding:24px 20px 6px!important;scroll-padding:0 20px}
+  .rail figure{flex:0 0 calc(50% - 5px)!important}
+  .rail img{aspect-ratio:170/227;object-fit:cover;object-position:center;border-radius:8px}
+  .rail figcaption{font-size:15px!important;margin-top:12px!important}
+  .rnav{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 0 10px}
+  .rnav button{width:36px;height:36px;border-radius:50%;border:1px solid #e5e5e5;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12);font-size:20px;line-height:1;color:#111;cursor:pointer}
+  .rnav button:disabled{color:#bbb;box-shadow:none}
+  .rnav .dd{display:flex;gap:5px}.rnav .dd i{width:6px;height:6px;border-radius:3px;background:#ccc;transition:all .2s}.rnav .dd i.on{width:22px;background:#1c1c3a}
+  /* thẻ sản phẩm theo màu trang gốc */
+  .pcard{background:#f0682d!important;border-radius:11px!important;padding:11px 11px 0!important}
+  .pimg{padding:0!important;border-radius:11px!important}
+  .ptitle{font-size:20px!important;font-weight:600!important;color:#121212}
+  .price b{color:#ff0000!important;font-size:22px!important;font-weight:600!important}
+  .pk label{border-color:#ff9d72!important}
+  .pk label:has(input:checked){border-color:#f0682d!important;background:#fff1ea!important}
+  .pk label:has(input:checked)::before{border-color:#f0682d!important}
+  .pk .p{color:#ff0000!important}
+  .chip{border:1px solid #ff9d72!important;border-radius:8px!important;font-weight:400!important}
+  .chip:has(input:checked){background:#f0682d!important;border-color:#f0682d!important;color:#fff!important}
+  .f button{background:#f0682d!important;box-shadow:0 4px 0 #b84a1a!important}
+  .trust{margin-top:16px;border-top:1px solid var(--line)}
+  .trust div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;color:#121212}
+  .trust svg{width:27px;height:27px;fill:#f0682d;flex:none}
+
+  /* khung ảnh sản phẩm như trang gốc: ảnh ngang trong thẻ trắng, dải cam bên dưới */
+  .pcard{background:none!important;padding:0!important;border-radius:0!important}
+  .pimg{background:#ec6a2c!important;padding:11px 11px 0!important;border-radius:14px 14px 0 0!important}
+  .pimg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px;background:#fbfbfb}
+  .pstrip{background:#ec6a2c;border-radius:0 0 14px 14px;padding:12px 14px 14px;display:flex;align-items:center;gap:10px;color:#fff}
+  .pstrip .ic{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
+  .pstrip b{display:block;font-size:17px;line-height:1.2;font-weight:600}
+  .pstrip small{display:block;font-size:13px;opacity:.95;margin-top:2px}
+  .pbody{margin:0!important;padding:16px 0 18px!important}
+
+  /* dải đồng hồ + thanh chạy như trang gốc */
+  .pstrip{padding:12px 11px 14px!important;gap:8px!important;align-items:center!important}
+  .kl{flex:1;min-width:0}
+  .kt{display:flex;align-items:center;gap:6px}
+  .kt .al{font-size:24px;line-height:1;flex:none}
+  .kt b{font-size:15px!important;line-height:1.25!important;font-weight:600}
+  .bar{height:9px;border-radius:5px;background:#b9471a;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:5px;background:repeating-linear-gradient(-45deg,#ffd23f 0 6px,#e9a400 6px 12px);background-size:17px 17px;animation:kbar 1s linear infinite;transition:width .5s}
+  @keyframes kbar{to{background-position:17px 0}}
+  .kc{display:flex;align-items:center;gap:3px;flex:none}
+  .kc div{background:#fff;border-radius:8px;width:44px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .kc b{font-size:20px;line-height:1;color:#111;font-weight:500}
+  .kc small{font-size:11px;color:#ec6a2c;margin-top:3px}
+  .kc em{color:#fff;font-style:normal;font-weight:800;font-size:16px}
+
+  /* bước lắp: dải số + tên bước đè lên đáy ảnh như trang gốc */
+  .steps{gap:25px!important;padding:24px 20px 8px!important;scroll-padding:0 20px}
+  .step{flex:0 0 283px!important}
+  .step .ph{border-radius:0!important;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .step .ph img{display:block;width:100%;aspect-ratio:283/212;object-fit:cover}
+  .step .bar{position:absolute!important;left:0;right:0;bottom:0;height:46px;background:rgba(0,0,0,.6)!important;padding:0!important}
+  .step .bar em{display:flex!important;align-items:center;justify-content:center;width:57px;height:46px;padding:0!important;background:#b54312!important;font-size:22px!important;font-weight:800;color:#fff}
+  .step .bar span{padding-right:16px!important;font-size:16px!important;font-weight:800;letter-spacing:.3px;color:#fff}
+  .step p{font-size:15px!important;line-height:1.45;margin-top:16px!important;color:#111!important;padding:0 6px}
+
+  /* chân trang MONNA STORE */
+  .mft{background:#1c1c1c;color:#d9d4d0;padding:28px 20px 110px;font-size:13.5px;line-height:1.5}
+  .mft-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .mft-logo{width:36px;height:36px;border-radius:10px;background:#f0682d;color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
+  .mft-brand b{color:#fff;font-size:19px;letter-spacing:1.5px;font-weight:900}
+  .mft-info{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .mft-info li{display:flex;gap:10px;align-items:flex-start}
+  .mft-info svg{width:18px;height:18px;fill:#f0682d;flex:none;margin-top:2px}
+  .mft-info em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8f8a86}
+  .mft a{color:#fff;text-decoration:none;word-break:break-all}
+  .mft-cs{margin-top:20px;padding-top:16px;border-top:1px solid #3a3a3a}
+  .mft-cs b{display:block;color:#fff;font-size:13px;letter-spacing:1.5px;margin-bottom:8px}
+  .mft-cs nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .mft-cs nav a{color:#d9d4d0;font-size:13px}
+  .mft-cs nav a::before{content:"›";color:#f0682d;font-weight:800;margin-right:6px}
+  .mft-copy{margin-top:20px;padding-top:14px;border-top:1px solid #3a3a3a;text-align:center;font-size:12px;color:#8f8a86}
+  /* thanh ghim ưu đãi */
+  .mdock{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:calc(min(100vw,480px) - 16px);z-index:40;font-family:inherit}
+  .mdk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(60,25,8,.3),0 0 0 1px rgba(240,104,45,.18);position:relative;overflow:hidden}
+  .mdk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#b54312,#f0682d,#ffd23f,#b54312);background-size:300% 100%;animation:mdkShine 4s linear infinite}
+  @keyframes mdkShine{to{background-position:300% 0}}
+  .mdk-th{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .mdk-mid{flex:1;min-width:0}
+  .mdk-top{display:flex;align-items:center;gap:6px;margin-bottom:1px}
+  .mdk-tag{background:linear-gradient(90deg,#b54312,#f0682d);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 7px;border-radius:999px;line-height:1.4}
+  .mdk-dots{display:flex;gap:3px}.mdk-dots i{width:5px;height:5px;border-radius:3px;background:#e2d8d2;transition:all .3s}.mdk-dots i.on{width:14px;background:#f0682d}
+  .mdk-ot{position:relative;height:36px;overflow:hidden}
+  .mdk-ot p{position:absolute;left:0;right:0;top:0;height:36px;margin:0;opacity:0;transform:translateY(60%);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+  .mdk-ot p.on{opacity:1;transform:none}.mdk-ot p.out{opacity:0;transform:translateY(-60%)}
+  .mdk-ot b{display:block;font-size:15px;line-height:19px;font-weight:800;color:#1d1d1d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mdk-ot small{display:block;font-size:12px;line-height:16px;color:#5f5650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mdk-btn{flex:none;display:flex;align-items:center;gap:4px;text-decoration:none;color:#fff;font-weight:800;font-size:15px;letter-spacing:.3px;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,#f6833f,#e0561c);box-shadow:0 4px 0 #a33c10,0 6px 16px rgba(240,104,45,.35);animation:mdkGlow 2s infinite}
+  .mdk-btn span{font-size:20px;line-height:1}.mdk-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a33c10}
+  @keyframes mdkGlow{50%{box-shadow:0 4px 0 #a33c10,0 6px 22px rgba(240,104,45,.6)}}
+
+  /* phần cam kết dưới form */
+  .ckm{margin-top:16px;background:#fff6f1;border:1.5px dashed #f5a47c;border-radius:12px;padding:12px 14px}
+  .ckm-h{font-weight:800;font-size:15px;color:#b54312;margin-bottom:8px}
+  .ckm ol{list-style:none;margin:0;padding:0;counter-reset:c;display:grid;gap:8px}
+  .ckm li{counter-increment:c;position:relative;padding-left:30px;font-size:14px;line-height:1.45;color:#2a2421}
+  .ckm li::before{content:counter(c);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#f0682d;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+  .ckm b{color:#1d1d1d}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="ann">Promosi terhad | Penghantaran seluruh Malaysia, periksa dulu baru bayar</div>
+  <header class="hdr">
+    <div class="hl"><button class="mbtn" id="mb" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">MONNA <span>STORE</span></div></div>
+    <a href="#mua">Beli sekarang</a>
+  </header>
+  <div class="drw" id="drw"><div class="bk"></div><nav><button class="x" aria-label="Tutup">×</button><b>Menu</b><a href="#mua">PROMOSI</a><a href="#camket">JAMINAN</a><a href="#hoidap">SOALAN LAZIM</a></nav></div>
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <span class="pill">Pemegang cawan pintu kereta boleh lipat</span>
+    <h1>Ruang simpanan tambahan, betul-betul di sisi anda</h1>
+    <p>Tambah tempat untuk minuman dan barang harian tanpa memenuhkan ruang dalam kereta.</p>
+    <div class="cards">
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 2 1 7l11 5 11-5-11-5zm0 12.2L3.3 10.3 1 11.3l11 5 11-5-2.3-1L12 14.2zm0 4L3.3 14.3 1 15.3l11 5 11-5-2.3-1L12 18.2z"/></svg>Lebih ruang simpanan</div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg>Mudah ambil, mudah letak</div>
+    </div>
+    <a class="btn" href="#mua">Beli sekarang · 2 unit hanya RM69</a>
+  </section>
+
+  <!-- 2. Tình huống dùng -->
+  <div class="rail">
+    <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m02.jpg" alt="Cawan kopi pagi"><figcaption>Kopi pagi</figcaption></figure>
+    <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m03.jpg" alt="Botol air ke tempat kerja"><figcaption>Ulang-alik ke tempat kerja</figcaption></figure>
+    <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m04.jpg" alt="Botol termos untuk perjalanan jauh"><figcaption>Perjalanan jauh</figcaption></figure>
+  </div>
+  <div class="rnav"><button id="rp" aria-label="Sebelum">‹</button><span class="dd"><i class="on"></i><i></i></span><button id="rn" aria-label="Seterusnya">›</button></div>
+
+  <!-- 3. Vấn đề -->
+  <section class="sec">
+    <h2>Bila dua tempat cawan tak mencukupi</h2>
+    <p class="lead">Tiada ruang kosong, atau botol terlalu besar? Tambah satu tempat betul-betul di mana anda perlukan.</p>
+    <div class="pain">
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m05.jpg" alt="Tempat cawan dalam kereta sudah penuh"><figcaption><b>Tiada ruang</b><span>Semua tempat cawan sudah penuh.</span></figcaption></figure>
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m06.jpg" alt="Botol termos besar tidak muat dalam tempat cawan"><figcaption><b>Terlalu besar, tak muat</b><span>Botol besar perlukan lebih ruang.</span></figcaption></figure>
+      <figure><video src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m07.mp4" poster="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m08.jpg" autoplay muted loop playsinline></video></figure>
+    </div>
+  </section>
+
+  <!-- 4. Kích thước -->
+  <section class="sec size" style="padding-top:6px">
+    <h2>Luas untuk minuman harian anda</h2>
+    <p class="lead">Gelang pemegang yang lebar, muat lebih banyak jenis berbanding tempat cawan asal kereta.</p>
+    <img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m09.jpg" alt="Saiz ketika dilipat dan dibuka, muat pelbagai cawan dan botol">
+  </section>
+
+  <!-- 5. Tabs -->
+  <section class="tabs">
+    <div class="tabbar"><button class="on" data-t="t1">Reka bentuk boleh lipat</button><button data-t="t2">Tapak pelbagai guna</button></div>
+    <div class="pane on" id="t1" style="background-image:url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m10.jpg)">
+      <div class="kick">LEBIH RUANG, KURANG SEMAK</div>
+      <h3>Buka hanya bila perlu</h3>
+      <p>Buka untuk letak minuman dan barang; lipat rata semula supaya kereta sentiasa kemas.</p>
+      <ul class="checks"><li>Buka bila perlu</li><li>Mudah dilipat</li><li>Kereta sentiasa kemas</li></ul>
+    </div>
+    <div class="pane" id="t2" style="background-image:url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m11.jpg)">
+      <div class="kick">SATU TAPAK, PELBAGAI KEGUNAAN</div>
+      <h3>Bukan sekadar pemegang cawan</h3>
+      <p>Dulang di bawah juga boleh letak telefon apabila dipasang di belakang tempat duduk yang sesuai.</p>
+      <ul class="checks"><li>Sokongan kukuh</li><li>Penempatan fleksibel</li><li>Boleh letak telefon</li></ul>
+    </div>
+  </section>
+
+  <!-- 6. Màu -->
+  <section style="padding-top:34px">
+    <h2>Sepadan dengan dalaman kereta anda</h2>
+    <div class="ctab">
+      <button class="on" data-c="0">Hitam klasik</button><button data-c="1">Coklat kopi</button><button data-c="2">Oren terang</button><button data-c="3">Merah marun</button><button data-c="4">Coklat chestnut</button>
+    </div>
+    <div class="cimg">
+      <img class="on" src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m12.jpg" alt="Warna hitam"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m13.jpg" alt="Warna coklat kopi"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m14.jpg" alt="Warna oren"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m15.jpg" alt="Warna merah marun"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m16.jpg" alt="Warna coklat chestnut">
+    </div>
+    <div style="padding:4px 16px 0"><a class="btn" href="#mua">Beli lebih, jimat lebih</a></div>
+  </section>
+
+  <!-- 7. Lắp đặt -->
+  <section style="padding-top:38px">
+    <h2>Mudah dipasang, tidak merosakkan kereta</h2>
+    <div class="steps">
+      <div class="step"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m17.jpg" alt="Cari celah pada poket pintu"><div class="bar"><em>01</em><span>Cari kedudukan</span></div></div><p>Pilih celah yang sesuai di kawasan poket simpanan pintu.</p></div>
+      <div class="step"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m18.jpg" alt="Masukkan klip ke dalam celah"><div class="bar"><em>02</em><span>Pasang klip</span></div></div><p>Selitkan klip ke dalam celah sehingga kukuh.</p></div>
+      <div class="step"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m19.jpg" alt="Buka dan letak cawan"><div class="bar"><em>03</em><span>Buka &amp; guna</span></div></div><p>Buka pemegang dan letakkan minuman anda.</p></div>
+    </div>
+  </section>
+
+  <!-- 8. Thông số -->
+  <section class="spec" style="margin-top:30px">
+    <h2>SPESIFIKASI</h2>
+    <p class="lead">Butiran lengkap supaya anda yakin untuk membeli.</p>
+    <table>
+      <tr><td>Produk</td><td>Pemegang cawan pintu kereta boleh lipat</td></tr>
+      <tr><td>Pemasangan</td><td>Klip pada celah pintu</td></tr>
+      <tr><td>Reka bentuk</td><td>Boleh lipat</td></tr>
+      <tr><td>Warna</td><td>Hitam / Coklat / Oren / Merah marun / Coklat chestnut</td></tr>
+    </table>
+    <img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m20.jpg" alt="Pemegang cawan ketika dilipat rata">
+  </section>
+
+  <!-- 9. Mua hàng -->
+  <section class="buy" id="mua">
+    <h2>Semuanya dalam capaian tangan</h2>
+    <div class="marq"><div><span>✔️ Barang sama seperti gambar</span><span>✔️ Periksa dulu baru bayar</span><span>✔️ Hantar seluruh Malaysia</span><span>✔️ Barang sama seperti gambar</span><span>✔️ Periksa dulu baru bayar</span><span>✔️ Hantar seluruh Malaysia</span></div></div>
+    <div class="pcard">
+      <div class="pimg">
+        <img class="on" src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m21.jpg" alt="Pemegang cawan warna hitam"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m22.jpg" alt="Warna coklat"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m23.jpg" alt="Warna oren"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m24.jpg" alt="Warna coklat chestnut"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m25.jpg" alt="Warna merah">
+      </div>
+      <div class="pstrip" id="km">
+        <div class="kl">
+          <div class="kt"><span class="al">⏰</span><b>Cepat, promosi hampir tamat!</b></div>
+          <div class="bar"><i id="kbar"></i></div>
+        </div>
+        <div class="kc"><div><b id="k1">00</b><small id="k1l">Jam</small></div><em>:</em><div><b id="k2">00</b><small id="k2l">Minit</small></div><em>:</em><div><b id="k3">00</b><small id="k3l">Saat</small></div></div>
+      </div>
+      <div class="pbody">
+        <div class="ptitle">🚗🥤 Pemegang cawan pintu kereta boleh lipat, mulut lebar, muat cawan, botol & termos</div>
+        <div class="price"><b id="pr">RM69</b><small id="prn">/ 2 unit</small></div>
+        <form class="f" id="f" novalidate>
+          <div class="lbl">Pilih pakej</div>
+          <div class="pk" id="pk">
+            <label><input type="radio" name="goi" value="1 unit" data-q="1" data-p="39"><div class="t"><b>Beli 1 unit</b><small>RM39 / unit</small></div><b class="p">RM39</b></label>
+            <label><input type="radio" name="goi" value="2 unit" data-q="2" data-p="69" checked><div class="t"><b>Beli 2 unit</b><small>RM34.50 / unit</small></div><b class="p">RM69</b></label>
+            <label><em class="hot">PALING JIMAT</em><input type="radio" name="goi" value="4 unit" data-q="4" data-p="119"><div class="t"><b>Beli 4 unit</b><small>RM29.75 / unit</small></div><b class="p">RM119</b></label>
+          </div>
+          <div id="mauBox">
+            <div class="lbl">Warna</div>
+            <div class="chips" id="cc">
+              <label class="chip"><input type="radio" name="mau" value="Hitam" data-i="0"><span>Hitam</span></label>
+              <label class="chip"><input type="radio" name="mau" value="Coklat" data-i="1"><span>Coklat</span></label>
+              <label class="chip"><input type="radio" name="mau" value="Oren" data-i="2"><span>Oren</span></label>
+              <label class="chip"><input type="radio" name="mau" value="Coklat Chestnut" data-i="3"><span>Coklat chestnut</span></label>
+              <label class="chip"><input type="radio" name="mau" value="Merah" data-i="4"><span>Merah</span></label>
+            </div>
+          </div>
+          <div class="two">
+            <div><div class="lbl">Nama penuh</div><input id="fn" placeholder="Ahmad bin Ali" autocomplete="name"></div>
+            <div><div class="lbl">No. telefon</div><input id="fp" type="tel" inputmode="tel" placeholder="01x-xxx xxxx" autocomplete="tel"></div>
+          </div>
+          <div class="lbl">Alamat penghantaran</div>
+          <textarea id="fa" rows="2" placeholder="No. rumah, jalan, taman, poskod, bandar, negeri"></textarea>
+          <div class="lbl">Nota (tidak wajib)</div>
+          <input id="fg" placeholder="Contoh: hantar waktu pejabat">
+          <div class="up" id="up"></div>
+          <div class="sum" id="sum"></div>
+          <button type="submit">TEMPAH SEKARANG · Bayar semasa terima</button>
+          <div class="fnote">Kami akan menghubungi anda untuk mengesahkan pesanan. Terima barang dulu baru bayar (COD).</div>
+          <div class="ok" id="ok">Pratonton: pesanan belum dihantar.</div>
+        </form>
+        <div class="ckm">
+          <div class="ckm-h">📋 Perhatian semasa membuat pesanan</div>
+          <ol>
+            <li>Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.</li>
+            <li>Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).</li>
+            <li><b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.</li>
+          </ol>
+        </div>
+        <div class="trust">
+          <div><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg> Bayar semasa terima barang (COD)</div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> Periksa barang dulu baru bayar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Cam kết -->
+  <section class="guar" id="camket">
+    <h2>Beli dengan yakin, tanpa risiko</h2>
+    <div class="gc"><div class="badge"><i>PERIK<br>SA</i></div><div><h4>Periksa dulu baru bayar</h4><p>Terima barang, pastikan model dan warna betul, kemudian baru bayar.</p></div></div>
+    <div class="gc"><div class="badge"><i><b>7</b>HARI</i></div><div><h4>Tukar dalam 7 hari</h4><p>Tukar barang jika produk rosak disebabkan kilang.</p></div></div>
+    <div class="gc"><div class="badge"><i>BAN<br>TUAN</i></div><div><h4>Bantuan pemasangan</h4><p>Kami bantu melalui telefon atau WhatsApp jika anda perlukan.</p></div></div>
+  </section>
+
+  <!-- 11. Hỏi đáp -->
+  <section class="faq" id="hoidap">
+    <h2>Masih ada soalan?</h2>
+    <p class="lead" style="margin-bottom:8px">Lihat soalan lazim</p>
+    <details><summary>Boleh muat semua kereta?</summary><p>Bergantung pada celah pintu dan reka bentuk dalaman setiap kereta. Sila semak kedudukan pemasangan sebelum membuat pesanan.</p></details>
+    <details><summary>Boleh letak botol besar?</summary><p>Mulut pemegang lebar jadi muat banyak jenis cawan dan botol biasa, tetapi bergantung pada saiz masing-masing.</p></details>
+    <details><summary>Boleh dilipat?</summary><p>Boleh. Apabila tidak digunakan, lipat ke bawah supaya kemas dan tidak mengambil ruang.</p></details>
+  </section>
+  <div class="endcta"><a class="btn" href="#mua">Tempah hari ini</a></div>
+
+  <footer class="mft">
+    <div class="mft-brand"><span class="mft-logo">M</span><b>MONNA STORE</b></div>
+    <ul class="mft-info">
+      <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg><span><em>Website</em><a href="https://www.lureher.website/drut">https://www.lureher.website/drut</a></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><em>Address</em>Lot 2472 jalan industri 15 kampung baru sungai buloh, 40160 shah alam, selangor</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span><em>Mail</em><a href="mailto:takagarden.store@gmail.com">takagarden.store@gmail.com</a></span></li>
+    </ul>
+    <div class="mft-cs">
+      <b>CUSTOMER SERVICE</b>
+      <nav><a href="#">Returns &amp; Shipping Policy</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Contact Us</a></nav>
+    </div>
+    <div class="mft-copy">©2023 Allrights reserved takagarden</div>
+  </footer>
+</div>
+<div class="mdock" id="mdock">
+  <div class="mdk">
+    <img class="mdk-th" src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m26.jpg" alt="">
+    <div class="mdk-mid">
+      <div class="mdk-top"><span class="mdk-tag">PROMO</span><span class="mdk-dots"><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="mdk-ot">
+        <p class="on"><b>2 unit hanya RM69</b><small>Hanya RM34.50 seunit</small></p>
+        <p><b>4 unit RM119</b><small>Paling murah: RM29.75 seunit</small></p>
+        <p><b>Terima dulu baru bayar</b><small>Periksa barang sebelum membayar</small></p>
+        <p><b>Penghantaran seluruh Malaysia</b><small>Promosi sehingga 31/12</small></p>
+      </div>
+    </div>
+    <a class="mdk-btn" href="#mua">TEMPAH<span>›</span></a>
+  </div>
+</div>
+<script>
+  const $=s=>document.querySelectorAll(s), fmt=n=>'RM'+(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+  $('.tabbar button').forEach(b=>b.onclick=()=>{$('.tabbar button').forEach(x=>x.classList.toggle('on',x===b));$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))});
+  $('.ctab button').forEach(b=>b.onclick=()=>{$('.ctab button').forEach(x=>x.classList.toggle('on',x===b));$('.cimg img').forEach((im,i)=>im.classList.toggle('on',i==b.dataset.c))});
+  $('input[name=mau]').forEach(r=>r.onchange=()=>{$('.pimg img').forEach((im,i)=>im.classList.toggle('on',i==r.dataset.i));clr('mauBox')});
+  const G=[...$('input[name=goi]')];
+  function calc(){const i=G.findIndex(r=>r.checked),r=G[i],p=+r.dataset.p,q=+r.dataset.q;
+    document.getElementById('pr').textContent=fmt(p);document.getElementById('prn').textContent='/ '+q+' unit';
+    document.getElementById('sum').innerHTML='<div><span>Pakej '+q+' unit</span><span>'+fmt(p)+'</span></div><div class="tot"><span>Jumlah bayaran</span><span>'+fmt(p)+'</span></div>';
+    const u=document.getElementById('up'),n=G[i+1];
+    if(n){const nq=+n.dataset.q,np=+n.dataset.p;u.innerHTML='💡 Tambah <b>'+fmt(np-p)+'</b> sahaja untuk dapat <b>'+nq+' unit</b>, hanya '+fmt(np/nq)+' / unit.';u.className='up on'}else u.className='up'}
+  G.forEach(r=>r.onchange=calc);calc();
+  function clr(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('bad','vbad');const e=el.parentNode.querySelector('.err[data-for='+id+']');if(e)e.remove()}
+  function err(id,m){const el=document.getElementById(id);el.classList.add(id==='mauBox'?'vbad':'bad');const d=document.createElement('div');d.className='err';d.dataset.for=id;d.textContent=m;el.after(d)}
+  ['fn','fp','fa'].forEach(id=>document.getElementById(id).addEventListener('input',()=>clr(id)));
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();
+    ['mauBox','fn','fp','fa'].forEach(clr);document.getElementById('ok').style.display='none';
+    const v=id=>document.getElementById(id).value.trim(),bad=[];
+    if(!document.querySelector('input[name=mau]:checked'))bad.push(['mauBox','Sila pilih warna']);
+    if(!v('fn'))bad.push(['fn','Sila masukkan nama penuh']);
+    if(!/^(?:60|0)1\d{8,9}$/.test(v('fp').replace(/\D/g,'')))bad.push(['fp','No. telefon tidak sah (cth: 012-345 6789)']);
+    if(!v('fa'))bad.push(['fa','Sila masukkan alamat penghantaran']);
+    if(bad.length){bad.forEach(x=>err(x[0],x[1]));document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+    document.getElementById('ok').style.display='block'};
+  const drw=document.getElementById('drw');document.getElementById('mb').onclick=()=>drw.classList.add('on');drw.querySelectorAll('.bk,.x,a').forEach(e=>e.addEventListener('click',()=>drw.classList.remove('on')));
+  const rl=document.querySelector('.rail'),rp=document.getElementById('rp'),rn=document.getElementById('rn'),rd=[...document.querySelectorAll('.rnav i')];
+  const rs=()=>{const m=rl.scrollWidth-rl.clientWidth,at=rl.scrollLeft>m/2;rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft>m-4;rd.forEach((d,i)=>d.classList.toggle('on',i===(at?1:0)))};
+  rl.addEventListener('scroll',rs);rp.onclick=()=>rl.scrollBy({left:-rl.clientWidth,behavior:'smooth'});rn.onclick=()=>rl.scrollBy({left:rl.clientWidth,behavior:'smooth'});rs();
+  /* ĐỒNG HỒ ƯU ĐÃI: đổi 2 mốc dưới thành thời gian ưu đãi thật của shop. Hết giờ thì dải tự ẩn, không đếm lại. */
+  const KM_START=new Date('2026-12-15T00:00:00+07:00'),KM_END=new Date('2026-12-31T23:59:59+07:00');
+  (function km(){const now=Date.now(),left=KM_END-now,box=document.getElementById('km');
+    if(left<=0){box.style.display='none';return}
+    const p2=n=>String(n).padStart(2,'0'),S=Math.floor(left/1000),d=Math.floor(S/86400),h=Math.floor(S%86400/3600),m=Math.floor(S%3600/60),sc=S%60;
+    const v=d>0?[[d,'Hari'],[h,'Jam'],[m,'Minit']]:[[h,'Jam'],[m,'Minit'],[sc,'Saat']];
+    v.forEach((x,i)=>{document.getElementById('k'+(i+1)).textContent=p2(x[0]);document.getElementById('k'+(i+1)+'l').textContent=x[1]});
+    const tot=KM_END-KM_START;document.getElementById('kbar').style.width=Math.max(4,Math.min(100,left/tot*100))+'%';
+    setTimeout(km,1000)})();
+  (function(){const ps=[...document.querySelectorAll('.mdk-ot p')],ds=[...document.querySelectorAll('.mdk-dots i')];let k=0;
+    setInterval(()=>{const o=ps[k];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),450);k=(k+1)%ps.length;ps[k].classList.add('on');ds.forEach((d,j)=>d.classList.toggle('on',j===k))},3000);
+    const dk=document.getElementById('mdock'),buy=document.getElementById('mua');
+    new IntersectionObserver(e=>{dk.style.transition='opacity .3s';dk.style.opacity=e[0].isIntersecting?'0':'1';dk.style.pointerEvents=e[0].isIntersecting?'none':''},{threshold:.15}).observe(buy.querySelector('form'));
+  })();
+</script>
+</body>
+</html>
