@@ -1,0 +1,36 @@
+<style>
+.pc-pk{display:grid;gap:8px;margin:0}
+.pc-pk div{position:relative;display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;border:1.5px solid #ff9d72;border-radius:12px;padding:7px 12px;background:#fff;cursor:pointer;font-family:Inter,Arial,sans-serif}
+.pc-pk div::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #9a8f88;box-sizing:border-box;background:#fff}
+.pc-pk div.on{border:2px solid #f0682d;background:#fff1ea}
+.pc-pk div.on::before{border:6px solid #f0682d}
+.pc-pk b{display:block;font-size:16px;font-weight:800;color:#1d1d1d;line-height:1.25}
+.pc-pk small{display:block;font-size:12.5px;color:#5f5650}
+.pc-pk .p{font-size:18px;font-weight:800;color:#f00;white-space:nowrap}
+.pc-pk em{position:absolute;right:10px;top:-9px;background:#e0352b;color:#fff;font-style:normal;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:6px;line-height:1.5}
+.pc-ch{display:flex;flex-wrap:nowrap;gap:5px;margin:0}
+.pc-ch span{border:1px solid #ff9d72;border-radius:8px;padding:8px 9px;font-size:13px;white-space:nowrap;background:#fff;color:#1d1d1d;cursor:pointer;font-family:Inter,Arial,sans-serif}
+.pc-ch span.on{background:#f0682d;border-color:#f0682d;color:#fff}
+</style>
+<script>
+(function(){
+  function run(){
+    var rs=[].slice.call(document.querySelectorAll('input[name="goi"]'));
+    var sel=document.querySelector('select[name="mau"]');
+    if(!rs.length||!sel){return setTimeout(run,300);}
+    var P=[["Beli 1 unit","RM39 / unit","RM39",""],["Beli 2 unit","RM34.50 / unit","RM69",""],["Beli 4 unit","RM29.75 / unit","RM119","PALING JIMAT"]];
+    var wrap=rs[0].closest('.ladi-element')||rs[0].parentNode.parentNode;
+    var box=document.createElement('div');box.className='pc-pk';
+    P.forEach(function(p,i){var d=document.createElement('div');d.innerHTML=(p[3]?'<em>'+p[3]+'</em>':'')+'<span><b>'+p[0]+'</b><small>'+p[1]+'</small></span><span class="p">'+p[2]+'</span>';
+      d.onclick=function(){rs[i].checked=true;rs[i].dispatchEvent(new Event('change',{bubbles:true}));rs[i].click();[].forEach.call(box.children,function(c,j){c.classList.toggle('on',j===i)})};box.appendChild(d)});
+    var ci=rs.findIndex(function(r){return r.checked});if(ci<0){ci=1;rs[1].checked=true;}box.children[ci].classList.add('on');
+    [].forEach.call(wrap.children,function(c){c.style.display='none'});wrap.style.overflow='visible';wrap.appendChild(box);
+    var sw=sel.closest('.ladi-element')||sel.parentNode;
+    var ch=document.createElement('div');ch.className='pc-ch';
+    [].slice.call(sel.options).filter(function(o){return o.value}).forEach(function(o){var s=document.createElement('span');s.textContent=o.value;
+      s.onclick=function(){sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));[].forEach.call(ch.children,function(c){c.classList.toggle('on',c===s)})};ch.appendChild(s)});
+    [].forEach.call(sw.children,function(c){c.style.display='none'});sw.style.overflow='visible';sw.appendChild(ch);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
