@@ -2,13 +2,14 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ladipage-rules" content="v2">
 <title>Pemegang Cawan Pintu Kereta Boleh Lipat</title>
 <style>
   :root{--ac:#b4440e;--ac2:#9c3a0b;--dark:#1c1c1c;--ink:#111;--muted:#666;--line:#e8e8e8;--soft:#f6f6f6}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
-  body{background:#e9e9e9;color:var(--ink);font-family:-apple-system,"Inter","Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+  body{background:#fff;color:var(--ink);font-family:-apple-system,"Inter","Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
   .page{max-width:480px;margin:0 auto;background:#fff;overflow:clip}
   img{display:block;width:100%;height:auto}
   h2{font-size:24px;line-height:1.2;font-weight:800;text-align:center;letter-spacing:-.2px}
@@ -23,7 +24,7 @@
   .logo span{color:var(--ac)}
   .hdr a{background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 18px;border-radius:4px}
 
-  .hero{position:relative;background:#7a4a26 url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m01.jpg) center top/100% auto no-repeat;aspect-ratio:750/1288;padding:24px 22px 26px;display:flex;flex-direction:column;color:#fff;text-align:center}
+  .hero{position:relative;background:#7a4a26 url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m01.jpg) center top/100% auto no-repeat;aspect-ratio:750/1288;padding:24px 22px 26px;display:flex;flex-direction:column;color:#fff;text-align:center}
   .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.08) 42%,rgba(0,0,0,0) 60%,rgba(0,0,0,.18) 100%)}
   .hero>*{position:relative}
   .pill{align-self:center;background:#fff;color:#111;font-weight:800;font-size:14px;padding:8px 18px;border-radius:30px}
@@ -284,95 +285,122 @@
   .ckm li{counter-increment:c;position:relative;padding-left:30px;font-size:14px;line-height:1.45;color:#2a2421}
   .ckm li::before{content:counter(c);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#f0682d;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
   .ckm b{color:#1d1d1d}
+
+  .hero .card{font-size:13px!important;padding:10px 8px!important;gap:8px!important}
+  .hero .card svg{width:28px!important;height:28px!important}
+  .tabbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 16px}
+  .tabbar button{background:#333;color:#aaa;border:0;border-radius:6px;padding:11px 4px;font-weight:700;font-size:14px}
+  .tabbar button[aria-selected=true]{background:#fff;color:#111}
+  .pane{display:block!important;position:relative;aspect-ratio:auto!important;padding:0!important;background:none!important}
+  .pane[hidden]{display:none!important}
+  .pane .pbg{position:relative;aspect-ratio:750/1305;background-size:100% auto;background-position:center top;background-repeat:no-repeat;padding:0 22px 30px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+  .pane .pbg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.82) 100%)}
+  .pane .pbg>*{position:relative}
+  .pane::before{display:none}
+  .ctab{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:14px 12px 0;border:0}
+  .ctab button{background:#f1f1f1;color:#333;border:0;border-radius:6px;padding:8px 2px;font-size:12px;font-weight:700}
+  .ctab button[aria-selected=true]{background:#111;color:#fff}
+  .cpanel img{border-radius:10px}
+  .cpanel[hidden]{display:none}
+  .marq{overflow:hidden}
+  .marq [role=marquee]{display:flex;width:max-content;animation:mq 14s linear infinite}
+  .marq [role=marquee] span{margin:0 14px;white-space:nowrap}
+  .f .radio{display:flex;align-items:center;gap:10px;border:1.5px solid #ff9d72;border-radius:12px;padding:10px 12px;font-size:15px}
+  .f .radio input{width:18px;height:18px;accent-color:#f0682d}
+  .f select{width:100%;padding:11px 12px;border:1.5px solid #cfc8c3;border-radius:10px;font:inherit;font-size:16px;background:#fff}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="ann">Promosi terhad | Penghantaran seluruh Malaysia, periksa dulu baru bayar</div>
   <header class="hdr">
-    <div class="hl"><button class="mbtn" id="mb" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">MONNA <span>STORE</span></div></div>
+    <div class="logo">MONNA <span>STORE</span></div>
     <a href="#mua">Beli sekarang</a>
   </header>
-  <div class="drw" id="drw"><div class="bk"></div><nav><button class="x" aria-label="Tutup">×</button><b>Menu</b><a href="#mua">PROMOSI</a><a href="#camket">JAMINAN</a><a href="#hoidap">SOALAN LAZIM</a></nav></div>
 
-  <!-- 1. Hero -->
   <section class="hero">
     <span class="pill">Pemegang cawan pintu kereta boleh lipat</span>
     <h1>Ruang simpanan tambahan, betul-betul di sisi anda</h1>
     <p>Tambah tempat untuk minuman dan barang harian tanpa memenuhkan ruang dalam kereta.</p>
     <div class="cards">
-      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 2 1 7l11 5 11-5-11-5zm0 12.2L3.3 10.3 1 11.3l11 5 11-5-2.3-1L12 14.2zm0 4L3.3 14.3 1 15.3l11 5 11-5-2.3-1L12 18.2z"/></svg>Lebih ruang simpanan</div>
-      <div class="card"><svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg>Mudah ambil, mudah letak</div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 2 1 7l11 5 11-5-11-5zm0 12.2L3.3 10.3 1 11.3l11 5 11-5-2.3-1L12 14.2zm0 4L3.3 14.3 1 15.3l11 5 11-5-2.3-1L12 18.2z"/></svg>Lebih ruang</div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg>Mudah ambil</div>
     </div>
     <a class="btn" href="#mua">Beli sekarang · 2 unit hanya RM69</a>
   </section>
 
-  <!-- 2. Tình huống dùng -->
-  <div class="rail">
-    <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m02.jpg" alt="Cawan kopi pagi"><figcaption>Kopi pagi</figcaption></figure>
-    <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m03.jpg" alt="Botol air ke tempat kerja"><figcaption>Ulang-alik ke tempat kerja</figcaption></figure>
-    <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m04.jpg" alt="Botol termos untuk perjalanan jauh"><figcaption>Perjalanan jauh</figcaption></figure>
+  <div aria-roledescription="carousel">
+    <div class="rail" id="rail-track">
+      <figure aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m02.jpg" alt="Cawan kopi pagi"><figcaption>Kopi pagi</figcaption></figure>
+      <figure aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m03.jpg" alt="Botol air ke tempat kerja"><figcaption>Ulang-alik kerja</figcaption></figure>
+      <figure aria-roledescription="slide"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m04.jpg" alt="Botol termos untuk perjalanan jauh"><figcaption>Perjalanan jauh</figcaption></figure>
+    </div>
   </div>
-  <div class="rnav"><button id="rp" aria-label="Sebelum">‹</button><span class="dd"><i class="on"></i><i></i></span><button id="rn" aria-label="Seterusnya">›</button></div>
+  <div class="rnav"><button type="button" aria-controls="rail-track" data-slide="prev" aria-label="Previous">‹</button><button type="button" aria-controls="rail-track" data-slide="next" aria-label="Next">›</button></div>
 
-  <!-- 3. Vấn đề -->
   <section class="sec">
     <h2>Bila dua tempat cawan tak mencukupi</h2>
     <p class="lead">Tiada ruang kosong, atau botol terlalu besar? Tambah satu tempat betul-betul di mana anda perlukan.</p>
     <div class="pain">
-      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m05.jpg" alt="Tempat cawan dalam kereta sudah penuh"><figcaption><b>Tiada ruang</b><span>Semua tempat cawan sudah penuh.</span></figcaption></figure>
-      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m06.jpg" alt="Botol termos besar tidak muat dalam tempat cawan"><figcaption><b>Terlalu besar, tak muat</b><span>Botol besar perlukan lebih ruang.</span></figcaption></figure>
-      <figure><video src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m07.mp4" poster="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m08.jpg" autoplay muted loop playsinline></video></figure>
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m05.jpg" alt="Tempat cawan dalam kereta sudah penuh"><figcaption><b>Tiada ruang</b><span>Semua tempat cawan sudah penuh.</span></figcaption></figure>
+      <figure><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m06.jpg" alt="Botol termos besar tidak muat"><figcaption><b>Terlalu besar, tak muat</b><span>Botol besar perlukan lebih ruang.</span></figcaption></figure>
+      <figure><video src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m07.mp4" poster="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m08.jpg" autoplay muted loop playsinline></video></figure>
     </div>
   </section>
 
-  <!-- 4. Kích thước -->
-  <section class="sec size" style="padding-top:6px">
+  <section class="sec size" style="padding-top:30px">
     <h2>Luas untuk minuman harian anda</h2>
     <p class="lead">Gelang pemegang yang lebar, muat lebih banyak jenis berbanding tempat cawan asal kereta.</p>
-    <img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m09.jpg" alt="Saiz ketika dilipat dan dibuka, muat pelbagai cawan dan botol">
+    <img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m09.jpg" alt="Saiz ketika dilipat dan dibuka">
   </section>
 
-  <!-- 5. Tabs -->
   <section class="tabs">
-    <div class="tabbar"><button class="on" data-t="t1">Reka bentuk boleh lipat</button><button data-t="t2">Tapak pelbagai guna</button></div>
-    <div class="pane on" id="t1" style="background-image:url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m10.jpg)">
-      <div class="kick">LEBIH RUANG, KURANG SEMAK</div>
-      <h3>Buka hanya bila perlu</h3>
-      <p>Buka untuk letak minuman dan barang; lipat rata semula supaya kereta sentiasa kemas.</p>
-      <ul class="checks"><li>Buka bila perlu</li><li>Mudah dilipat</li><li>Kereta sentiasa kemas</li></ul>
+    <div class="tabbar" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="t1">Boleh lipat</button>
+      <button role="tab" aria-selected="false" aria-controls="t2">Pelbagai guna</button>
     </div>
-    <div class="pane" id="t2" style="background-image:url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m11.jpg)">
-      <div class="kick">SATU TAPAK, PELBAGAI KEGUNAAN</div>
-      <h3>Bukan sekadar pemegang cawan</h3>
-      <p>Dulang di bawah juga boleh letak telefon apabila dipasang di belakang tempat duduk yang sesuai.</p>
-      <ul class="checks"><li>Sokongan kukuh</li><li>Penempatan fleksibel</li><li>Boleh letak telefon</li></ul>
+    <div>
+      <div class="pane" role="tabpanel" id="t1"><div class="pbg" style="background-image:url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m10.jpg)">
+        <div class="kick">LEBIH RUANG, KURANG SEMAK</div>
+        <h3>Buka hanya bila perlu</h3>
+        <p>Buka untuk letak minuman dan barang; lipat rata semula supaya kereta sentiasa kemas.</p>
+        <ul class="checks"><li>Buka bila perlu</li><li>Mudah dilipat</li><li>Kereta sentiasa kemas</li></ul>
+      </div></div>
+      <div class="pane" role="tabpanel" id="t2" hidden><div class="pbg" style="background-image:url(https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m11.jpg)">
+        <div class="kick">SATU TAPAK, PELBAGAI KEGUNAAN</div>
+        <h3>Bukan sekadar pemegang cawan</h3>
+        <p>Dulang di bawah juga boleh letak telefon apabila dipasang di belakang tempat duduk yang sesuai.</p>
+        <ul class="checks"><li>Sokongan kukuh</li><li>Penempatan fleksibel</li><li>Boleh letak telefon</li></ul>
+      </div></div>
     </div>
   </section>
 
-  <!-- 6. Màu -->
   <section style="padding-top:34px">
     <h2>Sepadan dengan dalaman kereta anda</h2>
-    <div class="ctab">
-      <button class="on" data-c="0">Hitam klasik</button><button data-c="1">Coklat kopi</button><button data-c="2">Oren terang</button><button data-c="3">Merah marun</button><button data-c="4">Coklat chestnut</button>
+    <div class="ctab" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="c0">Hitam</button><button role="tab" aria-selected="false" aria-controls="c1">Coklat</button><button role="tab" aria-selected="false" aria-controls="c2">Oren</button><button role="tab" aria-selected="false" aria-controls="c3">Marun</button><button role="tab" aria-selected="false" aria-controls="c4">Chestnut</button>
     </div>
     <div class="cimg">
-      <img class="on" src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m12.jpg" alt="Warna hitam"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m13.jpg" alt="Warna coklat kopi"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m14.jpg" alt="Warna oren"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m15.jpg" alt="Warna merah marun"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m16.jpg" alt="Warna coklat chestnut">
+      <div class="cpanel" role="tabpanel" id="c0"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m12.jpg" alt="Warna hitam"></div>
+      <div class="cpanel" role="tabpanel" id="c1" hidden><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m13.jpg" alt="Warna coklat kopi"></div>
+      <div class="cpanel" role="tabpanel" id="c2" hidden><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m14.jpg" alt="Warna oren"></div>
+      <div class="cpanel" role="tabpanel" id="c3" hidden><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m15.jpg" alt="Warna merah marun"></div>
+      <div class="cpanel" role="tabpanel" id="c4" hidden><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m16.jpg" alt="Warna coklat chestnut"></div>
     </div>
     <div style="padding:4px 16px 0"><a class="btn" href="#mua">Beli lebih, jimat lebih</a></div>
   </section>
 
-  <!-- 7. Lắp đặt -->
   <section style="padding-top:38px">
     <h2>Mudah dipasang, tidak merosakkan kereta</h2>
-    <div class="steps">
-      <div class="step"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m17.jpg" alt="Cari celah pada poket pintu"><div class="bar"><em>01</em><span>Cari kedudukan</span></div></div><p>Pilih celah yang sesuai di kawasan poket simpanan pintu.</p></div>
-      <div class="step"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m18.jpg" alt="Masukkan klip ke dalam celah"><div class="bar"><em>02</em><span>Pasang klip</span></div></div><p>Selitkan klip ke dalam celah sehingga kukuh.</p></div>
-      <div class="step"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m19.jpg" alt="Buka dan letak cawan"><div class="bar"><em>03</em><span>Buka &amp; guna</span></div></div><p>Buka pemegang dan letakkan minuman anda.</p></div>
+    <div aria-roledescription="carousel">
+      <div class="steps" id="steps-track">
+        <div class="step" aria-roledescription="slide"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m17.jpg" alt="Cari celah pada poket pintu"><div class="bar"><em>01</em><span>Cari kedudukan</span></div></div><p>Pilih celah yang sesuai di kawasan poket simpanan pintu.</p></div>
+        <div class="step" aria-roledescription="slide"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m18.jpg" alt="Masukkan klip ke dalam celah"><div class="bar"><em>02</em><span>Pasang klip</span></div></div><p>Selitkan klip ke dalam celah sehingga kukuh.</p></div>
+        <div class="step" aria-roledescription="slide"><div class="ph"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m19.jpg" alt="Buka dan letak cawan"><div class="bar"><em>03</em><span>Buka &amp; guna</span></div></div><p>Buka pemegang dan letakkan minuman anda.</p></div>
+      </div>
     </div>
   </section>
 
-  <!-- 8. Thông số -->
   <section class="spec" style="margin-top:30px">
     <h2>SPESIFIKASI</h2>
     <p class="lead">Butiran lengkap supaya anda yakin untuk membeli.</p>
@@ -382,51 +410,31 @@
       <tr><td>Reka bentuk</td><td>Boleh lipat</td></tr>
       <tr><td>Warna</td><td>Hitam / Coklat / Oren / Merah marun / Coklat chestnut</td></tr>
     </table>
-    <img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m20.jpg" alt="Pemegang cawan ketika dilipat rata">
+    <img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m20.jpg" alt="Pemegang cawan ketika dilipat rata">
   </section>
 
-  <!-- 9. Mua hàng -->
   <section class="buy" id="mua">
     <h2>Semuanya dalam capaian tangan</h2>
-    <div class="marq"><div><span>✔️ Barang sama seperti gambar</span><span>✔️ Periksa dulu baru bayar</span><span>✔️ Hantar seluruh Malaysia</span><span>✔️ Barang sama seperti gambar</span><span>✔️ Periksa dulu baru bayar</span><span>✔️ Hantar seluruh Malaysia</span></div></div>
+    <div class="marq"><div role="marquee"><span>✔️ Barang sama seperti gambar</span><span>✔️ Periksa dulu baru bayar</span><span>✔️ Hantar seluruh Malaysia</span></div></div>
     <div class="pcard">
-      <div class="pimg">
-        <img class="on" src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m21.jpg" alt="Pemegang cawan warna hitam"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m22.jpg" alt="Warna coklat"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m23.jpg" alt="Warna oren"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m24.jpg" alt="Warna coklat chestnut"><img src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/lp-penadah-habuk-ms/pemegang-cawan-ms/m25.jpg" alt="Warna merah">
-      </div>
+      <div class="pimg"><img class="on" src="https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m21.jpg" alt="Pemegang cawan warna hitam"></div>
       <div class="pbody">
-        <div class="ptitle">🚗🥤 Pemegang cawan pintu kereta boleh lipat, mulut lebar, muat cawan, botol & termos</div>
-        <div class="price"><b id="pr">RM69</b><small id="prn">/ 2 unit</small></div>
-        <form class="f" id="f" novalidate>
+        <div class="ptitle">🚗🥤 Pemegang cawan pintu kereta boleh lipat, mulut lebar, muat cawan, botol &amp; termos</div>
+        <div class="price"><b>RM69</b><small>/ 2 unit</small></div>
+        <form class="f" id="f">
           <div class="lbl">Pilih pakej</div>
-          <div class="pk" id="pk">
-            <label><input type="radio" name="goi" value="1 unit" data-q="1" data-p="39"><div class="t"><b>Beli 1 unit</b><small>RM39 / unit</small></div><b class="p">RM39</b></label>
-            <label><input type="radio" name="goi" value="2 unit" data-q="2" data-p="69" checked><div class="t"><b>Beli 2 unit</b><small>RM34.50 / unit</small></div><b class="p">RM69</b></label>
-            <label><em class="hot">PALING JIMAT</em><input type="radio" name="goi" value="4 unit" data-q="4" data-p="119"><div class="t"><b>Beli 4 unit</b><small>RM29.75 / unit</small></div><b class="p">RM119</b></label>
-          </div>
-          <div id="mauBox">
-            <div class="lbl">Warna</div>
-            <div class="chips" id="cc">
-              <label class="chip"><input type="radio" name="mau" value="Hitam" data-i="0"><span>Hitam</span></label>
-              <label class="chip"><input type="radio" name="mau" value="Coklat" data-i="1"><span>Coklat</span></label>
-              <label class="chip"><input type="radio" name="mau" value="Oren" data-i="2"><span>Oren</span></label>
-              <label class="chip"><input type="radio" name="mau" value="Coklat Chestnut" data-i="3"><span>Coklat chestnut</span></label>
-              <label class="chip"><input type="radio" name="mau" value="Merah" data-i="4"><span>Merah</span></label>
-            </div>
-          </div>
-          <div class="two">
-            <div><div class="lbl">Nama penuh</div><input id="fn" placeholder="Ahmad bin Ali" autocomplete="name"></div>
-            <div><div class="lbl">No. telefon</div><input id="fp" type="tel" inputmode="tel" placeholder="01x-xxx xxxx" autocomplete="tel"></div>
-          </div>
-          <div class="lbl">Alamat penghantaran</div>
-          <textarea id="fa" rows="2" placeholder="No. rumah, jalan, taman, poskod, bandar, negeri"></textarea>
-          <div class="lbl">Nota (tidak wajib)</div>
-          <input id="fg" placeholder="Contoh: hantar waktu pejabat">
-          <div class="up" id="up"></div>
-          <div class="sum" id="sum"></div>
+          <label class="radio"><input type="radio" name="pakej" value="1 unit - RM39"> Beli 1 unit · RM39</label>
+          <label class="radio"><input type="radio" name="pakej" value="2 unit - RM69" checked> Beli 2 unit · RM69</label>
+          <label class="radio"><input type="radio" name="pakej" value="4 unit - RM119"> Beli 4 unit · RM119 (PALING JIMAT)</label>
+          <label class="lbl" for="warna">Warna</label>
+          <select id="warna" name="warna"><option value="" disabled selected>Pilih warna</option><option>Hitam</option><option>Coklat</option><option>Oren</option><option>Coklat Chestnut</option><option>Merah</option></select>
+          <label class="lbl" for="fn">Nama penuh</label><input id="fn" name="name" type="text" placeholder="Ahmad bin Ali">
+          <label class="lbl" for="fp">No. telefon</label><input id="fp" name="phone" type="tel" placeholder="01x-xxx xxxx">
+          <label class="lbl" for="fa">Alamat penghantaran</label><textarea id="fa" name="address" rows="2" placeholder="No. rumah, jalan, taman, poskod, bandar, negeri"></textarea>
+          <label class="lbl" for="fg">Nota (tidak wajib)</label><input id="fg" name="note" type="text" placeholder="Contoh: hantar waktu pejabat">
           <button type="submit">TEMPAH SEKARANG · Bayar semasa terima</button>
-          <div class="fnote">Kami akan menghubungi anda untuk mengesahkan pesanan. Terima barang dulu baru bayar (COD).</div>
-          <div class="ok" id="ok">Pratonton: pesanan belum dihantar.</div>
         </form>
+        <div class="fnote">Kami akan menghubungi anda untuk mengesahkan pesanan. Terima barang dulu baru bayar (COD).</div>
         <div class="ckm">
           <div class="ckm-h">📋 Perhatian semasa membuat pesanan</div>
           <ol>
@@ -491,39 +499,9 @@
   </div>
 </div>
 <script>
-  const $=s=>document.querySelectorAll(s), fmt=n=>'RM'+(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
-  $('.tabbar button').forEach(b=>b.onclick=()=>{$('.tabbar button').forEach(x=>x.classList.toggle('on',x===b));$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))});
-  $('.ctab button').forEach(b=>b.onclick=()=>{$('.ctab button').forEach(x=>x.classList.toggle('on',x===b));$('.cimg img').forEach((im,i)=>im.classList.toggle('on',i==b.dataset.c))});
-  $('input[name=mau]').forEach(r=>r.onchange=()=>{$('.pimg img').forEach((im,i)=>im.classList.toggle('on',i==r.dataset.i));clr('mauBox')});
-  const G=[...$('input[name=goi]')];
-  function calc(){const i=G.findIndex(r=>r.checked),r=G[i],p=+r.dataset.p,q=+r.dataset.q;
-    document.getElementById('pr').textContent=fmt(p);document.getElementById('prn').textContent='/ '+q+' unit';
-    document.getElementById('sum').innerHTML='<div><span>Pakej '+q+' unit</span><span>'+fmt(p)+'</span></div><div class="tot"><span>Jumlah bayaran</span><span>'+fmt(p)+'</span></div>';
-    const u=document.getElementById('up'),n=G[i+1];
-    if(n){const nq=+n.dataset.q,np=+n.dataset.p;u.innerHTML='💡 Tambah <b>'+fmt(np-p)+'</b> sahaja untuk dapat <b>'+nq+' unit</b>, hanya '+fmt(np/nq)+' / unit.';u.className='up on'}else u.className='up'}
-  G.forEach(r=>r.onchange=calc);calc();
-  function clr(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('bad','vbad');const e=el.parentNode.querySelector('.err[data-for='+id+']');if(e)e.remove()}
-  function err(id,m){const el=document.getElementById(id);el.classList.add(id==='mauBox'?'vbad':'bad');const d=document.createElement('div');d.className='err';d.dataset.for=id;d.textContent=m;el.after(d)}
-  ['fn','fp','fa'].forEach(id=>document.getElementById(id).addEventListener('input',()=>clr(id)));
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();
-    ['mauBox','fn','fp','fa'].forEach(clr);document.getElementById('ok').style.display='none';
-    const v=id=>document.getElementById(id).value.trim(),bad=[];
-    if(!document.querySelector('input[name=mau]:checked'))bad.push(['mauBox','Sila pilih warna']);
-    if(!v('fn'))bad.push(['fn','Sila masukkan nama penuh']);
-    if(!/^(?:60|0)1\d{8,9}$/.test(v('fp').replace(/\D/g,'')))bad.push(['fp','No. telefon tidak sah (cth: 012-345 6789)']);
-    if(!v('fa'))bad.push(['fa','Sila masukkan alamat penghantaran']);
-    if(bad.length){bad.forEach(x=>err(x[0],x[1]));document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
-    document.getElementById('ok').style.display='block'};
-  const drw=document.getElementById('drw');document.getElementById('mb').onclick=()=>drw.classList.add('on');drw.querySelectorAll('.bk,.x,a').forEach(e=>e.addEventListener('click',()=>drw.classList.remove('on')));
-  const rl=document.querySelector('.rail'),rp=document.getElementById('rp'),rn=document.getElementById('rn'),rd=[...document.querySelectorAll('.rnav i')];
-  const rs=()=>{const m=rl.scrollWidth-rl.clientWidth,at=rl.scrollLeft>m/2;rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft>m-4;rd.forEach((d,i)=>d.classList.toggle('on',i===(at?1:0)))};
-  rl.addEventListener('scroll',rs);rp.onclick=()=>rl.scrollBy({left:-rl.clientWidth,behavior:'smooth'});rn.onclick=()=>rl.scrollBy({left:rl.clientWidth,behavior:'smooth'});rs();
-  
-  (function(){const ps=[...document.querySelectorAll('.mdk-ot p')],ds=[...document.querySelectorAll('.mdk-dots i')];let k=0;
-    setInterval(()=>{const o=ps[k];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),450);k=(k+1)%ps.length;ps[k].classList.add('on');ds.forEach((d,j)=>d.classList.toggle('on',j===k))},3000);
-    const dk=document.getElementById('mdock'),buy=document.getElementById('mua');
-    new IntersectionObserver(e=>{dk.style.transition='opacity .3s';dk.style.opacity=e[0].isIntersecting?'0':'1';dk.style.pointerEvents=e[0].isIntersecting?'none':''},{threshold:.15}).observe(buy.querySelector('form'));
-  })();
+document.querySelectorAll('[role=tablist]').forEach(tl=>{const bs=[...tl.querySelectorAll('[role=tab]')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
+document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.getAttribute('aria-controls'));t.scrollBy({left:(b.dataset.slide==='next'?1:-1)*t.clientWidth,behavior:'smooth'})});
+(function(){const ps=[...document.querySelectorAll('.mdk-ot p')],ds=[...document.querySelectorAll('.mdk-dots i')];let k=0;setInterval(()=>{ps[k].classList.remove('on');k=(k+1)%ps.length;ps[k].classList.add('on');ds.forEach((d,j)=>d.classList.toggle('on',j===k))},3000)})();
 </script>
 </body>
 </html>
