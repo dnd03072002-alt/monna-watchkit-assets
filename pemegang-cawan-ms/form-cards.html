@@ -34,3 +34,22 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
+
+<script>
+(function(){
+  function fx(){
+    var ps=[].slice.call(document.querySelectorAll('.ladi-paragraph'));
+    var by=function(re){return ps.filter(function(p){return re.test(p.textContent)})[0]};
+    var a=by(/^\s*•?\s*Pastikan maklumat/),b=by(/^\s*•?\s*Pesanan akan dihantar/),n=by(/^\s*Nota:\s*$/);
+    if(!a){return setTimeout(fx,300);}
+    a.innerHTML='Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.';
+    if(b)b.innerHTML='Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).';
+    if(n){var ea=a.closest('.ladi-element'),en=n.closest('.ladi-element');
+      en.style.left=ea.style.left||getComputedStyle(ea).left;en.style.width=getComputedStyle(ea).width;
+      n.innerHTML='<b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.';
+      [/^\s*Penghantaran ke\s*$/,/^\s*kawasan Malaysia Timur/,/^\s*mungkin mengambil masa/].forEach(function(re){var p=by(re);if(p)p.closest('.ladi-element').style.display='none'});}
+    [a,b,n].forEach(function(p){if(p){p.querySelectorAll('b').forEach(function(x){x.style.cssText='font-weight:700;color:#1d1d1d'})}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx);else fx();
+})();
+</script>
