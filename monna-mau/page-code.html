@@ -403,3 +403,36 @@ document.addEventListener('click',function(e){
   },250);
 })();
 </script>
+<style>
+/* Thanh ghim dưới: chữ ưu đãi đổi lần lượt như trang Giá để cốc */
+.mn-rot{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease,transform .35s ease}
+.mn-rot.mn-out{opacity:0;transform:translateY(-6px)}
+.mn-rot.mn-in{opacity:0;transform:translateY(6px);transition:none}
+</style>
+<script>
+(function(){
+  /* 4 dòng ưu đãi, mỗi dòng 3 giây: dòng đậm + dòng nhỏ */
+  var L=[["Terima dulu baru bayar","Periksa barang sebelum membayar"],
+         ["Hantar seluruh Malaysia","Pilih pakej dan warna"],
+         ["1 Unit RM29","Caj pos RM5 · Sabah/Sarawak RM10"],
+         ["2 Unit RM59 · 3 Unit RM69","Penghantaran percuma"]];
+  var tries=0;
+  function go(){
+    var ps=[].slice.call(document.querySelectorAll('.ladi-section .ladi-paragraph'));
+    var t=function(e){return (e.textContent||'').replace(/\s+/g,' ').trim();};
+    var a=ps.filter(function(e){return t(e)===L[0][0];})[0],b=ps.filter(function(e){return t(e)===L[0][1];})[0];
+    if(!a||!b){if(tries++<40)setTimeout(go,250);return;}
+    if(a.getAttribute('data-mn-rot'))return;a.setAttribute('data-mn-rot','1');
+    [a,b].forEach(function(e){e.classList.add('mn-rot');});
+    var k=0;
+    setInterval(function(){
+      [a,b].forEach(function(e){e.classList.add('mn-out');});
+      setTimeout(function(){
+        k=(k+1)%L.length;a.textContent=L[k][0];b.textContent=L[k][1];
+        [a,b].forEach(function(e){e.classList.remove('mn-out');e.classList.add('mn-in');void e.offsetWidth;e.classList.remove('mn-in');});
+      },350);
+    },3000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
