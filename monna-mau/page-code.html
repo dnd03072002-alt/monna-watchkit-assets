@@ -203,7 +203,7 @@
     if(T){var CG=T.parentElement&&T.parentElement.closest('.ladi-element');var cgTop=CG?top(CG):0;px(T,'top',g-cgTop);bottom=g+T.offsetHeight+18;
       if(CG){px(CG,'height',bottom-cgTop);[].slice.call((CG.querySelector(':scope>.ladi-group')||CG).children).forEach(function(c){if(/^BOX\d+$/.test(c.id)&&c.offsetHeight>300)px(c,'height',bottom-cgTop);});
         var OG=CG.parentElement&&CG.parentElement.closest('.ladi-element');if(OG)px(OG,'height',bottom-top(OG));}}
-    px(S,'height',bottom+29);
+    px(S,'height',(CK||T)?bottom+29:fTop+nh+14);
   }
   function kpErr(id,m){var el=$(id);if(!el)return;el.classList.add('kp-bad');var d=document.createElement('div');d.className='kp-err';d.setAttribute('data-for',id);d.textContent=m;d.style.order=getComputedStyle(el).order;el.parentNode.insertBefore(d,el.nextSibling);setTimeout(fit,30);}
   function kpClr(id){[].slice.call(document.querySelectorAll(id?'.kp-err[data-for='+id+']':'.kp-err')).forEach(function(d){d.parentNode.removeChild(d);});[].slice.call(document.querySelectorAll(id?'#'+id:'.kp-bad')).forEach(function(el){el.classList.remove('kp-bad');});setTimeout(fit,30);}
@@ -292,6 +292,8 @@ document.addEventListener('click',function(e){
 </script>
 <style>
 #FORM2{width:368px!important}
+/* Form đặt hàng: căn giữa (nội dung 32–388 trên khung 420) */
+#SECTION6>.ladi-container>#FORM2{left:28px!important}
 #FORM2>.ladi-form{padding-left:4px!important}
 .kp-ck-old{pointer-events:none}
 .kp-ck-old [id^=BUTTON]{display:none!important}
