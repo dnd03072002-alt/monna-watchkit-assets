@@ -1,0 +1,102 @@
+{
+ "ids": {
+  "form": "FORM4",
+  "section": "SECTION18",
+  "pakej": "FORM_ITEM12",
+  "name": "FORM_ITEM13",
+  "phone": "FORM_ITEM14",
+  "address": "FORM_ITEM15",
+  "postcode": "FORM_ITEM16",
+  "warna": "FORM_ITEM17",
+  "kosong": "FORM_ITEM18",
+  "product": "FORM_ITEM19",
+  "addr_group": "FORM_ITEM20",
+  "nota": "FORM_ITEM21",
+  "cod": "PARAGRAPH57",
+  "l_pakej": "PARAGRAPH58",
+  "l_name": "PARAGRAPH59",
+  "l_phone": "PARAGRAPH60",
+  "l_alamat": "PARAGRAPH61",
+  "l_negeri": "PARAGRAPH62",
+  "l_poskod": "PARAGRAPH63",
+  "l_cajpos": "PARAGRAPH64",
+  "l_nota": "PARAGRAPH65",
+  "button": "BUTTON4",
+  "card_box": "BOX5",
+  "card_group": "GROUP4",
+  "bg_box": "GROUP3",
+  "dock_section": "SECTION73",
+  "dock_group": "GROUP74"
+ },
+ "product": "Pen Concealer Hello ya",
+ "unit_word": "Unit|unit",
+ "packages": [
+  {
+   "val": "1 Unit",
+   "n": "1 unit",
+   "sub": "Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",
+   "price": 29,
+   "west": 5,
+   "east": 10
+  },
+  {
+   "val": "2 Unit",
+   "n": "2 unit",
+   "sub": "Penghantaran PERCUMA",
+   "price": 59,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING LARIS"
+  },
+  {
+   "val": "3 Unit",
+   "n": "3 unit",
+   "sub": "Penghantaran PERCUMA · RM23/unit",
+   "price": 69,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING JIMAT"
+  }
+ ],
+ "default": 1,
+ "button": "SAHKAN TEMPAHAN",
+ "offers": [
+  [
+   "2 Unit RM59",
+   "Penghantaran PERCUMA"
+  ],
+  [
+   "3 Unit RM69",
+   "Penghantaran PERCUMA · RM23/unit"
+  ],
+  [
+   "1 Unit RM29",
+   "+ RM5 penghantaran (Sabah/Sarawak RM10)"
+  ],
+  [
+   "Bayar semasa terima",
+   "COD · 4 warna untuk dipilih"
+  ]
+ ],
+ "thumb": "https://w.ladicdn.com/ladisales/15965/hello-ya-01-20261215072102504-SZhYW.jpg",
+ "variants": [
+  {
+   "field": "warna",
+   "label": "Warna",
+   "options": [
+    "01 Warna Kulit",
+    "02 Jingga Merah Jambu",
+    "03 Hijau Zaitun",
+    "04 Jingga Bata"
+   ]
+  }
+ ],
+ "layout": "order_section",
+ "dock": true,
+ "theme": {
+  "primary": "#6b3f2e",
+  "primary_light": "#f6ece6",
+  "accent": "#d9774a",
+  "accent_dark": "#b25d36"
+ }
+}
