@@ -220,7 +220,7 @@
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value)setState(g);last='';calc();});}
     if(!radios().some(function(r){return r.checked;}))pick(1);
     document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#BUTTON2');if(!b)return;
-      var nm=q('#FORM2 input[name=name]'),ph=q('#FORM2 input[name=phone]'),ad=q('#FORM2 textarea[name=address]'),st=stateSel(),c=city(),errs=[];
+      var nm=q('#FORM2 input[name=name]'),ph=q('#FORM2 input[name=phone]'),ad=(q('#FORM2 [name=address]')||q('#FORM2 textarea[name=message]')),st=stateSel(),c=city(),errs=[];
       if(!nm||!nm.value.trim())errs.push(['FORM_ITEM3','Sila isi nama anda']);
       if(!ph||ph.value.replace(/\D/g,'').length<9)errs.push(['FORM_ITEM4','Sila isi no. telefon yang betul (contoh: 012-345 6789)']);
       if(!ad||!ad.value.trim())errs.push(['FORM_ITEM5','Sila isi alamat penghantaran']);
