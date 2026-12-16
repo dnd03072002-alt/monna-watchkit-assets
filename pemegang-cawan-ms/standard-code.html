@@ -181,7 +181,7 @@
     var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
     var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.val+' ('+p.n+')</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
     var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
-    radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Pemegang cawan pintu kereta boleh lipat|'+q2.val+': RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
+    radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Pemegang cawan pintu kereta boleh lipat: RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
     setTimeout(fit,30);
   }
   function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}

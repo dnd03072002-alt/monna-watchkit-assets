@@ -22,6 +22,7 @@ chạy tools/detect_form_ids.js để lấy "ids", rồi viết config như tool
 }
 Giá trị gói gửi lên sheet: "<qty> <unit> <product>|<qty> <unit>: RM<giá> + RM<ship> Shipping fee" (ship theo bang,
 Sabah/Sarawak/Labuan = east) hoặc "... + Free shipping".
+Thêm "pakej_plain": true để bỏ phần "|<qty> <unit>": "<qty> <unit> <product>: RM<giá> + RM<ship> Shipping fee".
 
 Chuẩn cũ (trang Roda/Giá để cốc, tên dữ liệu pakej/message/warna/nota/postcode): thêm "template":"roda".
 """
@@ -61,6 +62,8 @@ def standard(cfg):
     s=must_replace(s,"return r.checked;}))pick(1);","return r.checked;}))pick(%d);"%d)
     s=s.replace("e.preventDefault();pick(1);toForm();","e.preventDefault();pick(%d);toForm();"%d)
     s=must_replace(s,"q2.val+' Pemegang cawan pintu kereta boleh lipat|'","q2.val+' "+cfg['product'].replace('\\','\\\\').replace("'","\\'")+"|'")
+    if cfg.get('pakej_plain'):  # cột D dạng "<qty> <unit> <product>: RM<giá> + RM<ship> Shipping fee", không có "|"
+        s=must_replace(s,"|'+q2.val+': RM'",": RM'")
     prices='['+','.join("'RM%s'"%p['price'] for p in pk)+']'
     s=must_replace(s,"['RM29','RM59','RM69']",prices,2)
     words=sorted({unit,unit.lower(),unit.upper(),unit.capitalize()})
