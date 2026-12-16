@@ -84,36 +84,39 @@
 })();
 </script>
 <style>
-/* Thanh ghim dưới: chữ ưu đãi đổi lần lượt như trang Giá để cốc */
-.mn-rot{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease,transform .35s ease}
-.mn-rot.mn-out{opacity:0;transform:translateY(-6px)}
-.mn-rot.mn-in{opacity:0;transform:translateY(6px);transition:none}
+/* Thanh ghim dưới chạy như trang Giá để cốc: vạch sáng chạy trên đầu, 4 dòng ưu đãi đổi mỗi 3 giây, chấm chỉ dòng đang hiện, ẩn khi form đang hiện */
+#SECTION56 #BOX58>.ladi-box{overflow:hidden}
+#SECTION56 #BOX58>.ladi-box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:4;pointer-events:none;background:linear-gradient(90deg,#b54312,#f0682d,#ffd23f,#b54312);background-size:300% 100%;animation:mnDockShine 4s linear infinite}
+@keyframes mnDockShine{to{background-position:300% 0}}
+#SECTION56 #PARAGRAPH62,#SECTION56 #PARAGRAPH63{width:240px!important}
+#SECTION56 #PARAGRAPH62 .ladi-paragraph,#SECTION56 #PARAGRAPH63 .ladi-paragraph{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#SECTION56 .mn-in{animation:mnDockIn .4s ease both}
+@keyframes mnDockIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+#SECTION56 .mn-dot{position:absolute;top:19px;height:5px;border-radius:3px;background:#e2d8d2;transition:background-color .3s,width .3s,left .3s;z-index:5}
+#SECTION56 .mn-dot.on{background:#f0682d}
+#SECTION56{transition:opacity .25s}
+#SECTION56.dock-off{opacity:0;visibility:hidden;pointer-events:none}
 </style>
 <script>
 (function(){
-  /* 4 dòng ưu đãi, mỗi dòng 3 giây: dòng đậm + dòng nhỏ */
-  var L=[["Terima dulu baru bayar","Periksa barang sebelum membayar"],
-         ["Hantar seluruh Malaysia","Pilih pakej dan warna"],
-         ["1 Unit RM29","Caj pos RM5 · Sabah/Sarawak RM10"],
-         ["2 Unit RM59 · 3 Unit RM69","Penghantaran percuma"]];
-  var tries=0;
-  function go(){
-    var secs=[].slice.call(document.querySelectorAll('.ladi-section')).filter(function(s){return s.id==='SECTION56'||s.getAttribute('data-sticky')==='true'||getComputedStyle(s).position==='fixed';});
-    var ps=[];secs.forEach(function(s){ps=ps.concat([].slice.call(s.querySelectorAll('.ladi-paragraph')));});
-    var t=function(e){return (e.textContent||'').replace(/\s+/g,' ').trim();};
-    var a=ps.filter(function(e){return t(e)===L[0][0];})[0],b=ps.filter(function(e){return t(e)===L[0][1];})[0];
-    if(!a||!b){if(tries++<40)setTimeout(go,250);return;}
-    if(a.getAttribute('data-mn-rot'))return;a.setAttribute('data-mn-rot','1');
-    [a,b].forEach(function(e){e.classList.add('mn-rot');});
-    var k=0;
-    setInterval(function(){
-      [a,b].forEach(function(e){e.classList.add('mn-out');});
-      setTimeout(function(){
-        k=(k+1)%L.length;a.textContent=L[k][0];b.textContent=L[k][1];
-        [a,b].forEach(function(e){e.classList.remove('mn-out');e.classList.add('mn-in');void e.offsetWidth;e.classList.remove('mn-in');});
-      },350);
-    },3000);
+  var slides=[["1 Unit RM29","Caj pos RM5 · Sabah/Sarawak RM10"],
+              ["2 Unit RM59 · 3 Unit RM69","Penghantaran percuma"],
+              ["Terima dulu baru bayar","Periksa barang sebelum membayar"],
+              ["Hantar seluruh Malaysia","Pilih pakej dan warna"]];
+  function init(){
+    var d=document.getElementById('SECTION56'),f=document.getElementById('FORM2');if(!d||!f||d.getAttribute('data-mn-dock'))return;
+    var a=d.querySelector('#PARAGRAPH62 .ladi-paragraph'),b=d.querySelector('#PARAGRAPH63 .ladi-paragraph'),grp=d.querySelector('#GROUP57>.ladi-group');if(!a||!b||!grp)return;
+    d.setAttribute('data-mn-dock','1');
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,i=0;
+    var dots=slides.map(function(){var g=document.createElement('div');g.className='mn-dot';grp.appendChild(g);return g;});
+    function draw(){
+      [a,b].forEach(function(e,j){e.textContent=slides[i][j];var p=e.parentElement;p.classList.remove('mn-in');if(!reduce){void p.offsetWidth;p.classList.add('mn-in');}});
+      var x=129;dots.forEach(function(g,j){var w=j===i?14:5;g.style.left=x+'px';g.style.width=w+'px';g.classList.toggle('on',j===i);x+=w+3;});
+    }
+    draw();if(!reduce)setInterval(function(){i=(i+1)%slides.length;draw();},3000);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(h){d.classList.toggle('dock-off',h[0].isIntersecting);},{threshold:.15}).observe(f);
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  window.addEventListener('load',init);
 })();
 </script>
