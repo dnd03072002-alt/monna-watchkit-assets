@@ -1,0 +1,13 @@
+{"ids":{"form":"FORM2","section":"SECTION6","pakej":"FORM_ITEM2","name":"FORM_ITEM3","phone":"FORM_ITEM4","address":"FORM_ITEM5","postcode":"FORM_ITEM6","warna":"FORM_ITEM7","kosong":"FORM_ITEM8","product":"FORM_ITEM9","addr_group":"FORM_ITEM10","nota":"FORM_ITEM11","cod":"PARAGRAPH5","l_pakej":"PARAGRAPH7","l_name":"PARAGRAPH9","l_phone":"PARAGRAPH10","l_alamat":"PARAGRAPH12","l_negeri":"PARAGRAPH13","l_poskod":"PARAGRAPH15","l_cajpos":"PARAGRAPH16","l_nota":"PARAGRAPH17","button":"BUTTON2","bg_box":"BOX3","card_box":"BOX4","card_group":"GROUP3","dock_section":"SECTION234","dock_group":"GROUP236"},
+ "product":"Pemegang cawan pintu kereta boleh lipat",
+ "unit_word":"unit|PCS|pcs",
+ "packages":[{"val":"2 PCS","n":"2 unit","sub":"+ pos RM5 / RM10 (Sabah, Sarawak)","price":29,"west":5,"east":10},
+  {"val":"4 PCS","n":"4 unit","sub":"Pos PERCUMA · RM14.75 seunit","price":59,"west":0,"east":0},
+  {"val":"6 PCS","n":"6 unit","sub":"Pos PERCUMA · RM11.50 seunit","price":69,"west":0,"east":0,"hot":"PALING JIMAT"}],
+ "default":1,
+ "button":"TEMPAH SEKARANG",
+ "cod":"Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).",
+ "offers":[["4 PCS RM59 · Pos PERCUMA","Hanya RM14.75 seunit"],["6 PCS RM69 · Paling jimat","RM11.50 seunit, pos PERCUMA"],["Terima dulu baru bayar","Periksa barang sebelum membayar"],["Penghantaran seluruh Malaysia","Pesanan sampai dalam 2–5 hari bekerja"]],
+ "thumb":"https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m26.jpg",
+ "variants":[{"field":"warna","label":"Warna","options":["Hitam","Coklat","Oren","Coklat Chestnut","Merah"]}],
+ "theme":{"primary":"#b4440e","primary_light":"#fbefe8","accent":"#f0682d","accent_dark":"#b84a1a","accent_2":"#f6833f","accent_3":"#ff9d72"}}

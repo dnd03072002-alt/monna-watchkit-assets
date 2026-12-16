@@ -1,0 +1,20 @@
+<style>
+#BOX3{background:#fbefe8!important}
+#FORM2>.ladi-form>.kp-ckm{grid-column:1/-1;order:9999;margin:12px 12.75px 4px 0;background:#fff6f1;border:1.5px dashed #f5a47c;border-radius:12px;padding:12px 14px;font-family:inherit}
+.kp-ckm-h{font-weight:800;font-size:15px;color:#b54312;margin:0 0 8px}
+.kp-ckm ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kp-ckm li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2a2421}
+.kp-ckm li i{flex:none;width:21px;height:21px;border-radius:50%;background:#f0682d;color:#fff;font-size:12px;font-weight:800;font-style:normal;display:inline-flex;align-items:center;justify-content:center}
+.kp-ckm b{color:#1d1d1d}
+</style>
+<script>
+(function(){
+  var CK='<p class="kp-ckm-h">📋 Perhatian semasa membuat pesanan</p><ol><li><i>1</i><span>Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.</span></li><li><i>2</i><span>Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).</span></li><li><i>3</i><span><b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.</span></li></ol>';
+  var n=0;(function add(){var f=document.getElementById('FORM2'),fm=f&&f.querySelector('.ladi-form');
+    if(!fm||!f.getAttribute('data-kp')){if(n++<60)setTimeout(add,250);return;}
+    if(!fm.querySelector('.kp-ckm')){var d=document.createElement('div');d.className='kp-ckm';d.innerHTML=CK;fm.appendChild(d);}})();
+  var CTA=['BUTTON3','BUTTON15','BUTTON70','BUTTON196'];
+  document.addEventListener('click',function(e){var t=e.target,b=t&&t.closest&&t.closest(CTA.map(function(i){return '#'+i;}).join(','));if(!b)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var s=document.getElementById('SECTION6');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},true);
+})();
+</script>
