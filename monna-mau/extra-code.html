@@ -98,7 +98,8 @@
          ["2 Unit RM59 · 3 Unit RM69","Penghantaran percuma"]];
   var tries=0;
   function go(){
-    var ps=[].slice.call(document.querySelectorAll('.ladi-section .ladi-paragraph'));
+    var secs=[].slice.call(document.querySelectorAll('.ladi-section')).filter(function(s){return s.id==='SECTION56'||s.getAttribute('data-sticky')==='true'||getComputedStyle(s).position==='fixed';});
+    var ps=[];secs.forEach(function(s){ps=ps.concat([].slice.call(s.querySelectorAll('.ladi-paragraph')));});
     var t=function(e){return (e.textContent||'').replace(/\s+/g,' ').trim();};
     var a=ps.filter(function(e){return t(e)===L[0][0];})[0],b=ps.filter(function(e){return t(e)===L[0][1];})[0];
     if(!a||!b){if(tries++<40)setTimeout(go,250);return;}
