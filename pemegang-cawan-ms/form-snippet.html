@@ -141,7 +141,7 @@
 <script>
 (function(){
   var VARIANTS=[{"field": "warna", "label": "Warna", "options": ["Hitam", "Coklat", "Oren", "Coklat Chestnut", "Merah"]}]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
-  var PK=[{val:"2 PCS",n:"2 unit",sub:"+ pos RM5 / RM10 (Sabah, Sarawak)",price:29,west:5,east:10},{val:"4 PCS",n:"4 unit",sub:"Pos PERCUMA · RM14.75 seunit",price:59,west:0,east:0},{val:"6 PCS",n:"6 unit",sub:"Pos PERCUMA · RM11.50 seunit",price:69,west:0,east:0,hot:"PALING JIMAT"}];
+  var PK=[{val:"2 Unit",n:"2 unit",sub:"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",price:29,west:5,east:10},{val:"4 Unit",n:"4 unit",sub:"Penghantaran PERCUMA · RM14.75/unit",price:59,west:0,east:0,hot:"PALING LARIS"},{val:"6 Unit",n:"6 unit",sub:"Penghantaran PERCUMA · RM11.50/unit",price:69,west:0,east:0,hot:"PALING JIMAT"}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
   function q(s){return document.querySelector(s);}
@@ -192,9 +192,9 @@
   function build(){
     var f=$('FORM2');if(!f||f.getAttribute('data-kp'))return;f.setAttribute('data-kp','1');
     var fm=f.querySelector('.ladi-form');
-    radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.val+' · '+p.n+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
+    radios().forEach(function(r,i){var it=r.closest('.ladi-form-checkbox-item'),sp=it&&it.querySelector('span'),p=PK[i];if(sp&&p)sp.innerHTML=(p.hot?'<em class="kp-hot">'+p.hot+'</em>':'')+'<div class="kp-t"><b>'+p.val+'</b><small>'+p.sub+'</small></div><b class="kp-p">RM'+p.price+'</b>';
       if(it)it.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);},true);});
-    [['PARAGRAPH7','Pilih pakej'],['PARAGRAPH9','Nama'],['PARAGRAPH10','No. telefon'],['PARAGRAPH13','Negeri & bandar'],['PARAGRAPH12','Alamat penghantaran'],['PARAGRAPH15','Poskod'],['PARAGRAPH17','Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON2'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='TEMPAH SEKARANG';var cd=$('PARAGRAPH5'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).';
+    [['PARAGRAPH7','Pilih pakej'],['PARAGRAPH9','Nama'],['PARAGRAPH10','No. telefon'],['PARAGRAPH13','Negeri & bandar'],['PARAGRAPH12','Alamat penghantaran'],['PARAGRAPH15','Poskod'],['PARAGRAPH17','Nota (pilihan)']].forEach(function(x){var e=$(x[0]),d=e&&e.querySelector('.ladi-paragraph');if(d)d.textContent=x[1];});var bt=$('BUTTON2'),bh=bt&&bt.querySelector('.ladi-headline');if(bh)bh.textContent='SAHKAN TEMPAHAN';var cd=$('PARAGRAPH5'),cp=cd&&cd.querySelector('.ladi-paragraph');if(cp)cp.textContent='Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).';
     var pkEl=$('FORM_ITEM2'),after=pkEl;VARIANTS.forEach(function(v){var inp=q('#FORM2 input[name='+v.field+']');if(!inp||!pkEl)return;var b=document.createElement('div');b.className='kp-var';b.setAttribute('data-f',v.field);b.innerHTML='<p class="kp-var-l">'+v.label+'</p><div class="kp-chips">'+v.options.map(function(o){return '<button type="button" class="kp-chip">'+o+'</button>';}).join('')+'</div>';pkEl.parentNode.insertBefore(b,after.nextSibling);after=b;
       [].forEach.call(b.querySelectorAll('.kp-chip'),function(c){c.addEventListener('click',function(e){e.preventDefault();[].forEach.call(b.querySelectorAll('.kp-chip'),function(z){z.classList.toggle('on',z===c);});inp.value=c.textContent;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));b.classList.remove('kp-vbad');setTimeout(fit,30);});});});
     var x=document.createElement('div');x.className='kp-extra';x.innerHTML='<p class="kp-hint"></p><div class="kp-region"></div><div class="kp-up"></div><div class="kp-sum"></div>';fm.appendChild(x);
@@ -244,7 +244,7 @@
 </style>
 <script>
 (function(){
-var OFFERS=[["4 PCS RM59 · Pos PERCUMA", "Hanya RM14.75 seunit"], ["6 PCS RM69 · Paling jimat", "RM11.50 seunit, pos PERCUMA"], ["Terima dulu baru bayar", "Periksa barang sebelum membayar"], ["Penghantaran seluruh Malaysia", "Pesanan sampai dalam 2–5 hari bekerja"]];
+var OFFERS=[["4 Unit RM59", "Penghantaran PERCUMA"], ["6 Unit RM69", "Penghantaran PERCUMA · RM11.50/unit"], ["2 Unit RM29", "+ RM5 penghantaran (Sabah/Sarawak RM10)"], ["Bayar semasa terima", "COD · 5 warna untuk dipilih"]];
 var IMG='https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m26.jpg';
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
