@@ -52,3 +52,31 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mq);else mq();
 })();
 </script>
+<style>
+/* Form: mọi khung ô dùng chung một viền 1.5px và bo góc 12px */
+#FORM2 .ladi-form-item-background{border:1.5px solid #b9c2bb!important;border-radius:12px!important}
+#FORM2 #FORM_ITEM10 .ladi-form-item{border:1.5px solid #b9c2bb!important;border-radius:12px!important}
+#FORM2 #FORM_ITEM10 select[name=district]{border-left:1.5px solid #b9c2bb!important}
+#FORM2 #FORM_ITEM10.kp-bad .ladi-form-item{border-color:#b42318!important}
+#FORM2 #FORM_ITEM2 .ladi-form-checkbox-item{border:1.5px solid #b9c2bb!important;border-radius:12px!important}
+#FORM2 #FORM_ITEM2 .ladi-form-checkbox-item.on{border:1.5px solid #b4440e!important;box-shadow:0 0 0 1px #b4440e!important}
+#FORM2 .kp-sum{border-width:1.5px!important;border-radius:12px!important}
+/* Chip màu: gọn, nối hàng, có chấm màu trước tên */
+#FORM2 .kp-chips{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#FORM2 .kp-chip{width:auto!important;min-height:32px!important;display:inline-flex!important;align-items:center;gap:6px;padding:5px 11px 5px 7px!important;border:1.5px solid #b9c2bb!important;border-radius:12px!important;font-size:13.5px!important}
+#FORM2 .kp-chip.on{border:1.5px solid #b4440e!important;box-shadow:0 0 0 1px #b4440e!important}
+#FORM2 .kp-vbad .kp-chip{border-color:#b42318!important}
+.mn-sw{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);pointer-events:none}
+</style>
+<script>
+(function(){
+  /* Chấm màu cạnh tên màu */
+  var MAU={'hitam':'#1c1c1c','coklat':'#7a4a2a','oren':'#f2852b','coklat chestnut':'#954535','merah':'#c8262c','putih':'#ffffff','biru':'#2a5bd7','hijau':'#2e8b57','kuning':'#f5c518','pink':'#f48fb1','merah jambu':'#f48fb1','ungu':'#7b4bb7','kelabu':'#8d8d8d','emas':'#c9a227','perak':'#c0c0c0','krim':'#f3e5c8','beige':'#e3d1b0'};
+  var n=0,t=setInterval(function(){
+    var cs=document.querySelectorAll('#FORM2 .kp-var[data-f=warna] .kp-chip');
+    if(cs.length||++n>60){clearInterval(t);
+      [].forEach.call(cs,function(c){if(c.querySelector('.mn-sw'))return;var k=c.textContent.trim().toLowerCase();if(!MAU[k])return;var i=document.createElement('i');i.className='mn-sw';i.style.background=MAU[k];c.insertBefore(i,c.firstChild);});
+    }
+  },250);
+})();
+</script>
