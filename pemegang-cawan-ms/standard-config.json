@@ -8,7 +8,6 @@
   "phone": "FORM_ITEM24",
   "postcode": "FORM_ITEM25",
   "warna": "FORM_ITEM26",
-  "kosong": "FORM_ITEM27",
   "product": "FORM_ITEM28",
   "addr_group": "FORM_ITEM29",
   "nota": "FORM_ITEM30",
@@ -99,6 +98,5 @@
   "accent_dark": "#b84a1a",
   "accent_2": "#f6833f",
   "accent_3": "#ff9d72"
- },
- "pakej_plain": true
+ }
 }

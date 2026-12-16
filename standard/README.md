@@ -21,4 +21,6 @@ SECTION6 (form FORM2), SECTION3 (khung Perhatian), SECTION4 (2 dòng tin cậy),
 | 7 | Tên SP | Tên sản phẩm (ẩn, giá trị mặc định) | K |
 | 8 | note_2 | Nota (không bắt buộc) | L |
 | 9 | form_item1425 | Poskod (không bắt buộc) | M |
-| 10 | kosong | ẩn, trống; = Size nếu sản phẩm có size | N |
+
+Không có ô ẩn để trống (kosong). Sau cột M là các cột tự động: N = URL trang, O–S = UTM (5 cột), T = IP, U = mã form.
+Bố cục này lấy theo sheet Bút kẻ mắt (đơn 30 ngày gần nhất, Quang chọn ngày 16/12/2026). Sản phẩm có size: hỏi người dùng ghi vào cột nào.

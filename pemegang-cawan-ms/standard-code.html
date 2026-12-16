@@ -7,11 +7,11 @@
 #PARAGRAPH45{order:5;margin-top:8px}#FORM_ITEM23{order:6}#PARAGRAPH47{order:7;margin-top:8px}#FORM_ITEM24{order:8}
 #PARAGRAPH52{order:9;margin-top:8px}#FORM_ITEM29{order:10}#PARAGRAPH50{order:11;margin-top:8px}#FORM_ITEM31{order:12}
 #PARAGRAPH55{order:13;margin-top:8px}#FORM_ITEM25{order:14}#PARAGRAPH57{order:15;margin-top:8px}#FORM_ITEM30{order:16}.kp-extra{order:17}#BUTTON6{order:20;margin-top:8px}#PARAGRAPH43{order:21}
-#PARAGRAPH56,#FORM_ITEM26,#FORM_ITEM27,#FORM_ITEM28{display:none!important}
+#PARAGRAPH56,#FORM_ITEM26,#FORM_ITEM28{display:none!important}
 #FORM_ITEM22{height:auto!important}
 #FORM_ITEM22 .ladi-form-item-container,#FORM_ITEM22 .ladi-form-item{position:static!important;height:auto!important}
 #FORM_ITEM22 .ladi-form-item-background{display:none!important}
-#FORM_ITEM22 .ladi-form-checkbox-box-item{display:grid!important;gap:8px}
+#FORM_ITEM22 .ladi-form-checkbox-box-item{display:grid!important;gap:8px;width:100%!important;box-sizing:border-box!important}
 #FORM_ITEM22 .ladi-form-checkbox-item{position:relative;display:grid!important;grid-template-columns:18px 1fr;gap:10px;align-items:center;margin:0!important;border:2px solid #dbe2ec;border-radius:14px;padding:11px 13px;background:#fff;cursor:pointer;transition:all .15s;height:auto!important}
 #FORM_ITEM22 .ladi-form-checkbox-item::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #9aa7bb;box-sizing:border-box;background:#fff}
 #FORM_ITEM22 .ladi-form-checkbox-item.on{border-color:#1f3b63;background:#eef3fb}
@@ -181,7 +181,7 @@
     var t=q('.kp-region');if(t){if(reg){t.className='kp-region on '+reg;t.textContent=reg==='east'?'🏝️ Penghantaran ke Sabah / Sarawak / Labuan':'🚚 Penghantaran ke Semenanjung Malaysia';}else t.className='kp-region';}
     var sm=q('.kp-sum');if(sm)sm.innerHTML='<div><span>'+p.val+' ('+p.n+')</span><span>'+rm(p.price)+'</span></div><div><span>Caj pos'+(reg?(reg==='east'?' (Sabah/Sarawak/Labuan)':' (Semenanjung)'):'')+'</span>'+(reg===null?'<span class="wait">Pilih negeri dahulu</span>':ship===0?'<span class="free">PERCUMA</span>':'<span>'+rm(ship)+'</span>')+'</div><div class="tot"><span>Jumlah</span><span>'+(tot===null?'—':rm(tot))+'</span></div>';
     var u=q('.kp-up');if(u){u.className='kp-up';if(reg&&ship>0){var nx=PK[cur()+1];if(nx&&nx[reg]<ship){u.innerHTML='💡 Tambah '+rm(nx.price+nx[reg]-tot)+' je, dapat <b>'+nx.val+'</b> + <b>penghantaran PERCUMA</b> (jumlah '+rm(nx.price+nx[reg])+').';u.className='kp-up on';}}}
-    radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Pemegang cawan pintu kereta boleh lipat: RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
+    radios().forEach(function(r,j){var q2=PK[j],sh=reg?q2[reg]:(q2.west>0?null:0),t=q2.val+' Pemegang cawan pintu kereta boleh lipat|'+q2.val+': RM'+q2.price+(sh===null?' + Shipping fee':sh>0?' + RM'+sh+' Shipping fee':' + Free shipping');if(r.value!==t){r.value=t;r.setAttribute('value',t);}});
     setTimeout(fit,30);
   }
   function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}

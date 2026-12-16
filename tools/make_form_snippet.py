@@ -15,8 +15,7 @@ chạy tools/detect_form_ids.js để lấy "ids", rồi viết config như tool
               {"qty":2,"sub":"Penghantaran PERCUMA","price":59,"west":0,"east":0,"hot":"PALING LARIS"}, ...],
               # tuỳ chọn mỗi gói: "val" (chữ đậm, mặc định "<qty> <unit>") và "n" (mặc định "<qty> <unit viết thường>")
  "default": 1,                            # gói chọn sẵn (index từ 0)
- "variants": [{"field":"note_1","label":"Warna","options":["Hitam","Putih"]},
-              {"field":"kosong","label":"Saiz","options":["S","M"]}],   # tuỳ chọn: màu -> note_1, size -> kosong
+ "variants": [{"field":"note_1","label":"Warna","options":["Hitam","Putih"]}],   # tuỳ chọn: màu -> note_1 (cột J). Bố cục chuẩn không còn ô kosong nên chưa có chỗ cho size
  "dock_lines": [["dòng to","dòng nhỏ"], x4], # 4 dòng ưu đãi thanh ghim, đổi mỗi 3 giây
  "theme": {"primary":..,"primary_light":..,"accent":..,"accent_dark":..,"accent_2":..,"accent_3":..}  # tuỳ chọn
 }
@@ -32,7 +31,7 @@ ROOT=os.path.join(HERE,'..')
 STD_TPL=os.path.join(ROOT,'standard','order-code-template.html')
 # role -> ID trên trang mẫu 6b225fb81df92bfc1419c051
 STD_ROLES={'section':'SECTION6','form':'FORM2','pakej':'FORM_ITEM2','name':'FORM_ITEM3','phone':'FORM_ITEM4',
- 'postcode':'FORM_ITEM6','warna':'FORM_ITEM7','kosong':'FORM_ITEM8','product':'FORM_ITEM9','addr_group':'FORM_ITEM10',
+ 'postcode':'FORM_ITEM6','warna':'FORM_ITEM7','product':'FORM_ITEM9','addr_group':'FORM_ITEM10',
  'nota':'FORM_ITEM11','address':'FORM_ITEM12','cod':'PARAGRAPH2','l_pakej':'PARAGRAPH3','l_name':'PARAGRAPH7',
  'l_phone':'PARAGRAPH8','l_alamat':'PARAGRAPH9','l_negeri':'PARAGRAPH12','l_poskod':'PARAGRAPH13','l_cajpos':'PARAGRAPH14',
  'l_nota':'PARAGRAPH15','button':'BUTTON2','dock_section':'SECTION56','dock_group':'GROUP57','dock_box':'BOX58',
@@ -68,6 +67,8 @@ def standard(cfg):
     s=must_replace(s,"['RM29','RM59','RM69']",prices,2)
     words=sorted({unit,unit.lower(),unit.upper(),unit.capitalize()})
     s=must_replace(s,"/Unit|unit/.test(s)","/"+'|'.join(re.escape(w) for w in words)+"/.test(s)")
+    if any(v.get('field')=='kosong' for v in cfg.get('variants',[])):
+        sys.exit('bố cục cột chuẩn (sheet Bút kẻ mắt) không còn ô kosong: hỏi người dùng ghi size vào cột nào')
     s,n=re.subn(r"var VARIANTS=\[.*?\];","var VARIANTS="+js(cfg.get('variants',[]))+";",s,count=1,flags=re.S)
     if not n: sys.exit('không thấy var VARIANTS')
     lines=cfg.get('dock_lines') or cfg.get('offers')

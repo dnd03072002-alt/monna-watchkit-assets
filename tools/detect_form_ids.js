@@ -26,6 +26,6 @@
   // dải chữ chạy ✔️ và thanh "còn hàng" sọc
   const car=q('.ladi-element').find(e=>/^CAROUSEL\d+$/.test(e.id)&&/[✔✓]/.test(e.textContent));if(car)r.marquee=car.id;
   const bar=q('.ladi-element').find(e=>/^BOX\d+$/.test(e.id)&&/repeating-linear-gradient/.test(getComputedStyle(e.querySelector(':scope>.ladi-box')||e).backgroundImage));if(bar)r.stock_bar=bar.id;
-  const need=['section','form','pakej','name','phone','postcode','warna','kosong','product','addr_group','nota','address','cod','l_pakej','l_name','l_phone','l_alamat','l_negeri','l_poskod','l_cajpos','l_nota','button','dock_section','dock_group','dock_box','dock_line1','dock_line2','dock_button','marquee','stock_bar'];
+  const need=['section','form','pakej','name','phone','postcode','warna','product','addr_group','nota','address','cod','l_pakej','l_name','l_phone','l_alamat','l_negeri','l_poskod','l_cajpos','l_nota','button','dock_section','dock_group','dock_box','dock_line1','dock_line2','dock_button','marquee','stock_bar'];
   return JSON.stringify({ids:r,missing:need.filter(k=>!r[k])});
 })()
