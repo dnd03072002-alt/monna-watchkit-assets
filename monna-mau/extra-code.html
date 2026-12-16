@@ -1,0 +1,16 @@
+<style>
+/* Khối ảnh + đồng hồ: thanh "còn bao nhiêu hàng" chạy sọc và nhấp nháy */
+#BOX13>.ladi-box{background-size:16.97px 16.97px!important;animation:monnaStok .6s linear infinite,monnaKedip 1s ease-in-out infinite!important}
+@keyframes monnaStok{from{background-position:0 0}to{background-position:16.97px 0}}
+@keyframes monnaKedip{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+<script>
+(function(){
+  /* Nút TEMPAH trên thanh ghim: cuộn tới form đặt hàng */
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('#BUTTON64');if(!b)return;
+    var s=document.getElementById('SECTION6');if(!s)return;
+    e.preventDefault();e.stopImmediatePropagation();s.scrollIntoView({behavior:'smooth',block:'start'});
+  },true);
+})();
+</script>
