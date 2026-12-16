@@ -5,11 +5,11 @@ config.json:
 {
  "ids": {role: "LADI_ID", ...}   # xem ROLES; lấy bằng JS dò ID sau khi dán section form
  "product": "Tên SP (đúng như cột hidden)",
- "packages": [{"val":"Set 6","n":"6 biji","sub":"...","price":29,"west":5,"east":10,"hot":""}, ...],
+ "packages": [{"val":"2 Unit","n":"2 unit","sub":"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)","price":29,"west":5,"east":10}, {"val":"4 Unit",...,"hot":"PALING LARIS"}, {"val":"6 Unit",...,"hot":"PALING JIMAT"}],  # thẻ gói chỉ hiện val (vd "4 Unit") + sub + giá
  "default": 2,                    # gói chọn sẵn (index)
  "offers": [["dòng to","dòng nhỏ"], ...],   # dòng ưu đãi thanh ghim
  "thumb": "https://w.ladicdn.com/...jpg",   # ảnh nhỏ thanh ghim
- "button": "HANTAR TEMPAHAN",
+ "button": "SAHKAN TEMPAHAN",   # mặc định
  "cod": "Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).",
  "variants": [{"field":"warna","label":"Warna","options":["Hitam","Putih"]},{"field":"kosong","label":"Saiz","options":["S","M","L"]}],  # tuỳ chọn: màu -> cột N, size -> cột L
  "theme": {"primary":"#1f5e3b","primary_light":"#e8f2ea","accent":"#e8590c","accent_dark":"#b8460a","accent_2":"#ff7a1a","accent_3":"#ff8a3d"}  # tuỳ chọn: màu theo thiết kế trang
@@ -37,7 +37,7 @@ def main(cfg):
     s=s.replace("if(r[i].checked)return i;return 2;}","if(r[i].checked)return i;return "+d+";}")
     s=s.replace("pick(2);}\n","pick("+d+");}\n").replace("return r.checked;}))pick(2);","return r.checked;}))pick("+d+");")
     s=s.replace("' Roda Pintu Gelangsar: RM'","' "+cfg['product'].replace("'","\\'")+": RM'")
-    s=s.replace("bh.textContent='HANTAR TEMPAHAN'","bh.textContent="+json.dumps(cfg.get('button','HANTAR TEMPAHAN')).replace('"',"'"))
+    s=s.replace("bh.textContent='HANTAR TEMPAHAN'","bh.textContent="+json.dumps(cfg.get('button','SAHKAN TEMPAHAN')).replace('"',"'"))
     s=s.replace("'Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).'",json.dumps(cfg.get('cod','Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).')).replace('"',"'"))
     off=json.dumps([[a,b.replace('&','&amp;')] for a,b in cfg['offers']],ensure_ascii=False)
     s=re.sub(r"var OFFERS=\[\[.*?\]\];","var OFFERS="+off+";",s,count=1,flags=re.S)
