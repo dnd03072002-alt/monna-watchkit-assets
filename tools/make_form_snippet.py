@@ -12,6 +12,8 @@ config.json:
  "button": "SAHKAN TEMPAHAN",   # mặc định
  "cod": "Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).",
  "variants": [{"field":"warna","label":"Warna","options":["Hitam","Putih"]},{"field":"kosong","label":"Saiz","options":["S","M","L"]}],  # tuỳ chọn: màu -> cột N, size -> cột L
+ "layout": "order_section",       # tuỳ chọn: section mua hàng chuẩn (ảnh SP + đồng hồ + tên/giá + form + Perhatian + COD); fit() tự dò khối theo nội dung
+ "dock": true,                     # false = giữ thanh ghim có sẵn của trang, không vẽ thanh ghim mới
  "theme": {"primary":"#1f5e3b","primary_light":"#e8f2ea","accent":"#e8590c","accent_dark":"#b8460a","accent_2":"#ff7a1a","accent_3":"#ff8a3d"}  # tuỳ chọn: màu theo thiết kế trang
 }
 """
@@ -55,6 +57,14 @@ def main(cfg):
     base={'primary':'#1f5e3b','primary_light':'#e8f2ea','accent':'#e8590c','accent_dark':'#b8460a','accent_2':'#ff7a1a','accent_3':'#ff8a3d'}
     for k,old in base.items():
         if th.get(k): s=re.sub(re.escape(old),th[k],s,flags=re.I)
+    if cfg.get('layout')=='order_section':
+        fit=open(os.path.join(HERE,'..','order-section','fit-order-section.js')).read().rstrip('\n')+'\n  '
+        s2=re.sub(r"function fit\(\)\{.*?\n  \}\n  ",lambda m:fit.replace('FORM2',ids['form']),s,count=1,flags=re.S)
+        if s2==s: sys.exit('không thay được fit()')
+        s=s2+open(os.path.join(HERE,'..','order-section','order-section-extra.html')).read().replace('FORM2',ids['form'])
+    if cfg.get('dock',True) is False:
+        s=s.replace("if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock();","")
+        s=re.sub(r"#"+re.escape(ids['dock_section'])+r"[^\n]*\n","",s)
     return s
 if __name__=='__main__':
     sys.stdout.write(main(json.load(open(sys.argv[1]))))

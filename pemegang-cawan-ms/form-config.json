@@ -100,5 +100,7 @@
   "accent_dark": "#b84a1a",
   "accent_2": "#f6833f",
   "accent_3": "#ff9d72"
- }
+ },
+ "layout": "order_section",
+ "dock": false
 }

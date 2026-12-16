@@ -180,16 +180,23 @@
   function pick(i){var r=radios();r.forEach(function(x,j){x.checked=(j===i);});if(r[i])r[i].dispatchEvent(new Event('change',{bubbles:true}));last='';calc();}
   function fit(){
     var f=$('FORM3'),fm=f&&f.querySelector('.ladi-form');if(!fm||!f.offsetWidth)return;
-    var nh=fm.scrollHeight,top=parseFloat(getComputedStyle(f).top)||626;
-    f.style.setProperty('height',nh+'px','important');
-    var sp=function(id,p,v){var e=$(id);if(e)e.style.setProperty(p,v+'px','important');};
-    var ck=$('BOX145'),ckOff=ck?ck.offsetTop:0,ckH=ck?ck.offsetHeight:275,ckTop=top+nh+14;
-    sp('FORM217','top',ckTop-ckOff);
-    var g=ckTop+ckH+24;
-    sp('GROUP295','top',g-491);
-    sp('BOX129','height',g+123-491);sp('GROUP291','height',g+123-491);
-    sp('GROUP287','height',g+123-140);
-    sp('SECTION12','height',g+152);
+    var S=f.closest('.ladi-section');if(!S)return;
+    var nh=fm.scrollHeight;f.style.setProperty('height',nh+'px','important');
+    var px=function(e,p,v){if(e)e.style.setProperty(p,Math.round(v)+'px','important');};
+    var top=function(e){var t=0;while(e&&e!==S){t+=e.offsetTop;e=e.offsetParent;}return t;};
+    var has=function(e,re){return re.test(e.textContent||'');};
+    var els=[].slice.call(S.querySelectorAll('.ladi-element'));
+    var CK=els.filter(function(e){return /^FORM\d+$/.test(e.id)&&e!==f&&has(e,/Perhatian semasa|Pastikan maklumat/);})[0];
+    var T=els.filter(function(e){return /^GROUP\d+$/.test(e.id)&&has(e,/Bayar semasa terima barang/)&&!has(e,/Pastikan maklumat/);}).sort(function(a,b){return a.offsetHeight-b.offsetHeight;})[0];
+    var fTop=top(f),g=fTop+nh+14;
+    if(CK){var kids=[].slice.call(CK.querySelectorAll('.ladi-element')).filter(function(e){return e.offsetParent&&getComputedStyle(e).display!=='none'&&!/^BUTTON/.test(e.id)&&!e.closest('[id^=BUTTON]');});
+      var mn=1e9,mx=0;kids.forEach(function(e){var t=e.offsetTop;mn=Math.min(mn,t);mx=Math.max(mx,t+e.offsetHeight);});
+      if(kids.length){px(CK,'top',g-mn);g=g+(mx-mn)+24;}}
+    var bottom=g;
+    if(T){var CG=T.parentElement&&T.parentElement.closest('.ladi-element');var cgTop=CG?top(CG):0;px(T,'top',g-cgTop);bottom=g+T.offsetHeight+18;
+      if(CG){px(CG,'height',bottom-cgTop);[].slice.call(CG.children).forEach(function(c){if(/^BOX\d+$/.test(c.id)&&c.offsetHeight>300)px(c,'height',bottom-cgTop);});
+        var OG=CG.parentElement&&CG.parentElement.closest('.ladi-element');if(OG)px(OG,'height',bottom-top(OG));}}
+    px(S,'height',bottom+29);
   }
   function kpErr(id,m){var el=$(id);if(!el)return;el.classList.add('kp-bad');var d=document.createElement('div');d.className='kp-err';d.setAttribute('data-for',id);d.textContent=m;d.style.order=getComputedStyle(el).order;el.parentNode.insertBefore(d,el.nextSibling);setTimeout(fit,30);}
   function kpClr(id){[].slice.call(document.querySelectorAll(id?'.kp-err[data-for='+id+']':'.kp-err')).forEach(function(d){d.parentNode.removeChild(d);});[].slice.call(document.querySelectorAll(id?'#'+id:'.kp-bad')).forEach(function(el){el.classList.remove('kp-bad');});setTimeout(fit,30);}
@@ -278,12 +285,31 @@ document.addEventListener('click',function(e){
 <style>
 #FORM3{width:368px!important}
 #FORM3>.ladi-form{padding-left:4px!important}
-#FORM217{pointer-events:none}
-#FORM217 #BUTTON230{display:none!important}
+.kp-ck-old{pointer-events:none}
+.kp-ck-old [id^=BUTTON]{display:none!important}
 </style>
 <script>
 (function(){
-  /* nút TEMPAH thanh ghim cũ: cuộn tới form mới thay vì form cũ */
+  /* Định dạng khung "Perhatian semasa membuat pesanan" + đánh dấu form cam kết cũ */
+  function fx(){
+    var ps=[].slice.call(document.querySelectorAll('.ladi-paragraph'));
+    var by=function(re){return ps.filter(function(p){return re.test(p.textContent)})[0]};
+    var a=by(/^\s*•?\s*Pastikan maklumat/),b=by(/^\s*•?\s*Pesanan akan dihantar/),n=by(/^\s*Nota:\s*$/);
+    if(!a){return setTimeout(fx,300);}
+    var ck=a.closest('[id^=FORM]');if(ck&&ck.id!=='FORM3')ck.classList.add('kp-ck-old');
+    a.innerHTML='Pastikan maklumat anda diisi dengan <b>lengkap dan tepat</b>.';
+    if(b)b.innerHTML='Pesanan akan dihantar dalam <b>2–5 hari bekerja</b> (bergantung pada kawasan/lokasi anda).';
+    if(n){var ea=a.closest('.ladi-element'),en=n.closest('.ladi-element');
+      en.style.left=ea.style.left||getComputedStyle(ea).left;en.style.width=getComputedStyle(ea).width;
+      n.innerHTML='<b>Nota:</b> Penghantaran ke <b>kawasan Malaysia Timur (Sabah &amp; Sarawak)</b> mungkin mengambil masa yang lebih lama.';
+      [/^\s*Penghantaran ke\s*$/,/^\s*kawasan Malaysia Timur/,/^\s*mungkin mengambil masa/].forEach(function(re){var p=by(re);if(p)p.closest('.ladi-element').style.display='none'});}
+    [a,b,n].forEach(function(p){if(p){p.querySelectorAll('b').forEach(function(x){x.style.cssText='font-weight:700;color:#1d1d1d'})}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx);else fx();
+})();
+</script>
+<script>
+(function(){
   document.addEventListener('click',function(e){var t=e.target,b=t&&t.closest&&t.closest('#BUTTON247');if(!b)return;
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var f=document.getElementById('FORM3');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});},true);
 })();
