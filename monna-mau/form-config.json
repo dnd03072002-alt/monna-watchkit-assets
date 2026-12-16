@@ -1,20 +1,107 @@
 {
- "ids": {"form":"FORM2","section":"SECTION6","pakej":"FORM_ITEM2","name":"FORM_ITEM3","phone":"FORM_ITEM4","address":"FORM_ITEM5","postcode":"FORM_ITEM6","warna":"FORM_ITEM7","kosong":"FORM_ITEM8","product":"FORM_ITEM9","addr_group":"FORM_ITEM10","nota":"FORM_ITEM11","cod":"PARAGRAPH2","l_pakej":"PARAGRAPH3","l_name":"PARAGRAPH7","l_phone":"PARAGRAPH8","l_alamat":"PARAGRAPH9","l_negeri":"PARAGRAPH12","l_poskod":"PARAGRAPH13","l_cajpos":"PARAGRAPH14","l_nota":"PARAGRAPH15","button":"BUTTON2","dock_section":"SECTION56","dock_group":"GROUP57",
-  "card_box":"KP_NONE_BOX","card_group":"KP_NONE_GROUP","bg_box":"KP_NONE_BG"},
- "product": "Pemegang cawan pintu kereta boleh lipat",
- "unit_word": "Unit|unit",
- "packages": [
-  {"val":"1 Unit","n":"1 unit","sub":"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)","price":29,"west":5,"east":10},
-  {"val":"2 Unit","n":"2 unit","sub":"Penghantaran PERCUMA","price":59,"west":0,"east":0,"hot":"PALING LARIS"},
-  {"val":"3 Unit","n":"3 unit","sub":"Penghantaran PERCUMA · RM23/unit","price":69,"west":0,"east":0,"hot":"PALING JIMAT"}
- ],
- "default": 1,
- "button": "SAHKAN TEMPAHAN",
- "cod": "Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).",
- "offers": [["2 Unit RM59","Penghantaran PERCUMA"],["3 Unit RM69","Penghantaran PERCUMA · RM23/unit"],["1 Unit RM29","+ RM5 penghantaran (Sabah/Sarawak RM10)"],["Bayar semasa terima","COD · 5 warna untuk dipilih"]],
- "thumb": "https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m26.jpg",
- "variants": [{"field":"warna","label":"Warna","options":["Hitam","Coklat","Oren","Coklat Chestnut","Merah"]}],
- "theme": {"primary":"#b4440e","primary_light":"#fbefe8","accent":"#f0682d","accent_dark":"#b84a1a","accent_2":"#f6833f","accent_3":"#ff9d72"},
- "layout": "order_section",
- "dock": false
+  "ids": {
+    "form": "FORM2",
+    "section": "SECTION6",
+    "pakej": "FORM_ITEM2",
+    "name": "FORM_ITEM3",
+    "phone": "FORM_ITEM4",
+    "address": "FORM_ITEM5",
+    "postcode": "FORM_ITEM6",
+    "warna": "FORM_ITEM7",
+    "kosong": "FORM_ITEM8",
+    "product": "FORM_ITEM9",
+    "addr_group": "FORM_ITEM10",
+    "nota": "FORM_ITEM11",
+    "cod": "PARAGRAPH2",
+    "l_pakej": "PARAGRAPH3",
+    "l_name": "PARAGRAPH7",
+    "l_phone": "PARAGRAPH8",
+    "l_alamat": "PARAGRAPH9",
+    "l_negeri": "PARAGRAPH12",
+    "l_poskod": "PARAGRAPH13",
+    "l_cajpos": "PARAGRAPH14",
+    "l_nota": "PARAGRAPH15",
+    "button": "BUTTON2",
+    "dock_section": "SECTION56",
+    "dock_group": "GROUP57",
+    "card_box": "KP_NONE_BOX",
+    "card_group": "KP_NONE_GROUP",
+    "bg_box": "KP_NONE_BG"
+  },
+  "product": "Pemegang cawan pintu kereta boleh lipat",
+  "unit_word": "Unit|unit",
+  "packages": [
+    {
+      "val": "1 Unit",
+      "n": "1 unit",
+      "sub": "Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",
+      "price": 29,
+      "west": 5,
+      "east": 10
+    },
+    {
+      "val": "2 Unit",
+      "n": "2 unit",
+      "sub": "Penghantaran PERCUMA",
+      "price": 59,
+      "west": 0,
+      "east": 0,
+      "hot": "PALING LARIS"
+    },
+    {
+      "val": "3 Unit",
+      "n": "3 unit",
+      "sub": "Penghantaran PERCUMA · RM23/unit",
+      "price": 69,
+      "west": 0,
+      "east": 0,
+      "hot": "PALING JIMAT"
+    }
+  ],
+  "default": 1,
+  "button": "SAHKAN TEMPAHAN",
+  "cod": "Kami akan hubungi anda untuk sahkan tempahan. Bayar semasa terima (COD).",
+  "offers": [
+    [
+      "2 Unit RM59",
+      "Penghantaran PERCUMA"
+    ],
+    [
+      "3 Unit RM69",
+      "Penghantaran PERCUMA · RM23/unit"
+    ],
+    [
+      "1 Unit RM29",
+      "+ RM5 penghantaran (Sabah/Sarawak RM10)"
+    ],
+    [
+      "Bayar semasa terima",
+      "COD · 5 warna untuk dipilih"
+    ]
+  ],
+  "thumb": "https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m26.jpg",
+  "variants": [
+    {
+      "field": "note_1",
+      "label": "Warna",
+      "options": [
+        "Hitam",
+        "Coklat",
+        "Oren",
+        "Coklat Chestnut",
+        "Merah"
+      ]
+    }
+  ],
+  "theme": {
+    "primary": "#b4440e",
+    "primary_light": "#fbefe8",
+    "accent": "#f0682d",
+    "accent_dark": "#b84a1a",
+    "accent_2": "#f6833f",
+    "accent_3": "#ff9d72"
+  },
+  "layout": "order_section",
+  "dock": false,
+  "field_names_note": "Data names follow the Gel lông mày page: note (package), address, note_1 (colour), note_2 (nota), form_item1425 (postcode). form-code.html was edited by hand for these names; regenerating from the template brings back pakej/message/postcode."
 }

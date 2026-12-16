@@ -147,12 +147,12 @@
 </style>
 <script>
 (function(){
-  var VARIANTS=[{"field": "warna", "label": "Warna", "options": ["Hitam", "Coklat", "Oren", "Coklat Chestnut", "Merah"]}]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
+  var VARIANTS=[{"field": "note_1", "label": "Warna", "options": ["Hitam", "Coklat", "Oren", "Coklat Chestnut", "Merah"]}]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
   var PK=[{val:"1 Unit",n:"1 unit",sub:"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",price:29,west:5,east:10},{val:"2 Unit",n:"2 unit",sub:"Penghantaran PERCUMA",price:59,west:0,east:0,hot:"PALING LARIS"},{val:"3 Unit",n:"3 unit",sub:"Penghantaran PERCUMA · RM23/unit",price:69,west:0,east:0,hot:"PALING JIMAT"}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
   function q(s){return document.querySelector(s);}
-  function radios(){return [].slice.call(document.querySelectorAll('input[type=radio][name=pakej]'));}
+  function radios(){return [].slice.call(document.querySelectorAll('input[type=radio][name=note]'));}
   function cur(){var r=radios();for(var i=0;i<r.length;i++)if(r[i].checked)return i;return 1;}
   function pcState(pc){var n=parseInt((pc||'').slice(0,2),10);if(isNaN(n)||pc.length<5)return null;
     var m=[[1,2,'Perlis'],[5,9,'Kedah'],[10,14,'Penang'],[15,18,'Kelantan'],[20,24,'Terengganu'],[25,28,'Pahang'],[39,39,'Pahang'],[49,49,'Pahang'],[30,36,'Perak'],[40,48,'Selangor'],[63,64,'Selangor'],[68,68,'Selangor'],[50,60,'Kuala Lumpur'],[62,62,'Putrajaya'],[70,73,'Negeri Sembilan'],[75,78,'Melaka'],[79,86,'Johor'],[87,87,'Labuan'],[88,91,'Sabah'],[93,98,'Sarawak']];
@@ -160,7 +160,7 @@
   function regOf(s){return s?(/Sabah|Sarawak|Labuan/i.test(s)?'east':'west'):null;}
   function stateSel(){return q('#FORM_ITEM10 select[name=state]');}
   function city(){return q('#FORM_ITEM10 select[name=district]');}
-  function pcEl(){return q('#FORM2 input[name=postcode]');}
+  function pcEl(){return q('#FORM2 input[name=form_item1425]');}
   function stName(){var s=stateSel();if(!s||!s.value)return '';var o=s.options[s.selectedIndex];return (o?o.text:'')+' '+s.value;}
   function norm(t){t=(t||'').toLowerCase().replace(/w\.?\s*p\.?|wilayah persekutuan|[^a-z ]/g,' ').replace(/\s+/g,' ').trim();if(t==='pulau pinang')t='penang';if(t==='malacca')t='melaka';return t;}
   function setState(name){var s=stateSel();if(!s)return false;var want=norm(name);for(var i=0;i<s.options.length;i++){var o=s.options[i];if(o.value&&(norm(o.text)===want||norm(o.text).indexOf(want)>=0)){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));return true;}}return false;}
@@ -220,7 +220,7 @@
     var pc=pcEl();if(pc){pc.setAttribute('inputmode','numeric');pc.setAttribute('maxlength','5');pc.addEventListener('input',function(){var v=pc.value.replace(/\D/g,'').slice(0,5);if(v!==pc.value)pc.value=v;var g=v.length===5?pcState(v):null,st=stateSel();if(g&&st&&!st.value)setState(g);last='';calc();});}
     if(!radios().some(function(r){return r.checked;}))pick(1);
     document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#BUTTON2');if(!b)return;
-      var nm=q('#FORM2 input[name=name]'),ph=q('#FORM2 input[name=phone]'),ad=q('#FORM2 textarea[name=message]'),st=stateSel(),c=city(),errs=[];
+      var nm=q('#FORM2 input[name=name]'),ph=q('#FORM2 input[name=phone]'),ad=q('#FORM2 textarea[name=address]'),st=stateSel(),c=city(),errs=[];
       if(!nm||!nm.value.trim())errs.push(['FORM_ITEM3','Sila isi nama anda']);
       if(!ph||ph.value.replace(/\D/g,'').length<9)errs.push(['FORM_ITEM4','Sila isi no. telefon yang betul (contoh: 012-345 6789)']);
       if(!ad||!ad.value.trim())errs.push(['FORM_ITEM5','Sila isi alamat penghantaran']);
