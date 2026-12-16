@@ -194,7 +194,7 @@
       if(kids.length){px(CK,'top',g-mn);g=g+(mx-mn)+24;}}
     var bottom=g;
     if(T){var CG=T.parentElement&&T.parentElement.closest('.ladi-element');var cgTop=CG?top(CG):0;px(T,'top',g-cgTop);bottom=g+T.offsetHeight+18;
-      if(CG){px(CG,'height',bottom-cgTop);[].slice.call(CG.children).forEach(function(c){if(/^BOX\d+$/.test(c.id)&&c.offsetHeight>300)px(c,'height',bottom-cgTop);});
+      if(CG){px(CG,'height',bottom-cgTop);[].slice.call((CG.querySelector(':scope>.ladi-group')||CG).children).forEach(function(c){if(/^BOX\d+$/.test(c.id)&&c.offsetHeight>300)px(c,'height',bottom-cgTop);});
         var OG=CG.parentElement&&CG.parentElement.closest('.ladi-element');if(OG)px(OG,'height',bottom-top(OG));}}
     px(S,'height',bottom+29);
   }
