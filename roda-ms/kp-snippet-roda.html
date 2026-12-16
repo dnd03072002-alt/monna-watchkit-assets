@@ -137,6 +137,14 @@
 .kp-chip{border:1.5px solid #b9c2bb;background:#fff;border-radius:999px;padding:6px 13px;font:700 13.5px "Be Vietnam Pro",Arial,sans-serif;color:#1d2321;cursor:pointer}
 .kp-chip.on{border:2px solid #1f5e3b;background:#e8f2ea;color:#1f5e3b}
 .kp-vbad .kp-chip{border-color:#b42318}
+/* ô chọn đồng đều */
+.kp-chips{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+.kp-chip{width:100%;text-align:center;min-height:34px}
+#FORM2 .ladi-form-checkbox-item{display:flex!important;align-items:center}
+#FORM_ITEM10 .ladi-form-item{border:1.6px solid #b9c2bb!important;border-radius:10px!important;height:100%!important}
+#FORM_ITEM10 select{font-weight:400!important;height:100%!important;color:#1d2321!important}
+#FORM_ITEM10 select[name=district]{border-left:1.6px solid #b9c2bb!important}
+#FORM_ITEM10.kp-bad .ladi-form-item{border-color:#b42318!important}
 </style>
 <script>
 (function(){
@@ -212,11 +220,12 @@
       if(errs.length){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();errs.forEach(function(x){kpErr(x[0],x[1]);});var f0=$(errs[0][0]);if(f0)f0.scrollIntoView({behavior:'smooth',block:'center'});return;}
       last='';calc();},true);
   }
+  function eq(){var it=[].slice.call(document.querySelectorAll('#FORM2 .ladi-form-checkbox-item'));if(!it.length)return;it.forEach(function(x){x.style.minHeight='';});var m=0;it.forEach(function(x){m=Math.max(m,x.offsetHeight);});it.forEach(function(x){x.style.minHeight=m+'px';});}
   function init(){
     document.addEventListener('change',function(){last='';calc();},true);
     document.addEventListener('input',kpWatch,true);document.addEventListener('change',kpWatch,true);
     build();last='';calc();fit();
-    setInterval(function(){calc();fit();},400);window.addEventListener('resize',fit);setTimeout(fit,800);
+    setInterval(function(){calc();fit();eq();},400);window.addEventListener('resize',fit);setTimeout(fit,800);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
