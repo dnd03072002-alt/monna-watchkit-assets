@@ -1,0 +1,103 @@
+{
+ "_note": "Trang Giá để cốc 6b2169881df92bfc14f776c4 (đang chạy). Section đặt hàng chuẩn dán từ trang mẫu; sheet (Lưu Data) giữ nguyên cấu hình của trang.",
+ "ids": {
+  "form": "FORM4",
+  "section": "SECTION15",
+  "pakej": "FORM_ITEM22",
+  "name": "FORM_ITEM23",
+  "phone": "FORM_ITEM24",
+  "postcode": "FORM_ITEM25",
+  "warna": "FORM_ITEM26",
+  "kosong": "FORM_ITEM27",
+  "product": "FORM_ITEM28",
+  "addr_group": "FORM_ITEM29",
+  "nota": "FORM_ITEM30",
+  "address": "FORM_ITEM31",
+  "cod": "PARAGRAPH43",
+  "l_pakej": "PARAGRAPH44",
+  "l_name": "PARAGRAPH45",
+  "l_phone": "PARAGRAPH47",
+  "l_alamat": "PARAGRAPH50",
+  "l_negeri": "PARAGRAPH52",
+  "l_poskod": "PARAGRAPH55",
+  "l_cajpos": "PARAGRAPH56",
+  "l_nota": "PARAGRAPH57",
+  "button": "BUTTON6",
+  "dock_section": "SECTION19",
+  "dock_group": "GROUP17",
+  "dock_box": "BOX17",
+  "dock_line1": "PARAGRAPH68",
+  "dock_line2": "PARAGRAPH69",
+  "dock_button": "BUTTON7",
+  "marquee": "CAROUSEL2",
+  "stock_bar": "BOX7"
+ },
+ "product": "Pemegang cawan pintu kereta boleh lipat",
+ "unit": "Unit",
+ "packages": [
+  {
+   "qty": 2,
+   "sub": "Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",
+   "price": 29,
+   "west": 5,
+   "east": 10
+  },
+  {
+   "qty": 4,
+   "sub": "Penghantaran PERCUMA · RM14.75/unit",
+   "price": 59,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING LARIS"
+  },
+  {
+   "qty": 6,
+   "sub": "Penghantaran PERCUMA · RM11.50/unit",
+   "price": 69,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING JIMAT"
+  }
+ ],
+ "default": 1,
+ "variants": [
+  {
+   "field": "note_1",
+   "label": "Warna",
+   "options": [
+    "Hitam",
+    "Coklat",
+    "Oren",
+    "Coklat Chestnut",
+    "Merah"
+   ]
+  }
+ ],
+ "dock_lines": [
+  [
+   "2 Unit RM29",
+   "Caj pos RM5 · Sabah/Sarawak RM10"
+  ],
+  [
+   "4 Unit RM59 · 6 Unit RM69",
+   "Penghantaran percuma"
+  ],
+  [
+   "Terima dulu baru bayar",
+   "Periksa barang sebelum membayar"
+  ],
+  [
+   "Hantar seluruh Malaysia",
+   "Pilih pakej dan warna"
+  ]
+ ],
+ "thumb": "https://raw.githubusercontent.com/dnd03072002-alt/monna-watchkit-assets/3beb67daa6c599e41ac78709b70d2ea179bfceb8/pemegang-cawan-ms/m26.jpg",
+ "theme": {
+  "primary": "#b4440e",
+  "primary_light": "#fbefe8",
+  "accent": "#f0682d",
+  "accent_dark": "#b84a1a",
+  "accent_2": "#f6833f",
+  "accent_3": "#ff9d72"
+ }
+}
