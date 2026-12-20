@@ -40,7 +40,7 @@ def walk(c):
         pos=j
     return '\n'.join(res)
 scss=walk(css)
-scss=P+'{position:relative;width:100%;margin:0 auto;max-width:none}\n'+P+' h1,'+P+' h2,'+P+' h3,'+P+' h4,'+P+' b,'+P+' strong,'+P+' th{font-weight:700}\n'+P+' i,'+P+' em{font-style:normal}\n'+scss+'\n'+P+' img{height:auto}\n'+P+' a{text-decoration:none}\n'
+scss=P+'{position:relative;width:100%;margin:0 auto;max-width:none;font-size:16px}\n'+P+' h1,'+P+' h2,'+P+' h3,'+P+' h4,'+P+' b,'+P+' strong,'+P+' th{font-weight:700}\n'+P+' i,'+P+' em{font-style:normal}\n'+scss+'\n'+P+' img{height:auto}\n'+P+' a{text-decoration:none}\n'
 body=(root/'ladipage-code/body-ms.html').read_text(encoding='utf-8')
 body=re.sub(r'<!--.*?-->','',body)
 cache={}
