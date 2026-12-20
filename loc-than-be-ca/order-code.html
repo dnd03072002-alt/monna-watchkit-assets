@@ -147,7 +147,7 @@
 </style>
 <script>
 (function(){
-  var VARIANTS=[{"field": "note_1", "label": "Saiz", "options": ["Kecil (10x10x5 cm)", "Besar (10x10x10 cm)"]}]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
+  var VARIANTS=[]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
   var PK=[{val:"1 PCS",n:"1 pcs",sub:"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",price:29,west:5,east:10},{val:"2 PCS",n:"2 pcs",sub:"Penghantaran PERCUMA",price:59,west:0,east:0,hot:"PALING LARIS"},{val:"3 PCS",n:"3 pcs",sub:"Penghantaran PERCUMA · RM23/pcs",price:69,west:0,east:0,hot:"PALING JIMAT"}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
@@ -262,7 +262,7 @@
 </style>
 <script>
 (function(){
-var OFFERS=[["Terima dulu baru bayar", "Periksa barang sebelum membayar"], ["Air keruh jadi jernih", "Karbon aktif serap warna & bau"], ["Hantar seluruh Malaysia", "2–5 hari bekerja"], ["Pilih saiz Kecil atau Besar", "Ikut ruang penapis anda"]];
+var OFFERS=[["Terima dulu baru bayar", "Periksa barang sebelum membayar"], ["Air keruh jadi jernih", "Karbon aktif serap warna & bau"], ["Hantar seluruh Malaysia", "2–5 hari bekerja"], ["Saiz 10 × 10 × 10 cm", "Sesuai ruang penapis 10 cm ke atas"]];
 var IMG='https://w.ladicdn.com/ladisales/15965/loc-than-10-besar-20261220193939230-RpR7H.jpg';
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}
@@ -419,7 +419,7 @@ document.addEventListener('click',function(e){
 </style>
 <script>
 (function(){
-  var slides=[["Terima dulu baru bayar", "Periksa barang sebelum membayar"], ["Air keruh jadi jernih", "Karbon aktif serap warna & bau"], ["Hantar seluruh Malaysia", "2–5 hari bekerja"], ["Pilih saiz Kecil atau Besar", "Ikut ruang penapis anda"]];
+  var slides=[["Terima dulu baru bayar", "Periksa barang sebelum membayar"], ["Air keruh jadi jernih", "Karbon aktif serap warna & bau"], ["Hantar seluruh Malaysia", "2–5 hari bekerja"], ["Saiz 10 × 10 × 10 cm", "Sesuai ruang penapis 10 cm ke atas"]];
   function init(){
     var d=document.getElementById('SECTION13'),f=document.getElementById('FORM2');if(!d||!f||d.getAttribute('data-mn-dock'))return;
     var a=d.querySelector('#PARAGRAPH60 .ladi-paragraph'),b=d.querySelector('#PARAGRAPH61 .ladi-paragraph'),grp=d.querySelector('#GROUP15>.ladi-group');if(!a||!b||!grp)return;

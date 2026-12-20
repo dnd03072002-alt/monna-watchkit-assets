@@ -1,20 +1,89 @@
 {
- "ids": {"form":"FORM2","section":"SECTION10","pakej":"FORM_ITEM2","name":"FORM_ITEM3","phone":"FORM_ITEM4","postcode":"FORM_ITEM5","warna":"FORM_ITEM6","product":"FORM_ITEM7","addr_group":"FORM_ITEM8","nota":"FORM_ITEM9","address":"FORM_ITEM10","cod":"PARAGRAPH15","l_pakej":"PARAGRAPH17","l_name":"PARAGRAPH20","l_phone":"PARAGRAPH21","l_alamat":"PARAGRAPH22","l_negeri":"PARAGRAPH26","l_poskod":"PARAGRAPH30","l_cajpos":"PARAGRAPH34","l_nota":"PARAGRAPH38","button":"BUTTON2","dock_section":"SECTION13","dock_group":"GROUP15","dock_box":"BOX14","dock_line1":"PARAGRAPH60","dock_line2":"PARAGRAPH61","dock_button":"BUTTON3","marquee":"CAROUSEL1","stock_bar":"BOX4"},
+ "ids": {
+  "form": "FORM2",
+  "section": "SECTION10",
+  "pakej": "FORM_ITEM2",
+  "name": "FORM_ITEM3",
+  "phone": "FORM_ITEM4",
+  "postcode": "FORM_ITEM5",
+  "warna": "FORM_ITEM6",
+  "product": "FORM_ITEM7",
+  "addr_group": "FORM_ITEM8",
+  "nota": "FORM_ITEM9",
+  "address": "FORM_ITEM10",
+  "cod": "PARAGRAPH15",
+  "l_pakej": "PARAGRAPH17",
+  "l_name": "PARAGRAPH20",
+  "l_phone": "PARAGRAPH21",
+  "l_alamat": "PARAGRAPH22",
+  "l_negeri": "PARAGRAPH26",
+  "l_poskod": "PARAGRAPH30",
+  "l_cajpos": "PARAGRAPH34",
+  "l_nota": "PARAGRAPH38",
+  "button": "BUTTON2",
+  "dock_section": "SECTION13",
+  "dock_group": "GROUP15",
+  "dock_box": "BOX14",
+  "dock_line1": "PARAGRAPH60",
+  "dock_line2": "PARAGRAPH61",
+  "dock_button": "BUTTON3",
+  "marquee": "CAROUSEL1",
+  "stock_bar": "BOX4"
+ },
  "product": "Activated Carbon Filter Cube",
  "unit": "PCS",
  "packages": [
-  {"qty":1,"sub":"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)","price":29,"west":5,"east":10},
-  {"qty":2,"sub":"Penghantaran PERCUMA","price":59,"west":0,"east":0,"hot":"PALING LARIS"},
-  {"qty":3,"sub":"Penghantaran PERCUMA · RM23/pcs","price":69,"west":0,"east":0,"hot":"PALING JIMAT"}
+  {
+   "qty": 1,
+   "sub": "Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",
+   "price": 29,
+   "west": 5,
+   "east": 10
+  },
+  {
+   "qty": 2,
+   "sub": "Penghantaran PERCUMA",
+   "price": 59,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING LARIS"
+  },
+  {
+   "qty": 3,
+   "sub": "Penghantaran PERCUMA · RM23/pcs",
+   "price": 69,
+   "west": 0,
+   "east": 0,
+   "hot": "PALING JIMAT"
+  }
  ],
  "default": 1,
- "variants": [{"field":"note_1","label":"Saiz","options":["Kecil (10x10x5 cm)","Besar (10x10x10 cm)"]}],
+ "variants": [],
  "dock_lines": [
-  ["Terima dulu baru bayar","Periksa barang sebelum membayar"],
-  ["Air keruh jadi jernih","Karbon aktif serap warna & bau"],
-  ["Hantar seluruh Malaysia","2–5 hari bekerja"],
-  ["Pilih saiz Kecil atau Besar","Ikut ruang penapis anda"]
+  [
+   "Terima dulu baru bayar",
+   "Periksa barang sebelum membayar"
+  ],
+  [
+   "Air keruh jadi jernih",
+   "Karbon aktif serap warna & bau"
+  ],
+  [
+   "Hantar seluruh Malaysia",
+   "2–5 hari bekerja"
+  ],
+  [
+   "Saiz 10 × 10 × 10 cm",
+   "Sesuai ruang penapis 10 cm ke atas"
+  ]
  ],
  "thumb": "https://w.ladicdn.com/ladisales/15965/loc-than-10-besar-20261220193939230-RpR7H.jpg",
- "theme": {"primary":"#128a4f","primary_light":"#e3f5ea","accent":"#16a35a","accent_dark":"#0d6b3c","accent_2":"#22b866","accent_3":"#5fe0a0"}
+ "theme": {
+  "primary": "#128a4f",
+  "primary_light": "#e3f5ea",
+  "accent": "#16a35a",
+  "accent_dark": "#0d6b3c",
+  "accent_2": "#22b866",
+  "accent_3": "#5fe0a0"
+ }
 }
