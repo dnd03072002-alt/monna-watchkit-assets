@@ -36,22 +36,22 @@
   {
    "qty": 1,
    "sub": "Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",
-   "price": 29,
+   "price": 35,
    "west": 5,
    "east": 10
   },
   {
    "qty": 2,
    "sub": "Penghantaran PERCUMA",
-   "price": 59,
+   "price": 70,
    "west": 0,
    "east": 0,
    "hot": "PALING LARIS"
   },
   {
    "qty": 3,
-   "sub": "Penghantaran PERCUMA · RM23/pcs",
-   "price": 69,
+   "sub": "Penghantaran PERCUMA · RM30/pcs",
+   "price": 90,
    "west": 0,
    "east": 0,
    "hot": "PALING JIMAT"

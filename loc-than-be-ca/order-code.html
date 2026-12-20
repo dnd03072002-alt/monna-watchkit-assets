@@ -148,7 +148,7 @@
 <script>
 (function(){
   var VARIANTS=[]; /* [{field:'warna',label:'Warna',options:['Hitam','Putih']},{field:'kosong',label:'Saiz',options:['S','M']}] */
-  var PK=[{val:"1 PCS",n:"1 pcs",sub:"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",price:29,west:5,east:10},{val:"2 PCS",n:"2 pcs",sub:"Penghantaran PERCUMA",price:59,west:0,east:0,hot:"PALING LARIS"},{val:"3 PCS",n:"3 pcs",sub:"Penghantaran PERCUMA · RM23/pcs",price:69,west:0,east:0,hot:"PALING JIMAT"}];
+  var PK=[{val:"1 PCS",n:"1 pcs",sub:"Cuba dahulu · + pos RM5 / RM10 (Sabah, Sarawak)",price:35,west:5,east:10},{val:"2 PCS",n:"2 pcs",sub:"Penghantaran PERCUMA",price:70,west:0,east:0,hot:"PALING LARIS"},{val:"3 PCS",n:"3 pcs",sub:"Penghantaran PERCUMA · RM30/pcs",price:90,west:0,east:0,hot:"PALING JIMAT"}];
   var ORIG=null;
   function $(id){return document.getElementById(id);}
   function q(s){return document.querySelector(s);}
@@ -283,8 +283,8 @@ function dock(){
 document.addEventListener('click',function(e){
   var t=e.target;if(!t.closest||t.closest('#FORM2')||t.closest('.md-dock'))return;
   var el=t.closest('.ladi-element');
-  for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM29','RM59','RM69'].filter(function(x){return s.indexOf(x)>=0;});
-    if(hit.length===1&&/PCS|Pcs|pcs/.test(s)&&s.length<60){var i=['RM29','RM59','RM69'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);toForm();return;}
+  for(var k=0;el&&k<5;k++){var s=txt(el),hit=['RM35','RM70','RM90'].filter(function(x){return s.indexOf(x)>=0;});
+    if(hit.length===1&&/PCS|Pcs|pcs/.test(s)&&s.length<60){var i=['RM35','RM70','RM90'].indexOf(hit[0]);setTimeout(function(){pick(i);},60);toForm();return;}
     if(hit.length>1)return;el=el.parentElement&&el.parentElement.closest('.ladi-element');}
 });
 
