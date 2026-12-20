@@ -53,7 +53,7 @@ def rep(m):
     return cache[k]
 mode=sys.argv[1] if len(sys.argv)>1 else 'embed'
 if mode=='embed': body=re.sub(r'\{\{IMG:(\d+)\}\}',rep,body)
-js='''<script>(function(){var r=document.getElementById("mnlt");if(!r)return;r.addEventListener("click",function(e){var a=e.target.closest("[data-mn-go]");if(!a)return;e.preventDefault();var t=document.getElementById("SECTION9")||document.getElementById("FORM2");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});})();</script>'''
+js='''<script>(function(){var r=document.getElementById("mnlt");if(!r)return;r.addEventListener("click",function(e){var a=e.target.closest("[data-mn-go]");if(!a)return;e.preventDefault();var t=document.getElementById("SECTION9")||document.getElementById("FORM2");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});function fit(){var h=r.offsetHeight;if(!h)return;var el=r.closest(".ladi-element"),sec=r.closest(".ladi-section");if(el){el.style.height=h+"px";}if(sec){sec.style.height=(h+(el?el.offsetTop:0))+"px";}}fit();window.addEventListener("load",fit);window.addEventListener("resize",fit);[].forEach.call(r.querySelectorAll("img"),function(i){if(!i.complete)i.addEventListener("load",fit);});setTimeout(fit,800);setTimeout(fit,2500);})();</script>'''
 block='<style>\n'+scss+'</style>\n<div id="mnlt" class="page">\n'+body.strip()+'\n</div>\n'+js
 (root/'ladipage-code/content-block.html').write_text(block,encoding='utf-8')
 print(len(block), len(scss), len(cache))

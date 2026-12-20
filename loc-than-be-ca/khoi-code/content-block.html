@@ -291,4 +291,4 @@
   </table>
 </div></section>
 </div>
-<script>(function(){var r=document.getElementById("mnlt");if(!r)return;r.addEventListener("click",function(e){var a=e.target.closest("[data-mn-go]");if(!a)return;e.preventDefault();var t=document.getElementById("SECTION9")||document.getElementById("FORM2");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});})();</script>
+<script>(function(){var r=document.getElementById("mnlt");if(!r)return;r.addEventListener("click",function(e){var a=e.target.closest("[data-mn-go]");if(!a)return;e.preventDefault();var t=document.getElementById("SECTION9")||document.getElementById("FORM2");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});function fit(){var h=r.offsetHeight;if(!h)return;var el=r.closest(".ladi-element"),sec=r.closest(".ladi-section");if(el){el.style.height=h+"px";}if(sec){sec.style.height=(h+(el?el.offsetTop:0))+"px";}}fit();window.addEventListener("load",fit);window.addEventListener("resize",fit);[].forEach.call(r.querySelectorAll("img"),function(i){if(!i.complete)i.addEventListener("load",fit);});setTimeout(fit,800);setTimeout(fit,2500);})();</script>
