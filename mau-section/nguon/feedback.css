@@ -1,0 +1,5 @@
+/* feedback: luoi anh that cua khach */
+.fbgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbgrid figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fbgrid img{display:block;width:100%}
+.fbslot{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border:2px dashed #9bb8a8;border-radius:12px;color:#5b6270;font-size:13px;line-height:1.4;background:#f3f8f5}
